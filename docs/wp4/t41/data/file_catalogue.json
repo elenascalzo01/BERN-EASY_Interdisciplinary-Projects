@@ -1,0 +1,1812 @@
+{
+  "schema_version": "1.0",
+  "kind": "research_file_catalogue",
+  "files": [
+    {
+      "file_type_id": "rinex_observation",
+      "name_en": "RINEX observation",
+      "internal_format": "RINEX observation text; version from header",
+      "tutorial_path_example": "RAW/BRST00FRA_20230100.RXO",
+      "role": "external_input",
+      "purpose_zh": "接收机测量；不是卫星轨道产品",
+      "source_description": "User/data centre/tutorial data",
+      "consumed_by": [
+        "S08",
+        "S09"
+      ],
+      "produced_by": [],
+      "required_when": "All observation-processing cases",
+      "checks": [
+        "content version/type",
+        "station",
+        "time system",
+        "actual epochs",
+        "systems/signals"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        1,
+        10,
+        33,
+        36,
+        37
+      ],
+      "source_pdf_pages": [
+        5,
+        14,
+        37,
+        40,
+        41
+      ],
+      "notes": "RXO is tutorial naming, not a RINEX version; compressed variants need restoration before appropriate parsing."
+    },
+    {
+      "file_type_id": "rinex_navigation",
+      "name_en": "RINEX navigation",
+      "internal_format": "Version-specific RINEX navigation",
+      "tutorial_path_example": "RAW/*.RXN",
+      "role": "external_input",
+      "purpose_zh": "广播导航参数",
+      "source_description": "Broadcast message archive/receiver",
+      "consumed_by": [
+        "X_NAV"
+      ],
+      "produced_by": [],
+      "required_when": "Other workflows requiring broadcast navigation; NOT used in this tutorial case",
+      "checks": [
+        "type/version",
+        "systems",
+        "message validity"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        10,
+        36
+      ],
+      "source_pdf_pages": [
+        14,
+        40
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "precise_orbit",
+      "name_en": "Precise orbit",
+      "internal_format": "External precise orbit format; inspect actual file",
+      "tutorial_path_example": "ORB/COD_20230100.PRE",
+      "role": "external_input",
+      "purpose_zh": "卫星精密轨道及相关信息",
+      "source_description": "Consistent CODE/other chosen product series",
+      "consumed_by": [
+        "S04",
+        "S05"
+      ],
+      "produced_by": [],
+      "required_when": "Selected precise-product path",
+      "checks": [
+        "product series",
+        "time coverage",
+        "GNSS coverage",
+        "EOP consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        10,
+        21,
+        24,
+        30
+      ],
+      "source_pdf_pages": [
+        14,
+        25,
+        28,
+        34
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "eop_external",
+      "name_en": "External EOP",
+      "internal_format": "IERS/IGS external EOP representation",
+      "tutorial_path_example": "ORB/COD_20230100.IEP",
+      "role": "external_input",
+      "purpose_zh": "外部地球定向参数",
+      "source_description": "Same compatible series as precise orbit",
+      "consumed_by": [
+        "S03"
+      ],
+      "produced_by": [],
+      "required_when": "Tutorial precise orbit preparation",
+      "checks": [
+        "coverage including required boundaries",
+        "series",
+        "mean-pole conventions"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        10,
+        21,
+        22,
+        23
+      ],
+      "source_pdf_pages": [
+        14,
+        25,
+        26,
+        27
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "eop_bernese",
+      "name_en": "Bernese EOP",
+      "internal_format": "Bernese internal EOP",
+      "tutorial_path_example": "ORB/COD_20230100.ERP",
+      "role": "generated_intermediate",
+      "purpose_zh": "给后续程序使用的内部 EOP",
+      "source_description": "POLUPD",
+      "consumed_by": [
+        "S04",
+        "S10",
+        "S13",
+        "S15"
+      ],
+      "produced_by": [
+        "S03"
+      ],
+      "required_when": "After EOP preparation",
+      "checks": [
+        "actual output",
+        "model consistency",
+        "coverage"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        21,
+        24,
+        32
+      ],
+      "source_pdf_pages": [
+        25,
+        28,
+        36
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "standard_orbit",
+      "name_en": "Bernese standard orbit",
+      "internal_format": "Bernese standard orbit",
+      "tutorial_path_example": "ORB/COD_20230100.STD",
+      "role": "generated_intermediate",
+      "purpose_zh": "后续观测处理所用标准轨道",
+      "source_description": "ORBGEN",
+      "consumed_by": [
+        "S10",
+        "S12",
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "produced_by": [
+        "S04"
+      ],
+      "required_when": "Tutorial observation-processing path",
+      "checks": [
+        "program status",
+        "fit statistics",
+        "matching EOP/models"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        24,
+        27,
+        29,
+        32
+      ],
+      "source_pdf_pages": [
+        28,
+        31,
+        33,
+        36
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "clock_external",
+      "name_en": "External Clock RINEX",
+      "internal_format": "Clock RINEX",
+      "tutorial_path_example": "OUT/COD_20230100.CLK",
+      "role": "external_input",
+      "purpose_zh": "外部卫星/测站精密钟差",
+      "source_description": "Compatible analysis-centre series",
+      "consumed_by": [
+        "X_EXTCLK"
+      ],
+      "produced_by": [],
+      "required_when": "Only where the selected program options use external clocks; not universally required",
+      "checks": [
+        "format",
+        "series",
+        "time reference",
+        "coverage/sampling"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        10,
+        30,
+        31
+      ],
+      "source_pdf_pages": [
+        14,
+        34,
+        35
+      ],
+      "notes": "Same suffix as internal clock, different role/format; no unconditional requirement for network case."
+    },
+    {
+      "file_type_id": "clock_internal",
+      "name_en": "Bernese extracted satellite clock",
+      "internal_format": "Bernese satellite clock",
+      "tutorial_path_example": "ORB/COD_20230100.CLK",
+      "role": "generated_intermediate",
+      "purpose_zh": "由精密轨道提取、用于接收机钟同步等",
+      "source_description": "SATCLK2",
+      "consumed_by": [
+        "S10"
+      ],
+      "produced_by": [
+        "S05"
+      ],
+      "required_when": "Tutorial receiver-clock preparation",
+      "checks": [
+        "actual output",
+        "correct session",
+        "appropriate orbit source"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        30,
+        31,
+        32
+      ],
+      "source_pdf_pages": [
+        34,
+        35,
+        36
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "bias_external",
+      "name_en": "Bias SINEX",
+      "internal_format": "Bias SINEX",
+      "tutorial_path_example": "ORB/COD_20230100.BIA",
+      "role": "external_input",
+      "purpose_zh": "码/相位相关偏差",
+      "source_description": "Compatible product provider",
+      "consumed_by": [
+        "S06"
+      ],
+      "produced_by": [],
+      "required_when": "Bias conversion stage in selected setup",
+      "checks": [
+        "signals",
+        "objects",
+        "validity",
+        "clock/orbit consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        10,
+        31,
+        32
+      ],
+      "source_pdf_pages": [
+        14,
+        35,
+        36
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "bias_internal",
+      "name_en": "Bernese OSB",
+      "internal_format": "Bernese observation-specific bias",
+      "tutorial_path_example": "ORB/COD_20230100.OSB",
+      "role": "generated_or_external",
+      "purpose_zh": "相关信号使用的内部偏差资料",
+      "source_description": "BIA2OSB or compatible existing Bernese product",
+      "consumed_by": [
+        "S09",
+        "S10",
+        "S12",
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "produced_by": [
+        "S06"
+      ],
+      "required_when": "Where configured by the chosen processing options",
+      "checks": [
+        "signals",
+        "validity",
+        "provenance",
+        "source consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        5,
+        10,
+        31,
+        32
+      ],
+      "source_pdf_pages": [
+        9,
+        14,
+        35,
+        36
+      ],
+      "notes": "Existing compatible OSB may be an input instead of locally converting BIA; do not generate twice."
+    },
+    {
+      "file_type_id": "station_coordinates",
+      "name_en": "A priori source coordinates",
+      "internal_format": "Bernese coordinate file",
+      "tutorial_path_example": "STA/EXAMPLE.CRD",
+      "role": "reference_input",
+      "purpose_zh": "参考历元坐标，区别于最终输出",
+      "source_description": "Reviewed tutorial/reference set; tutorial includes earlier PPP results",
+      "consumed_by": [
+        "S02",
+        "S17"
+      ],
+      "produced_by": [],
+      "required_when": "Coordinate propagation and reference comparison",
+      "checks": [
+        "identity",
+        "frame",
+        "epoch",
+        "units"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        10,
+        11,
+        18,
+        19
+      ],
+      "source_pdf_pages": [
+        14,
+        15,
+        22,
+        23
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "station_velocities",
+      "name_en": "Station velocities",
+      "internal_format": "Bernese velocity file",
+      "tutorial_path_example": "STA/EXAMPLE.VEL",
+      "role": "reference_input",
+      "purpose_zh": "坐标历元传播所用站速度",
+      "source_description": "Reviewed reference set",
+      "consumed_by": [
+        "S02"
+      ],
+      "produced_by": [],
+      "required_when": "Propagation from source coordinate epoch",
+      "checks": [
+        "station alignment",
+        "frame",
+        "units",
+        "provenance"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        10,
+        11,
+        18
+      ],
+      "source_pdf_pages": [
+        14,
+        15,
+        22
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "postseismic",
+      "name_en": "Post-seismic deformation",
+      "internal_format": "Bernese PSD",
+      "tutorial_path_example": "STA/IGS20.PSD",
+      "role": "reference_input",
+      "purpose_zh": "适用站点的震后形变",
+      "source_description": "Compatible frame release",
+      "consumed_by": [
+        "S02"
+      ],
+      "produced_by": [],
+      "required_when": "Applicable station/frame/epoch; not every station has a correction",
+      "checks": [
+        "applicability",
+        "epoch/frame"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        10,
+        18,
+        114
+      ],
+      "source_pdf_pages": [
+        14,
+        22,
+        118
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "station_info",
+      "name_en": "Station equipment history",
+      "internal_format": "Bernese STA",
+      "tutorial_path_example": "STA/EXAMPLE.STA",
+      "role": "reference_input",
+      "purpose_zh": "名称、接收机、天线、高度及有效期",
+      "source_description": "Reviewed site logs/STA set",
+      "consumed_by": [
+        "S09",
+        "S13",
+        "S14",
+        "S16"
+      ],
+      "produced_by": [],
+      "required_when": "Equipment checks and configured processing",
+      "checks": [
+        "identity",
+        "validity interval",
+        "antenna/radome",
+        "height convention"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        7,
+        11,
+        36,
+        37,
+        104
+      ],
+      "source_pdf_pages": [
+        11,
+        15,
+        40,
+        41,
+        108
+      ],
+      "notes": "Do not invent equipment records from user request; copying a RINEX header is not independent verification."
+    },
+    {
+      "file_type_id": "abbreviations",
+      "name_en": "Station abbreviations",
+      "internal_format": "Bernese ABB",
+      "tutorial_path_example": "STA/EXAMPLE.ABB",
+      "role": "reference_or_prepared_configuration",
+      "purpose_zh": "测站与四/两字符缩写对应",
+      "source_description": "Reviewed/generated station naming table",
+      "consumed_by": [
+        "S09",
+        "S11"
+      ],
+      "produced_by": [],
+      "required_when": "Bernese observation/baseline naming",
+      "checks": [
+        "unique short names",
+        "station identity mapping"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        11,
+        36
+      ],
+      "source_pdf_pages": [
+        15,
+        40
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "session_table",
+      "name_en": "Session table",
+      "internal_format": "Bernese SES",
+      "tutorial_path_example": "GEN/SESSIONS.SES",
+      "role": "configuration",
+      "purpose_zh": "定义处理时段及 session",
+      "source_description": "Daily/hourly reference table",
+      "consumed_by": [
+        "S01"
+      ],
+      "produced_by": [],
+      "required_when": "Session interpretation",
+      "checks": [
+        "date/year/session alignment"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        9,
+        15,
+        16
+      ],
+      "source_pdf_pages": [
+        13,
+        19,
+        20
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "observation_selection",
+      "name_en": "Observation selection",
+      "internal_format": "Bernese SEL",
+      "tutorial_path_example": "GEN/OBSERV.SEL",
+      "role": "configuration",
+      "purpose_zh": "信号类型选择及优先级",
+      "source_description": "Reviewed compatible selection file",
+      "consumed_by": [
+        "S09"
+      ],
+      "produced_by": [],
+      "required_when": "Observation import/selection",
+      "checks": [
+        "supported signals",
+        "availability",
+        "version"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        9,
+        37
+      ],
+      "source_pdf_pages": [
+        13,
+        41
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "antenna_antex",
+      "name_en": "Antenna exchange calibration",
+      "internal_format": "ANTEX",
+      "tutorial_path_example": "GEN/I20.ATX",
+      "role": "reference_input",
+      "purpose_zh": "天线校准交换资料",
+      "source_description": "Compatible antenna calibration release",
+      "consumed_by": [
+        "X_ATX"
+      ],
+      "produced_by": [],
+      "required_when": "Preparing/updating campaign antenna corrections",
+      "checks": [
+        "antenna/radome",
+        "frame family",
+        "validity"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        9,
+        11
+      ],
+      "source_pdf_pages": [
+        13,
+        15
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "antenna_pcv",
+      "name_en": "Bernese antenna corrections",
+      "internal_format": "Bernese PCV",
+      "tutorial_path_example": "GEN/ANTENNA_I20.PCV",
+      "role": "reference_or_tool_prepared",
+      "purpose_zh": "相位中心偏移和变化改正",
+      "source_description": "Reviewed PCV or preparation using ATX2PCV",
+      "consumed_by": [
+        "S09",
+        "S12",
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "produced_by": [
+        "X_ATX"
+      ],
+      "required_when": "Antenna corrections for configured setup",
+      "checks": [
+        "antenna/radome coverage",
+        "frame/model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        9,
+        11,
+        37
+      ],
+      "source_pdf_pages": [
+        13,
+        15,
+        41
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "satellite_info",
+      "name_en": "Satellite information",
+      "internal_format": "Bernese SAT",
+      "tutorial_path_example": "${CONFIG}/SATELLIT_I20.SAT",
+      "role": "shared_reference",
+      "purpose_zh": "与模型配套的卫星资料",
+      "source_description": "Shared reviewed CONFIG",
+      "consumed_by": [
+        "S04",
+        "S09",
+        "S12",
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by program general-file settings",
+      "checks": [
+        "version",
+        "frame/model",
+        "satellite coverage"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        11,
+        12
+      ],
+      "source_pdf_pages": [
+        15,
+        16
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "ionosphere_model",
+      "name_en": "Ionosphere model",
+      "internal_format": "Bernese ION",
+      "tutorial_path_example": "ATM/HOI_20230100.ION",
+      "role": "external_or_reference_input",
+      "purpose_zh": "HOI 改正及相应模糊度处理支持",
+      "source_description": "Compatible model products",
+      "consumed_by": [
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "produced_by": [],
+      "required_when": "Selected HOI/QIF options",
+      "checks": [
+        "date",
+        "coverage",
+        "model"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        9,
+        65,
+        71
+      ],
+      "source_pdf_pages": [
+        13,
+        69,
+        75
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "vmf_grid",
+      "name_en": "VMF3 grid",
+      "internal_format": "Bernese GRD for this case",
+      "tutorial_path_example": "GRD/VMF3_20230100.GRD",
+      "role": "external_or_reference_input",
+      "purpose_zh": "对流层传播建模所需网格",
+      "source_description": "Suitable VMF3 grids",
+      "consumed_by": [
+        "S15"
+      ],
+      "produced_by": [],
+      "required_when": "VMF3 option; alternative modelling differs",
+      "checks": [
+        "coverage",
+        "grid/model identity"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        10,
+        95,
+        97
+      ],
+      "source_pdf_pages": [
+        14,
+        99,
+        101
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "ocean_loading",
+      "name_en": "Ocean tidal loading",
+      "internal_format": "BLQ",
+      "tutorial_path_example": "STA/EXAMPLE.BLQ",
+      "role": "reference_input",
+      "purpose_zh": "海潮负荷形变改正",
+      "source_description": "Reviewed loading coefficients",
+      "consumed_by": [
+        "S15"
+      ],
+      "produced_by": [],
+      "required_when": "Selected loading corrections; tutorial final setup",
+      "checks": [
+        "stations",
+        "model",
+        "reference convention"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        11
+      ],
+      "source_pdf_pages": [
+        15
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "atmospheric_loading",
+      "name_en": "Atmospheric tidal loading",
+      "internal_format": "ATL",
+      "tutorial_path_example": "STA/EXAMPLE.ATL",
+      "role": "reference_input",
+      "purpose_zh": "大气潮汐负荷形变改正",
+      "source_description": "Reviewed loading coefficients",
+      "consumed_by": [
+        "S15"
+      ],
+      "produced_by": [],
+      "required_when": "Selected loading corrections; not tropospheric delay",
+      "checks": [
+        "stations",
+        "model"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        11
+      ],
+      "source_pdf_pages": [
+        15
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "cluster_table",
+      "name_en": "Station clusters",
+      "internal_format": "CLU",
+      "tutorial_path_example": "STA/EXAMPLE.CLU",
+      "role": "configuration_or_reference",
+      "purpose_zh": "网络分组",
+      "source_description": "Reviewed project table",
+      "consumed_by": [
+        "X_CLUSTER"
+      ],
+      "produced_by": [],
+      "required_when": "Network strategy requiring clusters",
+      "checks": [
+        "station assignments",
+        "strategy"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        11
+      ],
+      "source_pdf_pages": [
+        15
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "plate_table",
+      "name_en": "Tectonic plate assignment",
+      "internal_format": "PLD",
+      "tutorial_path_example": "STA/EXAMPLE.PLD",
+      "role": "reference_input",
+      "purpose_zh": "有关板块速度信息的站点分配",
+      "source_description": "Reviewed station set",
+      "consumed_by": [
+        "X_PLATE"
+      ],
+      "produced_by": [],
+      "required_when": "Preparing applicable station motion information",
+      "checks": [
+        "identity",
+        "plate convention"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        11
+      ],
+      "source_pdf_pages": [
+        15
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "sinex_skeleton",
+      "name_en": "SINEX metadata skeleton",
+      "internal_format": "SKL",
+      "tutorial_path_example": "GEN/SINEX_INTRO.SKL",
+      "role": "configuration",
+      "purpose_zh": "输出机构等描述信息",
+      "source_description": "Reviewed institution metadata/skeleton",
+      "consumed_by": [
+        "S16",
+        "S19"
+      ],
+      "produced_by": [],
+      "required_when": "SINEX/TRO output enabled",
+      "checks": [
+        "institution/version",
+        "output type"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        9,
+        101,
+        111
+      ],
+      "source_pdf_pages": [
+        13,
+        105,
+        115
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "constants",
+      "name_en": "Constants",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${MODEL}/CONST.BSW",
+      "role": "shared_reference",
+      "purpose_zh": "软件常数",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12
+      ],
+      "source_pdf_pages": [
+        16
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "datum",
+      "name_en": "Datum definitions",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${CONFIG}/DATUM.BSW",
+      "role": "shared_reference",
+      "purpose_zh": "大地基准定义",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12,
+        19
+      ],
+      "source_pdf_pages": [
+        16,
+        23
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "leapseconds",
+      "name_en": "Leap seconds",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${CONFIG}/GPSUTC.BSW",
+      "role": "shared_reference",
+      "purpose_zh": "GPS 时间/UTC 关系",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12
+      ],
+      "source_pdf_pages": [
+        16
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "nutation",
+      "name_en": "Nutation coefficients",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${MODEL}/IAU2000R06.NUT",
+      "role": "shared_reference",
+      "purpose_zh": "章动模型",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12,
+        21
+      ],
+      "source_pdf_pages": [
+        16,
+        25
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "subdaily_pole",
+      "name_en": "Subdaily pole coefficients",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${MODEL}/DESAI2016.SUB",
+      "role": "shared_reference",
+      "purpose_zh": "亚日极移模型",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12,
+        21
+      ],
+      "source_pdf_pages": [
+        16,
+        25
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "ocean_tide_model",
+      "name_en": "Ocean tide model",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${MODEL}/OT_FES2004.TID",
+      "role": "shared_reference",
+      "purpose_zh": "海潮模型",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12
+      ],
+      "source_pdf_pages": [
+        16
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "solid_tide_model",
+      "name_en": "Solid Earth tide model",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${MODEL}/TIDE2000.TPO",
+      "role": "shared_reference",
+      "purpose_zh": "固体潮模型",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12
+      ],
+      "source_pdf_pages": [
+        16
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "gravity",
+      "name_en": "Gravity model",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${MODEL}/EGM2008_SMALL.GRV",
+      "role": "shared_reference",
+      "purpose_zh": "重力场模型",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12
+      ],
+      "source_pdf_pages": [
+        16
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "atmospheric_tide_model",
+      "name_en": "S1/S2 loading model",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${MODEL}/s1_s2_def_ce.dat",
+      "role": "shared_reference",
+      "purpose_zh": "大气潮汐负荷模型",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12
+      ],
+      "source_pdf_pages": [
+        16
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "pole_offset",
+      "name_en": "Pole offsets",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${CONFIG}/POLOFF.POL",
+      "role": "shared_reference",
+      "purpose_zh": "极移偏移资料",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12
+      ],
+      "source_pdf_pages": [
+        16
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "orbit_macro",
+      "name_en": "Orbit model definitions",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${CONFIG}/BOXWING.MAC",
+      "role": "shared_reference",
+      "purpose_zh": "轨道模型参数定义",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12,
+        26
+      ],
+      "source_pdf_pages": [
+        16,
+        30
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "satellite_events",
+      "name_en": "Satellite events",
+      "internal_format": "Bernese general/model file; specific to filename",
+      "tutorial_path_example": "${CONFIG}/SAT_2023.CRX",
+      "role": "shared_reference",
+      "purpose_zh": "卫星问题及事件记录",
+      "source_description": "Reviewed shared software/model release",
+      "consumed_by": [
+        "X_GENERAL"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by actual program panels",
+      "checks": [
+        "version",
+        "actual referenced path",
+        "model consistency"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        12,
+        30
+      ],
+      "source_pdf_pages": [
+        16,
+        34
+      ],
+      "notes": "Not per-task free text. CRX here is not Hatanaka compact observations."
+    },
+    {
+      "file_type_id": "reference_stations",
+      "name_en": "Datum station list",
+      "internal_format": "Bernese FIX",
+      "tutorial_path_example": "STA/IGS20.FIX",
+      "role": "reference_input",
+      "purpose_zh": "网络基准站选择",
+      "source_description": "Reviewed frame/project reference station list",
+      "consumed_by": [
+        "S16"
+      ],
+      "produced_by": [],
+      "required_when": "Tutorial datum definition",
+      "checks": [
+        "available reference stations",
+        "frame",
+        "network constraints"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        10,
+        100,
+        108
+      ],
+      "source_pdf_pages": [
+        14,
+        104,
+        112
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "reference_sigmas",
+      "name_en": "Reference constraints",
+      "internal_format": "Bernese SIG",
+      "tutorial_path_example": "STA/IGS20.SIG",
+      "role": "reference_input",
+      "purpose_zh": "参考约束相关资料；具体用法由配置确定",
+      "source_description": "Reviewed reference release",
+      "consumed_by": [
+        "X_CONSTRAINT"
+      ],
+      "produced_by": [],
+      "required_when": "Only when selected by program options",
+      "checks": [
+        "frame",
+        "station matching",
+        "option linkage"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        8
+      ],
+      "source_pdf_pages": [
+        12
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "apriori_coordinates",
+      "name_en": "Propagated coordinates",
+      "internal_format": "Bernese CRD",
+      "tutorial_path_example": "STA/APR_20230100.CRD",
+      "role": "generated_intermediate",
+      "purpose_zh": "当前处理历元的先验坐标",
+      "source_description": "COOVEL",
+      "consumed_by": [
+        "S10",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "produced_by": [
+        "S02"
+      ],
+      "required_when": "Tutorial coordinate preparation",
+      "checks": [
+        "epoch",
+        "frame",
+        "station mapping"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        18,
+        19,
+        20
+      ],
+      "source_pdf_pages": [
+        22,
+        23,
+        24
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "binary_observations",
+      "name_en": "Binary observations",
+      "internal_format": "Bernese code/phase header and data",
+      "tutorial_path_example": "OBS/BRST0100.CZH; OBS/BRST0100.CZO; OBS/BRST0100.PZH; OBS/BRST0100.PZO",
+      "role": "generated_intermediate",
+      "purpose_zh": "导入后供 Bernese 处理的观测",
+      "source_description": "RXOBV3",
+      "consumed_by": [
+        "S10",
+        "S11"
+      ],
+      "produced_by": [
+        "S09"
+      ],
+      "required_when": "Observation import",
+      "checks": [
+        "expected output set",
+        "usable records",
+        "log status"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        36,
+        41,
+        54
+      ],
+      "source_pdf_pages": [
+        40,
+        45,
+        58
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "baseline_observations",
+      "name_en": "Baseline observations",
+      "internal_format": "Bernese baseline observation files; names from options",
+      "tutorial_path_example": "OBS/<baseline files>",
+      "role": "generated_intermediate",
+      "purpose_zh": "基线形成及后续相位处理",
+      "source_description": "SNGDIF and subsequent processing",
+      "consumed_by": [
+        "S12",
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "produced_by": [
+        "S11"
+      ],
+      "required_when": "Tutorial double-difference processing",
+      "checks": [
+        "station pairing",
+        "data overlap",
+        "actual output"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        45,
+        49,
+        54
+      ],
+      "source_pdf_pages": [
+        49,
+        53,
+        58
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "preliminary_estimates",
+      "name_en": "Preliminary estimates",
+      "internal_format": "Coordinate/troposphere outputs selected in GPSEST",
+      "tutorial_path_example": "STA/<preliminary>.CRD; ATM/<preliminary>.TRP",
+      "role": "generated_intermediate",
+      "purpose_zh": "初步网络估计供有关后续步骤使用",
+      "source_description": "GPSEST",
+      "consumed_by": [
+        "S14"
+      ],
+      "produced_by": [
+        "S13"
+      ],
+      "required_when": "Tutorial preliminary network stage",
+      "checks": [
+        "options",
+        "station/time",
+        "actual logs"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        65,
+        69
+      ],
+      "source_pdf_pages": [
+        69,
+        73
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "fixed_normal_equation",
+      "name_en": "Final-network normal equation",
+      "internal_format": "Bernese NQ0",
+      "tutorial_path_example": "SOL/FIX_20230100.NQ0",
+      "role": "generated_intermediate",
+      "purpose_zh": "相应最终网络阶段建立的正规方程",
+      "source_description": "GPSEST",
+      "consumed_by": [
+        "S16"
+      ],
+      "produced_by": [
+        "S15"
+      ],
+      "required_when": "Tutorial final-network setup",
+      "checks": [
+        "actual session",
+        "program completion",
+        "selected options"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        96,
+        97,
+        100
+      ],
+      "source_pdf_pages": [
+        100,
+        101,
+        104
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "final_coordinates",
+      "name_en": "Final daily coordinates",
+      "internal_format": "Bernese CRD",
+      "tutorial_path_example": "STA/FIN_20230100.CRD",
+      "role": "scientific_output",
+      "purpose_zh": "当期坐标解",
+      "source_description": "ADDNEQ2",
+      "consumed_by": [
+        "S17",
+        "S18",
+        "S19"
+      ],
+      "produced_by": [
+        "S16"
+      ],
+      "required_when": "Daily coordinate solution",
+      "checks": [
+        "frame",
+        "epoch",
+        "reference checks",
+        "actual output"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        106,
+        110,
+        111
+      ],
+      "source_pdf_pages": [
+        110,
+        114,
+        115
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "troposphere_internal",
+      "name_en": "Troposphere estimates",
+      "internal_format": "Bernese TRP",
+      "tutorial_path_example": "ATM/FIN_20230100.TRP",
+      "role": "scientific_output",
+      "purpose_zh": "内部对流层结果",
+      "source_description": "ADDNEQ2",
+      "consumed_by": [
+        "X_ARCHIVE"
+      ],
+      "produced_by": [
+        "S16"
+      ],
+      "required_when": "Troposphere output selected",
+      "checks": [
+        "time",
+        "parameters",
+        "output settings"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        101,
+        111
+      ],
+      "source_pdf_pages": [
+        105,
+        115
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "troposphere_sinex",
+      "name_en": "Troposphere exchange output",
+      "internal_format": "Troposphere SINEX",
+      "tutorial_path_example": "ATM/FIN_20230100.TRO",
+      "role": "scientific_output",
+      "purpose_zh": "对流层交换结果",
+      "source_description": "ADDNEQ2",
+      "consumed_by": [
+        "X_ARCHIVE"
+      ],
+      "produced_by": [
+        "S16"
+      ],
+      "required_when": "TRO output selected; optional",
+      "checks": [
+        "metadata",
+        "time system",
+        "station identity"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        101,
+        104,
+        111
+      ],
+      "source_pdf_pages": [
+        105,
+        108,
+        115
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "final_normal_equation",
+      "name_en": "Daily final normal equation",
+      "internal_format": "Bernese NQ0",
+      "tutorial_path_example": "SOL/FIN_20230100.NQ0",
+      "role": "scientific_output",
+      "purpose_zh": "日解正规方程",
+      "source_description": "ADDNEQ2",
+      "consumed_by": [
+        "S19"
+      ],
+      "produced_by": [
+        "S16"
+      ],
+      "required_when": "As selected in daily solution options",
+      "checks": [
+        "content",
+        "station/session",
+        "options"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        110,
+        111
+      ],
+      "source_pdf_pages": [
+        114,
+        115
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "reduced_normal_equation",
+      "name_en": "Reduced normal equation",
+      "internal_format": "Bernese NQ0",
+      "tutorial_path_example": "SOL/RED_20230100.NQ0",
+      "role": "scientific_output",
+      "purpose_zh": "消去有关参数后的简化正规方程",
+      "source_description": "ADDNEQ2",
+      "consumed_by": [
+        "X_VELOCITY"
+      ],
+      "produced_by": [
+        "S19"
+      ],
+      "required_when": "Optional reduced-solution extension",
+      "checks": [
+        "retained parameters",
+        "epoch",
+        "actual output"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        111,
+        113
+      ],
+      "source_pdf_pages": [
+        115,
+        117
+      ],
+      "notes": ""
+    },
+    {
+      "file_type_id": "coordinate_sinex",
+      "name_en": "Coordinate SINEX",
+      "internal_format": "SINEX with configured content",
+      "tutorial_path_example": "<output configured in ADDNEQ2>",
+      "role": "scientific_output",
+      "purpose_zh": "坐标/正规方程交换文件",
+      "source_description": "ADDNEQ2",
+      "consumed_by": [
+        "X_ARCHIVE"
+      ],
+      "produced_by": [
+        "S19"
+      ],
+      "required_when": "SINEX output selected",
+      "checks": [
+        "content type",
+        "metadata",
+        "frame",
+        "parameters"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        111,
+        112,
+        113
+      ],
+      "source_pdf_pages": [
+        115,
+        116,
+        117
+      ],
+      "notes": "Do not invent exact extension/path from suffix alone."
+    },
+    {
+      "file_type_id": "pcf",
+      "name_en": "Process control file",
+      "internal_format": "Bernese PCF",
+      "tutorial_path_example": "${U}/PCF/<selected>.PCF",
+      "role": "processing_configuration",
+      "purpose_zh": "脚本、依赖、选项目录和流程变量",
+      "source_description": "Actual installed example plus reviewed modifications",
+      "consumed_by": [
+        "X_EXEC"
+      ],
+      "produced_by": [],
+      "required_when": "Automated BPE execution",
+      "checks": [
+        "provenance",
+        "dependencies",
+        "variables",
+        "software compatibility"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        84,
+        85,
+        86
+      ],
+      "source_pdf_pages": [
+        88,
+        89,
+        90
+      ],
+      "notes": "TUTORIAL.PCF covers ambiguity exercise only; no complete RNX2SNX PCF is supplied here."
+    },
+    {
+      "file_type_id": "program_options",
+      "name_en": "Program options",
+      "internal_format": "Version-specific Bernese program input/options",
+      "tutorial_path_example": "${U}/OPT/<option directory>/<program input>",
+      "role": "processing_configuration",
+      "purpose_zh": "具体处理程序的选项",
+      "source_description": "Installed reviewed option directories",
+      "consumed_by": [
+        "X_EXEC"
+      ],
+      "produced_by": [],
+      "required_when": "As referenced by PCF/program",
+      "checks": [
+        "version",
+        "references",
+        "allowed task changes"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        84,
+        85
+      ],
+      "source_pdf_pages": [
+        88,
+        89
+      ],
+      "notes": "Actual paths and file set require installed environment confirmation."
+    },
+    {
+      "file_type_id": "processing_scripts",
+      "name_en": "BPE processing scripts",
+      "internal_format": "Installed Bernese scripts",
+      "tutorial_path_example": "<actual script directory>",
+      "role": "processing_dependency",
+      "purpose_zh": "调用具体处理程序",
+      "source_description": "Licensed installed environment",
+      "consumed_by": [
+        "X_EXEC"
+      ],
+      "produced_by": [],
+      "required_when": "Referenced BPE steps",
+      "checks": [
+        "availability",
+        "version",
+        "permissions"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        84,
+        85
+      ],
+      "source_pdf_pages": [
+        88,
+        89
+      ],
+      "notes": "No licensed scripts are copied into this research package."
+    },
+    {
+      "file_type_id": "runtime_logs",
+      "name_en": "Runtime logs/protocols",
+      "internal_format": "BPE/program-specific text",
+      "tutorial_path_example": "BPE/<protocol>; OUT/<program output>",
+      "role": "execution_evidence",
+      "purpose_zh": "真实执行状态与错误",
+      "source_description": "Actual Bernese programs",
+      "consumed_by": [
+        "X_COLLECT"
+      ],
+      "produced_by": [
+        "X_EXEC"
+      ],
+      "required_when": "Actual run only",
+      "checks": [
+        "step identity",
+        "completion/error",
+        "expected outputs"
+      ],
+      "evidence_status": "tutorial_fact",
+      "source_id": "S2",
+      "source_printed_pages": [
+        19,
+        84
+      ],
+      "source_pdf_pages": [
+        23,
+        88
+      ],
+      "notes": "No runtime logs are claimed to have been produced."
+    }
+  ]
+}

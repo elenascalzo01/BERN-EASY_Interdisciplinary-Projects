@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "User English file reference",
+      "filename": "BERN_EASY_T4_1_Team_Reference_English(1).pdf",
+      "sha256": "3ee89b870b9fd3786de67b9d6f37301720e3d2d7fd9ce83f6f213e092e0685bc",
+      "included_in_package": true,
+      "printed_to_pdf_page_offset": null,
+      "url": null,
+      "notes": "URLs are source locators, not evidence of a current download test."
+    },
+    {
+      "source_id": "S2",
+      "title": "Bernese 5.4 Tutorial, Dach and Arnold, September 2026",
+      "filename": "TERMINAL.pdf",
+      "sha256": "ac76724c673d53fbd2edf5a68c05a2438fd9f1d3f1ab5232c97d6bf49f47b45f",
+      "included_in_package": false,
+      "printed_to_pdf_page_offset": 4,
+      "url": "https://www.bernese.unibe.ch/docs/TERMINAL.pdf",
+      "notes": "URLs are source locators, not evidence of a current download test."
+    }
+  ]
+}

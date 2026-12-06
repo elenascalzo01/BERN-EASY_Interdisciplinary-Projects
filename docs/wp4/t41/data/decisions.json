@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "team_confirmed_decisions": [],
+  "note": "No team approval record was supplied. User scope confirmation is recorded separately and is not team approval.",
+  "decisions": [
+    {
+      "id": "D01",
+      "topic": "T4.1 scope",
+      "status": "user_confirmed_scope",
+      "statement": "User requested a file/flow research map with Python-readable tables and hand-off definitions.",
+      "evidence": "Current user task instruction",
+      "owner": "Qingying"
+    },
+    {
+      "id": "D02",
+      "topic": "Research case",
+      "status": "package_research_choice",
+      "statement": "Map the INTRO tutorial, using a single daily case for the core and separate optional multi-day extensions.",
+      "evidence": "S2 plus package scope; not evidence of team approval",
+      "owner": "Package author"
+    },
+    {
+      "id": "D03",
+      "topic": "First production workflow",
+      "status": "pending_team_confirmation",
+      "statement": "Confirm full RNX2SNX, PPP or another installed flow and actual configuration release.",
+      "evidence": null,
+      "owner": "Team/tutor"
+    },
+    {
+      "id": "D04",
+      "topic": "Copy/decompress/import boundary",
+      "status": "pending_team_confirmation",
+      "statement": "Assign each file operation once between B4 preparation and selected BPE scripts.",
+      "evidence": null,
+      "owner": "WP3/WP4/integration"
+    },
+    {
+      "id": "D05",
+      "topic": "Runtime paths and permissions",
+      "status": "pending_team_confirmation",
+      "statement": "Confirm real host/container paths, user environment and execution account.",
+      "evidence": null,
+      "owner": "Environment/integration"
+    },
+    {
+      "id": "D06",
+      "topic": "Required inputs and quality policy",
+      "status": "pending_team_confirmation",
+      "statement": "Approve required_when conditions, gap thresholds, source compatibility and blocking policies.",
+      "evidence": null,
+      "owner": "Validation/tutor"
+    },
+    {
+      "id": "D07",
+      "topic": "Application hand-off names",
+      "status": "pending_team_confirmation",
+      "statement": "Confirm proposed fields against shared team schemas; do not deploy directly as API contract.",
+      "evidence": null,
+      "owner": "Backend/module leads"
+    },
+    {
+      "id": "D08",
+      "topic": "Final scientific outputs",
+      "status": "pending_team_confirmation",
+      "statement": "Confirm output options, reference comparison setup and archive/export policy.",
+      "evidence": null,
+      "owner": "WP4/validation/tutor"
+    }
+  ]
+}

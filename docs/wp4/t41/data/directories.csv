@@ -1,0 +1,8 @@
+﻿variable,meaning,example,status
+${C},Bernese software area,<installation-root>,tutorial_fact_runtime_path_pending
+${D},Reusable external source data,<data-root>/DATAPOOL,tutorial_fact_runtime_path_pending
+${P},Parent of campaigns,<data-root>/CAMPAIGN54,tutorial_fact_runtime_path_pending
+${S},Archived scientific results/settings,<data-root>/SAVEDISK,tutorial_fact_runtime_path_pending
+${U},Bernese user environment,<actual-user-environment>,tutorial_fact_runtime_path_pending
+${CONFIG},Shared configuration location,${C}/GLOBAL/CONFIG (tutorial),tutorial_fact_runtime_path_pending
+${MODEL},Shared model location,${C}/GLOBAL/MODEL (tutorial),tutorial_fact_runtime_path_pending

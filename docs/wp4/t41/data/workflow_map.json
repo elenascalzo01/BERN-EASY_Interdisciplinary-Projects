@@ -1,0 +1,790 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "bernese54_intro_tutorial_research",
+  "workflow_kind": "documentation_map_not_execution_plan",
+  "selection_status": "selected_for_this_research_package_not_team_approved_product_scope",
+  "title": "INTRO tutorial daily regional-network workflow",
+  "software_reference": "Bernese GNSS Software 5.4, tutorial September 2026",
+  "team_approved": false,
+  "runtime_verified": false,
+  "case": {
+    "date": "2023-01-10",
+    "year": 2023,
+    "doy": 10,
+    "bernese_session": "0100",
+    "campaign_name": "INTRO",
+    "systems": [
+      "G",
+      "R",
+      "E"
+    ],
+    "frame_family": "IGS20",
+    "stations": [
+      "BRST",
+      "GANP",
+      "HERT",
+      "JOZ2",
+      "LAMA",
+      "MATE",
+      "MIKL",
+      "MORP",
+      "ONSA",
+      "ORID",
+      "PTBB",
+      "TLSE",
+      "VILL",
+      "WSRT",
+      "WTZR",
+      "WTZZ",
+      "ZIM2",
+      "ZIMM"
+    ],
+    "case_status": "research_case_proposal",
+    "observation_sampling_seconds": null,
+    "processing_sampling_seconds": null,
+    "sampling_note": "Verify actual records and per-program settings; no universal sampling is assumed."
+  },
+  "steps": [
+    {
+      "step_id": "S01",
+      "title_zh": "设置 Campaign 和处理 session",
+      "programs": [
+        "Bernese menu/environment"
+      ],
+      "inputs": [
+        "session_table"
+      ],
+      "outputs": [],
+      "depends_on": [],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        15,
+        16,
+        17
+      ],
+      "source_pdf_pages": [
+        19,
+        20,
+        21
+      ],
+      "notes": "Context includes selected station list, date, systems, reference choices and paths; this is not executable configuration."
+    },
+    {
+      "step_id": "S02",
+      "title_zh": "传播先验坐标到当前历元",
+      "programs": [
+        "COOVEL"
+      ],
+      "inputs": [
+        "station_coordinates",
+        "station_velocities",
+        "postseismic",
+        "datum"
+      ],
+      "outputs": [
+        "apriori_coordinates"
+      ],
+      "depends_on": [
+        "S01"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        18,
+        19,
+        20
+      ],
+      "source_pdf_pages": [
+        22,
+        23,
+        24
+      ],
+      "notes": "PSD applied only where applicable."
+    },
+    {
+      "step_id": "S03",
+      "title_zh": "准备内部 EOP",
+      "programs": [
+        "POLUPD"
+      ],
+      "inputs": [
+        "eop_external",
+        "nutation",
+        "subdaily_pole"
+      ],
+      "outputs": [
+        "eop_bernese"
+      ],
+      "depends_on": [
+        "S01"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        21,
+        22,
+        23
+      ],
+      "source_pdf_pages": [
+        25,
+        26,
+        27
+      ],
+      "notes": ""
+    },
+    {
+      "step_id": "S04",
+      "title_zh": "生成标准轨道",
+      "programs": [
+        "ORBGEN"
+      ],
+      "inputs": [
+        "precise_orbit",
+        "eop_bernese",
+        "satellite_info",
+        "orbit_macro"
+      ],
+      "outputs": [
+        "standard_orbit"
+      ],
+      "depends_on": [
+        "S03"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        24,
+        26,
+        27,
+        29
+      ],
+      "source_pdf_pages": [
+        28,
+        30,
+        31,
+        33
+      ],
+      "notes": "Full model references are selected by actual program options; list is a research summary, not exhaustive command input."
+    },
+    {
+      "step_id": "S05",
+      "title_zh": "提取卫星钟差",
+      "programs": [
+        "SATCLK2"
+      ],
+      "inputs": [
+        "precise_orbit"
+      ],
+      "outputs": [
+        "clock_internal"
+      ],
+      "depends_on": [
+        "S01"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        30,
+        31,
+        32
+      ],
+      "source_pdf_pages": [
+        34,
+        35,
+        36
+      ],
+      "notes": ""
+    },
+    {
+      "step_id": "S06",
+      "title_zh": "转换偏差产品",
+      "programs": [
+        "BIA2OSB"
+      ],
+      "inputs": [
+        "bias_external"
+      ],
+      "outputs": [
+        "bias_internal"
+      ],
+      "depends_on": [
+        "S01"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        31,
+        32
+      ],
+      "source_pdf_pages": [
+        35,
+        36
+      ],
+      "notes": "May reuse a reviewed compatible internal product instead; required route must be confirmed."
+    },
+    {
+      "step_id": "S08",
+      "title_zh": "可选观测可用性统计",
+      "programs": [
+        "RNXGRA"
+      ],
+      "inputs": [
+        "rinex_observation"
+      ],
+      "outputs": [],
+      "depends_on": [
+        "S01"
+      ],
+      "scope": "optional_statistics",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        33,
+        34,
+        35
+      ],
+      "source_pdf_pages": [
+        37,
+        38,
+        39
+      ],
+      "notes": "Optional tutorial statistics; later program validation cannot infer actual pass from this map."
+    },
+    {
+      "step_id": "S09",
+      "title_zh": "导入 RINEX 观测",
+      "programs": [
+        "RXOBV3"
+      ],
+      "inputs": [
+        "rinex_observation",
+        "station_info",
+        "abbreviations",
+        "observation_selection",
+        "antenna_pcv",
+        "satellite_info"
+      ],
+      "outputs": [
+        "binary_observations"
+      ],
+      "depends_on": [
+        "S01"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "source_pdf_pages": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "notes": "No mandatory dependency on optional S08; exact panel inputs need the real setup."
+    },
+    {
+      "step_id": "S10",
+      "title_zh": "接收机钟同步",
+      "programs": [
+        "CODSPP"
+      ],
+      "inputs": [
+        "binary_observations",
+        "apriori_coordinates",
+        "standard_orbit",
+        "clock_internal",
+        "bias_internal"
+      ],
+      "outputs": [],
+      "depends_on": [
+        "S02",
+        "S04",
+        "S05",
+        "S06",
+        "S09"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "source_pdf_pages": [
+        45,
+        46,
+        47,
+        48
+      ],
+      "notes": "Processing can update observation records; no invented new filename is declared."
+    },
+    {
+      "step_id": "S11",
+      "title_zh": "形成基线",
+      "programs": [
+        "SNGDIF"
+      ],
+      "inputs": [
+        "binary_observations",
+        "abbreviations"
+      ],
+      "outputs": [
+        "baseline_observations"
+      ],
+      "depends_on": [
+        "S10"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        45,
+        46,
+        47,
+        48
+      ],
+      "source_pdf_pages": [
+        49,
+        50,
+        51,
+        52
+      ],
+      "notes": "Baseline strategy and exact outputs from settings."
+    },
+    {
+      "step_id": "S12",
+      "title_zh": "相位基线预处理",
+      "programs": [
+        "MAUPRP"
+      ],
+      "inputs": [
+        "baseline_observations",
+        "standard_orbit",
+        "apriori_coordinates",
+        "antenna_pcv",
+        "bias_internal"
+      ],
+      "outputs": [],
+      "depends_on": [
+        "S11"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "source_pdf_pages": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "notes": "Updates/flags observations; exact processing options are not prescribed here."
+    },
+    {
+      "step_id": "S13A",
+      "title_zh": "残差筛查及标记",
+      "programs": [
+        "GPSEST",
+        "RESRMS",
+        "SATMRK"
+      ],
+      "inputs": [
+        "baseline_observations",
+        "standard_orbit",
+        "apriori_coordinates",
+        "station_info",
+        "antenna_pcv"
+      ],
+      "outputs": [],
+      "depends_on": [
+        "S12"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "source_pdf_pages": [
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "notes": "A grouped research stage; actual internal substeps/iterations must be read from configuration."
+    },
+    {
+      "step_id": "S13",
+      "title_zh": "首次网络解",
+      "programs": [
+        "GPSEST"
+      ],
+      "inputs": [
+        "baseline_observations",
+        "apriori_coordinates",
+        "standard_orbit",
+        "ionosphere_model",
+        "station_info"
+      ],
+      "outputs": [
+        "preliminary_estimates"
+      ],
+      "depends_on": [
+        "S13A"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "source_pdf_pages": [
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "notes": "Float solution; not the final accepted coordinates."
+    },
+    {
+      "step_id": "S14",
+      "title_zh": "模糊度处理",
+      "programs": [
+        "GPSEST",
+        "BPE ambiguity scripts where selected"
+      ],
+      "inputs": [
+        "baseline_observations",
+        "preliminary_estimates",
+        "bias_internal",
+        "ionosphere_model",
+        "antenna_pcv"
+      ],
+      "outputs": [],
+      "depends_on": [
+        "S13"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        70,
+        71,
+        80,
+        84,
+        85,
+        86,
+        87,
+        92
+      ],
+      "source_pdf_pages": [
+        74,
+        75,
+        84,
+        88,
+        89,
+        90,
+        91,
+        96
+      ],
+      "notes": "QIF/short-baseline and other strategies depend on baseline/setup; TUTORIAL.PCF is this exercise subset."
+    },
+    {
+      "step_id": "S15",
+      "title_zh": "最终网络阶段建立正规方程",
+      "programs": [
+        "GPSEST"
+      ],
+      "inputs": [
+        "baseline_observations",
+        "standard_orbit",
+        "eop_bernese",
+        "apriori_coordinates",
+        "station_info",
+        "antenna_pcv",
+        "vmf_grid",
+        "ocean_loading",
+        "atmospheric_loading"
+      ],
+      "outputs": [
+        "fixed_normal_equation"
+      ],
+      "depends_on": [
+        "S14"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "source_pdf_pages": [
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "notes": "VMF grids only with VMF option; options may use alternate atmosphere model. Some inputs are conditional per catalogue."
+    },
+    {
+      "step_id": "S16",
+      "title_zh": "日解及基准约束",
+      "programs": [
+        "ADDNEQ2"
+      ],
+      "inputs": [
+        "fixed_normal_equation",
+        "reference_stations",
+        "station_info",
+        "sinex_skeleton"
+      ],
+      "outputs": [
+        "final_coordinates",
+        "final_normal_equation",
+        "troposphere_internal",
+        "troposphere_sinex"
+      ],
+      "depends_on": [
+        "S15"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "source_pdf_pages": [
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "notes": "Troposphere exports and skeleton conditional on output options; not all declared outputs mandatory."
+    },
+    {
+      "step_id": "S17",
+      "title_zh": "检查基准站坐标",
+      "programs": [
+        "HELMR1"
+      ],
+      "inputs": [
+        "final_coordinates",
+        "station_coordinates"
+      ],
+      "outputs": [],
+      "depends_on": [
+        "S16"
+      ],
+      "scope": "core_daily",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        106,
+        107,
+        108
+      ],
+      "source_pdf_pages": [
+        110,
+        111,
+        112
+      ],
+      "notes": "A failed reference check may require revising constraints and rerunning S16; remediation loop is prose, not automatic DAG execution."
+    },
+    {
+      "step_id": "S18",
+      "title_zh": "多日重复性检查",
+      "programs": [
+        "COMPAR2"
+      ],
+      "inputs": [
+        "final_coordinates"
+      ],
+      "outputs": [],
+      "depends_on": [
+        "S17"
+      ],
+      "scope": "multi_session_extension",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        108,
+        109,
+        110
+      ],
+      "source_pdf_pages": [
+        112,
+        113,
+        114
+      ],
+      "notes": "Requires multiple daily solutions; not available from one day. Account for epoch/velocity effects."
+    },
+    {
+      "step_id": "S19",
+      "title_zh": "缩减日解及 SINEX 输出",
+      "programs": [
+        "ADDNEQ2"
+      ],
+      "inputs": [
+        "final_normal_equation",
+        "final_coordinates",
+        "sinex_skeleton"
+      ],
+      "outputs": [
+        "reduced_normal_equation",
+        "coordinate_sinex"
+      ],
+      "depends_on": [
+        "S16"
+      ],
+      "scope": "optional_output_extension",
+      "evidence_status": "tutorial_fact",
+      "execution_status": "documented_not_executed",
+      "source_id": "S2",
+      "source_printed_pages": [
+        110,
+        111,
+        112,
+        113
+      ],
+      "source_pdf_pages": [
+        114,
+        115,
+        116,
+        117
+      ],
+      "notes": "Only if selected; exact fields and outputs depend on the target setup."
+    }
+  ],
+  "external_contexts": [
+    {
+      "step_id": "X_NAV",
+      "meaning": "Other navigation-dependent workflows; outside selected case"
+    },
+    {
+      "step_id": "X_EXTCLK",
+      "meaning": "External-clock-dependent program options; not a mandatory extra stage"
+    },
+    {
+      "step_id": "X_ATX",
+      "meaning": "Reference preparation using ATX2PCV where needed; not per-task mandatory"
+    },
+    {
+      "step_id": "X_CLUSTER",
+      "meaning": "Clustering if required by selected network strategy"
+    },
+    {
+      "step_id": "X_PLATE",
+      "meaning": "Preparing plate-related motion/reference information"
+    },
+    {
+      "step_id": "X_GENERAL",
+      "meaning": "General-file references in applicable program options; not a program"
+    },
+    {
+      "step_id": "X_CONSTRAINT",
+      "meaning": "Reference constraint inputs where selected"
+    },
+    {
+      "step_id": "X_EXEC",
+      "meaning": "Future BPE execution integration context; not implemented"
+    },
+    {
+      "step_id": "X_COLLECT",
+      "meaning": "Future result/log collection integration context; not implemented"
+    },
+    {
+      "step_id": "X_ARCHIVE",
+      "meaning": "Archive/export selected outputs; policy pending"
+    },
+    {
+      "step_id": "X_VELOCITY",
+      "meaning": "Multi-epoch velocity extension; outside single-day core"
+    }
+  ],
+  "dependency_semantics": "Logical research-stage prerequisites, not PCF PID/WAIT, scheduling instructions or a full panel input specification. Program stages may update files in place. Input presence is conditional on required_when.",
+  "limitations": [
+    "Not the complete installed RNX2SNX.PCF.",
+    "No executable PCF, command, template, licensed scripts or real GNSS data included.",
+    "Optional and multi-session branches require corresponding settings and extra inputs.",
+    "No scientific thresholds or runtime success are inferred."
+  ]
+}
