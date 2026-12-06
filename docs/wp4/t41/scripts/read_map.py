@@ -128,7 +128,7 @@ def main():
             print(record['file_type_id'], '-', record['name_en'])
     elif args.command == 'list-steps':
         for record in package['workflow']['steps']:
-            print(record['step_id'], '-', record['title_zh'], '-', ', '.join(record['programs']))
+            print(record['step_id'], '-', record['title_en'], '-', ', '.join(record['programs']))
     else:
         records, key = ((package['files'], 'file_type_id') if args.command == 'file'
                         else (package['workflow']['steps'], 'step_id'))
