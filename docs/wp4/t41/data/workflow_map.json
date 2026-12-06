@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "workflow_id": "bernese54_intro_tutorial_research",
   "workflow_kind": "documentation_map_not_execution_plan",
   "selection_status": "selected_for_this_research_package_not_team_approved_product_scope",
@@ -47,7 +47,7 @@
   "steps": [
     {
       "step_id": "S01",
-      "title_zh": "设置 Campaign 和处理 session",
+      "title_en": "Set up the Campaign and processing session",
       "programs": [
         "Bernese menu/environment"
       ],
@@ -74,7 +74,7 @@
     },
     {
       "step_id": "S02",
-      "title_zh": "传播先验坐标到当前历元",
+      "title_en": "Propagate a priori coordinates to the current epoch",
       "programs": [
         "COOVEL"
       ],
@@ -108,7 +108,7 @@
     },
     {
       "step_id": "S03",
-      "title_zh": "准备内部 EOP",
+      "title_en": "Prepare internal EOP",
       "programs": [
         "POLUPD"
       ],
@@ -141,7 +141,7 @@
     },
     {
       "step_id": "S04",
-      "title_zh": "生成标准轨道",
+      "title_en": "Generate standard orbits",
       "programs": [
         "ORBGEN"
       ],
@@ -177,7 +177,7 @@
     },
     {
       "step_id": "S05",
-      "title_zh": "提取卫星钟差",
+      "title_en": "Extract satellite clocks",
       "programs": [
         "SATCLK2"
       ],
@@ -208,7 +208,7 @@
     },
     {
       "step_id": "S06",
-      "title_zh": "转换偏差产品",
+      "title_en": "Convert bias products",
       "programs": [
         "BIA2OSB"
       ],
@@ -237,7 +237,7 @@
     },
     {
       "step_id": "S08",
-      "title_zh": "可选观测可用性统计",
+      "title_en": "Optional observation availability statistics",
       "programs": [
         "RNXGRA"
       ],
@@ -266,7 +266,7 @@
     },
     {
       "step_id": "S09",
-      "title_zh": "导入 RINEX 观测",
+      "title_en": "Import RINEX observations",
       "programs": [
         "RXOBV3"
       ],
@@ -308,7 +308,7 @@
     },
     {
       "step_id": "S10",
-      "title_zh": "接收机钟同步",
+      "title_en": "Synchronize receiver clocks",
       "programs": [
         "CODSPP"
       ],
@@ -347,7 +347,7 @@
     },
     {
       "step_id": "S11",
-      "title_zh": "形成基线",
+      "title_en": "Form baselines",
       "programs": [
         "SNGDIF"
       ],
@@ -381,7 +381,7 @@
     },
     {
       "step_id": "S12",
-      "title_zh": "相位基线预处理",
+      "title_en": "Preprocess phase baselines",
       "programs": [
         "MAUPRP"
       ],
@@ -420,7 +420,7 @@
     },
     {
       "step_id": "S13A",
-      "title_zh": "残差筛查及标记",
+      "title_en": "Screen and flag residuals",
       "programs": [
         "GPSEST",
         "RESRMS",
@@ -469,7 +469,7 @@
     },
     {
       "step_id": "S13",
-      "title_zh": "首次网络解",
+      "title_en": "Compute the initial network solution",
       "programs": [
         "GPSEST"
       ],
@@ -508,7 +508,7 @@
     },
     {
       "step_id": "S14",
-      "title_zh": "模糊度处理",
+      "title_en": "Process ambiguities",
       "programs": [
         "GPSEST",
         "BPE ambiguity scripts where selected"
@@ -552,7 +552,7 @@
     },
     {
       "step_id": "S15",
-      "title_zh": "最终网络阶段建立正规方程",
+      "title_en": "Form normal equations in the final network stage",
       "programs": [
         "GPSEST"
       ],
@@ -597,7 +597,7 @@
     },
     {
       "step_id": "S16",
-      "title_zh": "日解及基准约束",
+      "title_en": "Compute the daily solution and apply datum constraints",
       "programs": [
         "ADDNEQ2"
       ],
@@ -640,7 +640,7 @@
     },
     {
       "step_id": "S17",
-      "title_zh": "检查基准站坐标",
+      "title_en": "Check reference station coordinates",
       "programs": [
         "HELMR1"
       ],
@@ -670,7 +670,7 @@
     },
     {
       "step_id": "S18",
-      "title_zh": "多日重复性检查",
+      "title_en": "Check multi-day repeatability",
       "programs": [
         "COMPAR2"
       ],
@@ -699,7 +699,7 @@
     },
     {
       "step_id": "S19",
-      "title_zh": "缩减日解及 SINEX 输出",
+      "title_en": "Produce reduced daily solutions and SINEX output",
       "programs": [
         "ADDNEQ2"
       ],

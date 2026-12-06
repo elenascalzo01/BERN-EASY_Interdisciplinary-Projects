@@ -1,9 +1,9 @@
 ﻿id,topic,status,statement,evidence,owner
-D01,T4.1 scope,user_confirmed_scope,User requested a file/flow research map with Python-readable tables and hand-off definitions.,Current user task instruction,Qingying
+D01,T4.1 scope,user_confirmed_scope,User requested a file/flow research map with Python-readable tables and hand-off definitions.,Current user task instruction,Owner
 D02,Research case,package_research_choice,"Map the INTRO tutorial, using a single daily case for the core and separate optional multi-day extensions.",S2 plus package scope; not evidence of team approval,Package author
-D03,First production workflow,pending_team_confirmation,"Confirm full RNX2SNX, PPP or another installed flow and actual configuration release.",,Team/tutor
-D04,Copy/decompress/import boundary,pending_team_confirmation,Assign each file operation once between B4 preparation and selected BPE scripts.,,WP3/WP4/integration
-D05,Runtime paths and permissions,pending_team_confirmation,"Confirm real host/container paths, user environment and execution account.",,Environment/integration
-D06,Required inputs and quality policy,pending_team_confirmation,"Approve required_when conditions, gap thresholds, source compatibility and blocking policies.",,Validation/tutor
-D07,Application hand-off names,pending_team_confirmation,Confirm proposed fields against shared team schemas; do not deploy directly as API contract.,,Backend/module leads
-D08,Final scientific outputs,pending_team_confirmation,"Confirm output options, reference comparison setup and archive/export policy.",,WP4/validation/tutor
+D03,First production workflow,pending_team_confirmation,"Confirm full RNX2SNX, PPP or another installed flow and actual configuration release.",None,Team/tutor
+D04,Copy/decompress/import boundary,pending_team_confirmation,Assign each file operation once between B4 preparation and selected BPE scripts.,None,WP3/WP4/integration
+D05,Runtime paths and permissions,pending_team_confirmation,"Confirm real host/container paths, user environment and execution account.",None,Environment/integration
+D06,Required inputs and quality policy,pending_team_confirmation,"Approve required_when conditions, gap thresholds, source compatibility and blocking policies.",None,Validation/tutor
+D07,Application hand-off names,pending_team_confirmation,Confirm proposed fields against shared team schemas; do not deploy directly as API contract.,None,Backend/module leads
+D08,Final scientific outputs,pending_team_confirmation,"Confirm output options, reference comparison setup and archive/export policy.",None,WP4/validation/tutor
