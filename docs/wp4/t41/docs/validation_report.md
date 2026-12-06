@@ -1,4 +1,4 @@
-# Package verification / 文件包检查
+# Package verification
 
 Date: 2026-12-06
 

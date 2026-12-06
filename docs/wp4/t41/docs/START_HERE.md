@@ -1,47 +1,49 @@
-# 这份 T4.1 文件包怎样用
+# How to use this T4.1 package
 
-这次交付的不是另一份只有文字的 PDF，而是同一份研究的三个可用视图：CSV 方便查表，JSON 方便 Python 读取，Markdown 方便在 GitHub 上直接阅读。
+This research package has three views: CSV for browsing tables, JSON for Python, and Markdown for reading on GitHub.
 
-## 1. 先弄清文件分类
+## 1. Understand the file catalogue
 
-打开 `data/file_catalogue.csv` 或 `docs/file_catalogue.md`。每行是一类文件在某种角色下的说明，包括用途、内部格式、来源、目录示例、使用阶段、产生者、适用条件及教程依据。
+Open `data/file_catalogue.csv` or `docs/file_catalogue.md`. Each row describes a file type in a particular role, including its purpose, internal format, source, example location, consuming and producing stages, applicability and tutorial references.
 
-这里不是“我们已经下载了 56 个文件”。这是 56 个文件类型/角色条目；一个任务可能需要其中一部分，也可能同类需要很多实际文件。收到哪些真实文件，要另建任务 inventory。
+The 56 entries are file types and roles, not 56 downloaded files. A task may need only some of these types and may need several actual files of one type. Record received files in a separate task inventory.
 
-## 2. 再看流程怎样连接
+## 2. Follow the workflow
 
-打开 `docs/workflow.md`。本次研究明确选择 INTRO 教程中的区域网处理，并把多日重复性、可选 SINEX 等单列。它不是已批准产品范围，也不是完整 RNX2SNX.PCF 的重建。
+Open `docs/workflow.md`. The research case is the INTRO regional-network tutorial. Multi-day repeatability and optional SINEX outputs are listed separately. This is a research choice, not an approved production scope or a reconstruction of the complete RNX2SNX.PCF.
 
-每个阶段都有输入 ID、程序、输出 ID、依赖和原文页码。例如 `S09` 使用 `rinex_observation` 等材料，运行程序为 RXOBV3，生成 `binary_observations`。到文件目录查相应 ID，就能看到文件用途和位置示例。
+Each stage records input IDs, programs, output IDs, dependencies and source pages. For example, `S09` consumes `rinex_observation` and related materials, uses RXOBV3, and produces `binary_observations`. Look up those IDs in the catalogue to find their roles and example locations.
 
-并不是每步都产生新文件名。有些步骤更新同一类观测或生成报告，因此输出列表为空时看 notes，不要误解为该程序什么都不做。共享一般文件和可选输入不全部展开为运行命令。
+Some programs update existing observations or produce reports rather than a new named file. Read the notes when an output list is empty. Shared references and optional inputs are not expanded into executable commands.
 
-## 3. 分清三种依据
+## 3. Distinguish evidence and decisions
 
-| 标识 | 含义 |
+| Status | Meaning |
 | --- | --- |
-| `tutorial_fact` | 有教程出处的文件/程序关系 |
-| `package_research_choice` | 为本文件包选定的研究对象，不代表团队批准 |
-| `proposal_pending_team_review` | 提议的项目接口，尚待队友确认 |
-| `pending_team_confirmation` | 项目范围、路径、策略或责任边界尚未决定 |
-| `user_confirmed_scope` | 用户明确提出的 T4.1 交付范围，不冒充团队决定 |
+| `tutorial_fact` | File or program relationship supported by a tutorial reference |
+| `package_research_choice` | Research case selected for this package; not team approval |
+| `proposal_pending_team_review` | Proposed project interface requiring team review |
+| `pending_team_confirmation` | Unresolved project scope, paths, strategy or responsibility |
+| `user_confirmed_scope` | Requested T4.1 deliverable scope; not a team approval record |
 
-没有收到团队审批证据，因此已批准团队决定列表为空。不能为了让表格完整而虚构“大家已经同意”。
+No team approval record was supplied, so the list of approved team decisions remains empty.
 
-## 4. 交给队友时传哪些内容
+## 4. Hand information to other modules
 
-打开 `docs/handoff.md` 和 `data/handoff_contract.json`。重点是任务参数、输入清单、文件实际位置、原件/副本来源、检查结果和待解决项。先和 B2、B4、B5 负责人统一字段，再实现。
+Read `docs/handoff.md` and `data/handoff_contract.json`. The hand-off includes task parameters, input inventory, file locations, original/copy provenance, check results and unresolved items. Agree the field names with the B2, B4 and B5 leads before implementing the interface.
 
-`examples/handoff_example.json` 只是展示形状，所有文件都是未检查；它没有真实数据，没有假装通过。里面两个站的请求也不等于一个已配置好参考约束的两站网络任务。
+`examples/handoff_example.json` illustrates the record structure. Its files are explicitly unverified. It contains no actual GNSS inputs or fabricated pass results. Its two-station request is not an approved network configuration with reference constraints.
 
-## 5. 用 Python 查询并检查
+## 5. Query and check with Python
 
-在文件包根目录执行 `python scripts/read_map.py validate`，检查 ID、来源页码、依赖循环和表格一致性。再用 `file rinex_observation` 或 `step S09` 查询。
+From the package root, run `python scripts/read_map.py validate` to check IDs, source-page offsets, dependency cycles and table consistency. Use `file rinex_observation` or `step S09` to query an individual record.
 
-这个 Python 工具不会读取实际 RINEX，不会启动 Bernese，不会生成 PCF。它检查的是你的“研究地图有没有引用错误”，不是“GNSS 数据有没有科学问题”。
+The reader checks the research map. It does not parse real RINEX observations, generate PCF files or launch Bernese.
 
-## 6. 上传 GitHub
+## 6. Use the repository copy
 
-解压后将整个 `bern_easy_t41` 文件夹放到团队约定位置。优先让队友看 README、流程说明和数据表，不必先读完所有 PDF。提交时说明这是 T4.1 研究基线待审稿；T4.2 变量模板和 T4.3 实际配置/运行是后续任务。
+This package is located at `docs/wp4/t41/`. Start with its README, workflow and tables. T4.1 is a research baseline for review; variable templates in T4.2 and actual configuration generation and execution in T4.3 remain separate tasks.
 
-在项目仓库中，本文件包位于 `docs/wp4/t41/`。
+## Field names in version 0.1.1
+
+`purpose_en` and `title_en` replace the former Chinese-language field names. The JSON, CSV, readable maps and Python reader use the English names consistently.

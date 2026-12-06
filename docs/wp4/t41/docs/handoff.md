@@ -1,4 +1,4 @@
-# Parameters, inventories and paths / 交接说明
+# Parameters, inventories and paths
 
 Status: **proposal_pending_team_review**. Use the existing team schema names when agreed; this document specifies meaning rather than unilaterally replacing an API.
 
@@ -21,7 +21,7 @@ No PCF generation should be authorised by the illustrative example. The example 
 
 For each real file, record its type, source, application-relative path, applicable station/time metadata where relevant, and actual check results. If a runtime path is not yet known, use null and an explicit unresolved state rather than a made-up path. Checksums are optional recorded evidence, not proof by themselves.
 
-## Path example / 路径关系
+## Path example
 
 The example relative path `campaign/RAW/BRST00FRA_20230100.RXO` is relative to the application's task workspace. It is not automatically `${P}/INTRO/RAW/...` in Bernese.
 
