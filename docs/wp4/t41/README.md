@@ -1,6 +1,6 @@
 # BERN-EASY — T4.1 File and Workflow Map
 
-Version 0.1.0 · 2026-12-06 · Prepared for Qingying Fan / WP4
+Version 0.1.1 · 2026-12-06 · Owner: Owner
 
 **Scope:** study Bernese formats and map the workflow. This package provides research records for developers to read with Python. It does not generate PCF/STA/ABB, run BPE, parse scientific observations or download products.
 
@@ -12,7 +12,7 @@ Version 0.1.0 · 2026-12-06 · Prepared for Qingying Fan / WP4
 
 | File | Purpose |
 | --- | --- |
-| `docs/START_HERE_CN.md` | 中文阅读顺序和 GitHub 使用说明 |
+| `docs/START_HERE.md` | Reading order and GitHub usage guide |
 | `data/file_catalogue.json` / `.csv` | Canonical file-type catalogue / exported table |
 | `data/workflow_map.json` | Research stages, inputs, outputs, dependencies, citations |
 | `data/workflow_steps.csv` | Spreadsheet view of the same stages |
