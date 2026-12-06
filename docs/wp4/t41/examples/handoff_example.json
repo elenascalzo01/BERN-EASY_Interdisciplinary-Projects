@@ -1,0 +1,59 @@
+{
+  "example_kind": "illustrative_contract_only_no_files_provided",
+  "contract_status": "proposal_pending_team_review",
+  "task_id": "example_task_001",
+  "request": {
+    "confirmation_status": "illustrative_not_confirmed",
+    "workflow_id": "bernese54_intro_tutorial_research",
+    "stations": [
+      "BRST",
+      "MATE"
+    ],
+    "start_date": "2023-01-10",
+    "end_date": "2023-01-10",
+    "systems": [
+      "G"
+    ],
+    "sampling_seconds": null,
+    "note": "Illustrates a request object, not an approved two-station network solution. Reference constraints and workflow choice still need review."
+  },
+  "workspace": {
+    "application_root": "<set-by-backend>",
+    "execution_root": null,
+    "path_mapping_status": "not_confirmed"
+  },
+  "inventory": [
+    {
+      "file_id": "example_obs_brst",
+      "file_type_id": "rinex_observation",
+      "relative_path": "campaign/RAW/BRST00FRA_20230100.RXO",
+      "runtime_path": null,
+      "source_kind": "illustrative",
+      "acquisition_status": "not_checked",
+      "check_status": "not_checked",
+      "checksum": null,
+      "source_reference": "S2 printed p.8; filename example only",
+      "notes": "Path example only; no observation file is included."
+    },
+    {
+      "file_id": "example_orbit",
+      "file_type_id": "precise_orbit",
+      "relative_path": "campaign/ORB/COD_20230100.PRE",
+      "runtime_path": null,
+      "source_kind": "illustrative",
+      "acquisition_status": "not_checked",
+      "check_status": "not_checked",
+      "checksum": null,
+      "source_reference": "S2 printed pp.7-10",
+      "notes": "Not a complete required-input inventory."
+    }
+  ],
+  "validation": {
+    "summary": "not_checked",
+    "blocking_findings": [
+      "Illustrative example: no actual inputs validated; runtime mapping unknown."
+    ],
+    "checks": [],
+    "can_generate_configuration": false
+  }
+}
