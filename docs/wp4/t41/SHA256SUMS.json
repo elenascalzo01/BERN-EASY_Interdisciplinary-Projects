@@ -1,0 +1,23 @@
+{
+  ".gitattributes": "349e1ddf97fc108f43f264a3dd84a5cc338f0b2a5fe9e4ee8a63b558b3c2a973",
+  "README.md": "2d1cdf2eac9fe04beb2c557992be484cc7df286104fe33c69babd75113dcb949",
+  "data/README_metadata.json": "99c0e21446502c1763c6997a3b92a9dd96c9908a905ef1f3a0e3eb54630914fa",
+  "data/decisions.csv": "304bb28be7ecbc765f7e45a66f708fa1fced05f150dd55f44b73283e2a7810be",
+  "data/decisions.json": "2463770a759c70723238ee5a84317a709e66277e156f2dd36ad1f576d06d4704",
+  "data/directories.csv": "0b8e5c8abd92dfc237d1cf745c14596a8fca9ec6a278e20c56eb19c33f2fa872",
+  "data/file_catalogue.csv": "9ff3350d75bf3688b322ac94a6f73a93b26717d04046b30c3b3d32ea56bb08a0",
+  "data/file_catalogue.json": "42bf506d9ca3d4044895b83a8a405de5e8f10f24cbdffba4d2c1fb899e5e80ce",
+  "data/handoff_contract.json": "5070c3ec902cf6a2947d672f22cb1fa803212513d418b247c81378529ec3608b",
+  "data/sources.csv": "c080dff3d5da209a0d71bbb6d2f69d5239cc991b7d3656114781d73bface1b62",
+  "data/sources.json": "f8435cf437814d2c4eef7468d4fd113040757c76067b742f3521ac79e5d5c0eb",
+  "data/workflow_map.json": "f6197cfc9bbfb64ca7a27f44b6116153f31c27ca2ffe7c177867012d60f2de29",
+  "data/workflow_steps.csv": "ee0b30f10a6747135856ad661bb30980a46dc317c93eb98f052bb2f32a30e0d6",
+  "docs/START_HERE_CN.md": "5d8cd4a87eeac52566e5ff3e9c95bc1fbe1ad86ef8da85a8fbf2fc16c9aa462a",
+  "docs/file_catalogue.md": "e834c08f10243f7f5189657d5ad8f11cf7852d316ae5c27c42f589472f0569ed",
+  "docs/handoff.md": "072ab57bcd8038ed5209d2549c57b8781fdf29b8c6855d403133cd64da02146d",
+  "docs/validation_report.md": "31093bd108ebae81f5b3a012845983107eb0319e0262c6a985f3987bb06df2f5",
+  "docs/workflow.md": "1283f6b3e70f0746e60cab66914952355e112493f841f7659839a265340da49c",
+  "examples/handoff_example.json": "6a037b9ee24aa961dad777cc0ab0e643a3b4c993ad8c68001a35109b68f5943c",
+  "references/team_reference_english.pdf": "3ee89b870b9fd3786de67b9d6f37301720e3d2d7fd9ce83f6f213e092e0685bc",
+  "scripts/read_map.py": "aff640aa1e20f0948fe86c39f28eef87fd850e2d2092fe6ab83814019cf9d543"
+}
