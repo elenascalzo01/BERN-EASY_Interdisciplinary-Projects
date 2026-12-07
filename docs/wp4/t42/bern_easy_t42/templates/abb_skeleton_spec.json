@@ -1,0 +1,22 @@
+{
+  "family": "ABB",
+  "kind": "non_executable_template_specification",
+  "status": "blocked_missing_actual_reference",
+  "reference_id": "REF05",
+  "native_template_path": null,
+  "allowed_replacements": [],
+  "locked_regions": [],
+  "preserve": [
+    "Verified native headers",
+    "Verified section/record order",
+    "Required native layout",
+    "Native symbols until their correct evaluation stage"
+  ],
+  "required_before_release": [
+    "Inspect actual compatible reference",
+    "Populate exact field locators and formatting",
+    "Review replacement allowlist",
+    "Record baseline static comparison"
+  ],
+  "runtime_verified": false
+}

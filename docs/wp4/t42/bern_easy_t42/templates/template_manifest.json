@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1",
+  "version": "0.1.0-draft",
+  "release_status": "documentation_draft",
+  "native_templates_available": false,
+  "families": [
+    {
+      "family": "PCF",
+      "specification_path": "templates/pcf_skeleton_spec.json",
+      "native_template_path": null,
+      "file_compatible": false,
+      "runtime_verified": false
+    },
+    {
+      "family": "STA",
+      "specification_path": "templates/sta_skeleton_spec.json",
+      "native_template_path": null,
+      "file_compatible": false,
+      "runtime_verified": false
+    },
+    {
+      "family": "ABB",
+      "specification_path": "templates/abb_skeleton_spec.json",
+      "native_template_path": null,
+      "file_compatible": false,
+      "runtime_verified": false
+    }
+  ]
+}

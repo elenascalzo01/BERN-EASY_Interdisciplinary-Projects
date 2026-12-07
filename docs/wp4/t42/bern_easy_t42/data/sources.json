@@ -1,0 +1,18 @@
+{
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Bernese GNSS Software 5.4 Tutorial, supplied September 2026 edition",
+      "url": "https://www.bernese.unibe.ch/docs/TERMINAL.pdf",
+      "sha256": "ac76724c673d53fbd2edf5a68c05a2438fd9f1d3f1ab5232c97d6bf49f47b45f",
+      "page_numbering": "Printed page + 4 = PDF page",
+      "consulted_pdf_pages": [
+        15,
+        88,
+        89,
+        90
+      ],
+      "limits": "A later online edition may differ. The local supplied PDF was inspected; actual installed configuration files were not supplied."
+    }
+  ]
+}

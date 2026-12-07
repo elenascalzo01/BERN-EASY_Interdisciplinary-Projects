@@ -1,0 +1,10 @@
+﻿test_id,check,expected_evidence,status,observed_result,evidence_path
+T01,Reference provenance,"Actual path, version and hash registered",blocked_missing_reference,,
+T02,Baseline rendering comparison,Only reviewed differences from actual reference,blocked_missing_native_template,,
+T03,Single parameter change,Only mapped and necessary derived fields change,not_run,,
+T04,Missing required parameter,Reject rather than invent a default,not_run,,
+T05,Station interval mismatch,Report absent trusted applicable equipment records,not_run,,
+T06,Abbreviation collision,Reject ambiguous short names,not_run,,
+T07,Path or dependency failure,Report inaccessible required target or unresolved dependency,not_run,,
+T08,Native format and symbol preservation,No damaged layout or unintended application placeholders,not_run,,
+T09,Bernese smoke run,"Acceptance, completion and scientific checks recorded separately",blocked_no_execution_environment,,

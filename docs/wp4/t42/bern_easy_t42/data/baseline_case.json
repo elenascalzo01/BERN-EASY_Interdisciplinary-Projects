@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1",
+  "owner": "Owner",
+  "status": "research_candidate_not_team_approved",
+  "research_case": {
+    "tutorial_campaign": "INTRO",
+    "date": "2023-01-10",
+    "reference_frame": "IGS20",
+    "tutorial_system_selection": "GRE"
+  },
+  "production_workflow": null,
+  "installed_release": null,
+  "actual_input_inventory": [],
+  "actual_campaign_path": null,
+  "team_approval_evidence": null,
+  "can_generate_native_configuration": false,
+  "can_run_bernese": false
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "0.1",
+  "mappings": [
+    {
+      "app_parameter": "stations",
+      "type": "array of station identifiers",
+      "source": "Confirmed request",
+      "candidate_destination": "STA / ABB / observation selection",
+      "mapping_status": "pending",
+      "validation_or_open_question": "Trusted alias mapping and matching applicable records; not a single invented PCF variable."
+    },
+    {
+      "app_parameter": "observation_period",
+      "type": "start/end dates with agreed time convention",
+      "source": "Confirmed request",
+      "candidate_destination": "BPE session arguments and relevant selection panels",
+      "mapping_status": "pending",
+      "validation_or_open_question": "Derive year/day-of-year/session according to the actual launcher and reference."
+    },
+    {
+      "app_parameter": "satellite_systems",
+      "type": "array of system identifiers",
+      "source": "Confirmed request",
+      "candidate_destination": "V_SATSYS is a tutorial candidate",
+      "mapping_status": "tutorial_candidate",
+      "validation_or_open_question": "Verify observation availability, program support and ambiguity settings; do not infer support from request."
+    },
+    {
+      "app_parameter": "sampling_interval_seconds",
+      "type": "positive number in seconds",
+      "source": "Confirmed request or reviewed default",
+      "candidate_destination": "Relevant input/processing panel",
+      "mapping_status": "pending",
+      "validation_or_open_question": "No native variable or panel field has been established."
+    },
+    {
+      "app_parameter": "processing_strategy",
+      "type": "approved strategy identifier",
+      "source": "Team-approved workflow",
+      "candidate_destination": "Reference PCF plus option directories/scripts",
+      "mapping_status": "pending",
+      "validation_or_open_question": "Choose from reviewed strategies; do not let an LLM invent processing logic."
+    },
+    {
+      "app_parameter": "station_metadata_reference",
+      "type": "trusted record-set ID",
+      "source": "Reviewed station information",
+      "candidate_destination": "V_STAINF / STA record selection",
+      "mapping_status": "tutorial_candidate",
+      "validation_or_open_question": "A filename stem does not establish station equipment history."
+    },
+    {
+      "app_parameter": "prepared_input_inventory",
+      "type": "file records with identity and resolved paths",
+      "source": "B4/B5 via B2",
+      "candidate_destination": "Native file selections and path mapping",
+      "mapping_status": "pending",
+      "validation_or_open_question": "Require actual files, relevant validation results and Bernese-visible paths."
+    },
+    {
+      "app_parameter": "campaign_location",
+      "type": "application path and Bernese path mapping",
+      "source": "Environment configuration",
+      "candidate_destination": "Campaign directory / launcher",
+      "mapping_status": "pending",
+      "validation_or_open_question": "No installed path or mount mapping is assumed."
+    }
+  ]
+}
