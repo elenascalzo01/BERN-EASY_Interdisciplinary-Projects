@@ -1,0 +1,252 @@
+     3.03           OBSERVATION DATA    M (MIXED)           RINEX VERSION / TYPE
+CGSRTCMCL  1.2.25   NRCan               20260301 00:18:31UTCPGM / RUN BY / DATE
+gfzrnx-1.11-7352    FILE MERGE          20260302 001553 UTC COMMENT
+  1112777.3300 -4341475.8300  4522955.7800                  APPROX POSITION XYZ
+GPS: All phase obs. aligned to: L1C, L2W and L5I            COMMENT
+     RNX:GRIL Message(Corr.): L1C:PC(0.00), L1W:P1(-0.25),  COMMENT
+     L2W:P2(0.00), L2X:P3(0.25), L5X:P5(0.25)               COMMENT
+GLONASS : All phase obs. aligned to: L1C and L2C            COMMENT
+     RNX:GRIL Message(Corr.): L1C:PC(0.00), L1P:P1(-0.25),  COMMENT
+     L2C:P3(0.00), L2P:P2(-0.25)                            COMMENT
+GALILEO: All phase obs. aligned to: L1B, L5I, L7I and L8I   COMMENT
+         RNX:GRIL Message(Corr.): L1X:PC(0.00),             COMMENT
+         L5X:P5(0.25), L7I:P2(0.25), L8I:P1(0.25)           COMMENT
+DBHZ                                                        SIGNAL STRENGTH UNIT
+    18                  GPS                                 LEAP SECONDS
+     1     1                                                WAVELENGTH FACT L1/2
+E L1X  0.00000                                              SYS / PHASE SHIFT
+E L5X  0.25000                                              SYS / PHASE SHIFT
+E L7X  0.25000                                              SYS / PHASE SHIFT
+G L1C                                                       SYS / PHASE SHIFT
+G L1W -0.25000                                              SYS / PHASE SHIFT
+G L2W                                                       SYS / PHASE SHIFT
+G L2X  0.25000                                              SYS / PHASE SHIFT
+G L5X  0.25000                                              SYS / PHASE SHIFT
+R L1C                                                       SYS / PHASE SHIFT
+R L1P -0.25000                                              SYS / PHASE SHIFT
+R L2C                                                       SYS / PHASE SHIFT
+R L2P -0.25000                                              SYS / PHASE SHIFT
+1331                JAVAD TRE_G3TH DELTA3.7.5p1 Jan,23,2019 REC # / TYPE / VERS
+NRC1 CACS-GSD 943020 Ottawa ON Canada                       MARKER NAME
+        0.0000        0.0000        0.0000                  ANTENNA: DELTA H/E/N
+40114M001                                                   MARKER NUMBER
+ACSOPS              NRCan                                   OBSERVER / AGENCY
+ 24 R01  1 R02 -4 R03  5 R04  6 R05  1 R06 -4 R07  5 R08  6 GLONASS SLOT / FRQ #
+    R09 -2 R10 -7 R11  0 R12 -1 R13 -2 R14 -7 R15  0 R16 -1 GLONASS SLOT / FRQ #
+    R17  4 R18 -3 R19  3 R20  2 R21  4 R22 -3 R23  3 R24  2 GLONASS SLOT / FRQ #
+ C1C    0.000 C1P    0.000 C2C    0.000 C2P    0.000        GLONASS COD/PHS/BIS
+171                 AOAD/M_T        NONE                    ANT # / TYPE
+E   12 C1X C5X C7X D1X D5X D7X L1X L5X L7X S1X S5X S7X      SYS / # / OBS TYPES
+G   20 C1C C1W C2W C2X C5X D1C D1W D2W D2X D5X L1C L1W L2W  SYS / # / OBS TYPES
+       L2X L5X S1C S1W S2W S2X S5X                          SYS / # / OBS TYPES
+R   16 C1C C1P C2C C2P D1C D1P D2C D2P L1C L1P L2C L2P S1C  SYS / # / OBS TYPES
+       S1P S2C S2P                                          SYS / # / OBS TYPES
+    86                                                      # OF SATELLITES
+   E02  1114  1108  1113  1114  1108  1113  1114  1108  1113PRN / # OF OBS
+        1114  1108  1113                                    PRN / # OF OBS
+   E03  1314  1314  1314  1314  1314  1314  1314  1314  1314PRN / # OF OBS
+        1314  1314  1314                                    PRN / # OF OBS
+   E04   835   835   835   835   835   835   835   835   835PRN / # OF OBS
+         835   835   835                                    PRN / # OF OBS
+   E05  1182  1182  1182  1182  1182  1182  1182  1182  1182PRN / # OF OBS
+        1182  1182  1182                                    PRN / # OF OBS
+   E06   893   893   893   893   893   893   893   893   893PRN / # OF OBS
+         893   893   893                                    PRN / # OF OBS
+   E07   785   747   782   785   747   782   785   747   782PRN / # OF OBS
+         785   747   782                                    PRN / # OF OBS
+   E08  1087  1064  1086  1087  1064  1086  1087  1064  1086PRN / # OF OBS
+        1087  1064  1086                                    PRN / # OF OBS
+   E09   980   980   980   980   980   980   980   980   980PRN / # OF OBS
+         980   980   980                                    PRN / # OF OBS
+   E10   892   892   892   892   892   892   892   892   892PRN / # OF OBS
+         892   892   892                                    PRN / # OF OBS
+   E11  1056  1056  1056  1056  1056  1056  1056  1056  1056PRN / # OF OBS
+        1056  1056  1056                                    PRN / # OF OBS
+   E12   513   513   513   513   513   513   513   513   513PRN / # OF OBS
+         513   513   513                                    PRN / # OF OBS
+   E13   912   911   911   912   911   911   912   911   911PRN / # OF OBS
+         912   911   911                                    PRN / # OF OBS
+   E14   531   531   531   531   531   531   531   531   531PRN / # OF OBS
+         531   531   531                                    PRN / # OF OBS
+   E15  1394  1394  1394  1394  1394  1394  1394  1394  1394PRN / # OF OBS
+        1394  1394  1394                                    PRN / # OF OBS
+   E16   893   893   893   893   893   893   893   893   893PRN / # OF OBS
+         893   893   893                                    PRN / # OF OBS
+   E18   964   964   964   964   964   964   964   964   964PRN / # OF OBS
+         964   964   964                                    PRN / # OF OBS
+   E19   487   487   487   487   487   487   487   487   487PRN / # OF OBS
+         487   487   487                                    PRN / # OF OBS
+   E21   729   729   729   729   729   729   729   729   729PRN / # OF OBS
+         729   729   729                                    PRN / # OF OBS
+   E23   799   799   799   799   799   799   799   799   799PRN / # OF OBS
+         799   799   799                                    PRN / # OF OBS
+   E25  1137  1137  1137  1137  1137  1137  1137  1137  1137PRN / # OF OBS
+        1137  1137  1137                                    PRN / # OF OBS
+   E26   439   439   439   439   439   439   439   439   439PRN / # OF OBS
+         439   439   439                                    PRN / # OF OBS
+   E27   922   922   922   922   922   922   922   922   922PRN / # OF OBS
+         922   922   922                                    PRN / # OF OBS
+   E28   724   724   724   724   724   724   724   724   724PRN / # OF OBS
+         724   724   724                                    PRN / # OF OBS
+   E29   615   615   615   615   615   615   615   615   615PRN / # OF OBS
+         615   615   615                                    PRN / # OF OBS
+   E30  1053  1053  1053  1053  1053  1053  1053  1053  1053PRN / # OF OBS
+        1053  1053  1053                                    PRN / # OF OBS
+   E31   713   713   713   713   713   713   713   713   713PRN / # OF OBS
+         713   713   713                                    PRN / # OF OBS
+   E32  1219  1209  1219  1219  1209  1219  1219  1209  1219PRN / # OF OBS
+        1219  1209  1219                                    PRN / # OF OBS
+   E33   276   276   276   276   276   276   276   276   276PRN / # OF OBS
+         276   276   276                                    PRN / # OF OBS
+   E34  1428  1428  1428  1428  1428  1428  1428  1428  1428PRN / # OF OBS
+        1428  1428  1428                                    PRN / # OF OBS
+   E36  1333  1333  1333  1333  1333  1333  1333  1333  1333PRN / # OF OBS
+        1333  1333  1333                                    PRN / # OF OBS
+   G01  1009  1005  1005  1009  1009  1009  1005  1005  1009PRN / # OF OBS
+        1009  1009  1005  1005  1009  1009  1009  1005  1005PRN / # OF OBS
+        1009  1009                                          PRN / # OF OBS
+   G02  1042  1042  1042              1042  1042  1042      PRN / # OF OBS
+              1042  1042  1042              1042  1042  1042PRN / # OF OBS
+                                                            PRN / # OF OBS
+   G03  1034  1034  1034  1034  1034  1034  1034  1034  1034PRN / # OF OBS
+        1034  1034  1034  1034  1034  1034  1034  1034  1034PRN / # OF OBS
+        1034  1034                                          PRN / # OF OBS
+   G04   983   966   966   983   965   983   966   966   983PRN / # OF OBS
+         965   983   966   966   983   965   983   966   966PRN / # OF OBS
+         983   965                                          PRN / # OF OBS
+   G05   815   815   815   815         815   815   815   815PRN / # OF OBS
+               815   815   815   815         815   815   815PRN / # OF OBS
+         815                                                PRN / # OF OBS
+   G06   817   817   817   817   817   817   817   817   817PRN / # OF OBS
+         817   817   817   817   817   817   817   817   817PRN / # OF OBS
+         817   817                                          PRN / # OF OBS
+   G07   931   931   929   930         931   931   929   930PRN / # OF OBS
+               931   931   929   930         931   931   929PRN / # OF OBS
+         930                                                PRN / # OF OBS
+   G08   869   869   869   869   869   869   869   869   869PRN / # OF OBS
+         869   869   869   869   869   869   869   869   869PRN / # OF OBS
+         869   869                                          PRN / # OF OBS
+   G09  1030  1027  1027  1030  1016  1030  1027  1027  1030PRN / # OF OBS
+        1016  1030  1027  1027  1030  1016  1030  1027  1027PRN / # OF OBS
+        1030  1016                                          PRN / # OF OBS
+   G10   854   854   854   854   854   854   854   854   854PRN / # OF OBS
+         854   854   854   854   854   854   854   854   854PRN / # OF OBS
+         854   854                                          PRN / # OF OBS
+   G11   849   847   847   849   849   849   847   847   849PRN / # OF OBS
+         849   849   847   847   849   849   849   847   847PRN / # OF OBS
+         849   849                                          PRN / # OF OBS
+   G12  1041  1041  1041  1041        1041  1041  1041  1041PRN / # OF OBS
+              1041  1041  1041  1041        1041  1041  1041PRN / # OF OBS
+        1041                                                PRN / # OF OBS
+   G13   906   906   906               906   906   906      PRN / # OF OBS
+               906   906   906               906   906   906PRN / # OF OBS
+                                                            PRN / # OF OBS
+   G14   784   784   784   784   784   784   784   784   784PRN / # OF OBS
+         784   784   784   784   784   784   784   784   784PRN / # OF OBS
+         784   784                                          PRN / # OF OBS
+   G15   753   753   753   753         753   753   753   753PRN / # OF OBS
+               753   753   753   753         753   753   753PRN / # OF OBS
+         753                                                PRN / # OF OBS
+   G16   724   724   724               724   724   724      PRN / # OF OBS
+               724   724   724               724   724   724PRN / # OF OBS
+                                                            PRN / # OF OBS
+   G17   852   852   852   852         852   852   852   852PRN / # OF OBS
+               852   852   852   852         852   852   852PRN / # OF OBS
+         852                                                PRN / # OF OBS
+   G18   940   940   940   940   940   940   940   940   940PRN / # OF OBS
+         940   940   940   940   940   940   940   940   940PRN / # OF OBS
+         940   940                                          PRN / # OF OBS
+   G19   826   826   826               826   826   826      PRN / # OF OBS
+               826   826   826               826   826   826PRN / # OF OBS
+                                                            PRN / # OF OBS
+   G20   942   942   942               942   942   942      PRN / # OF OBS
+               942   942   942               942   942   942PRN / # OF OBS
+                                                            PRN / # OF OBS
+   G21   774   770   770   774   774   774   770   770   774PRN / # OF OBS
+         774   774   770   770   774   774   774   770   770PRN / # OF OBS
+         774   774                                          PRN / # OF OBS
+   G22   772   772   772               772   772   772      PRN / # OF OBS
+               772   772   772               772   772   772PRN / # OF OBS
+                                                            PRN / # OF OBS
+   G23   816   814   814   816   816   816   814   814   816PRN / # OF OBS
+         816   816   814   814   816   816   816   814   814PRN / # OF OBS
+         816   816                                          PRN / # OF OBS
+   G24   979   979   979   979   979   979   979   979   979PRN / # OF OBS
+         979   979   979   979   979   979   979   979   979PRN / # OF OBS
+         979   979                                          PRN / # OF OBS
+   G25  1029  1029  1029  1029  1029  1029  1029  1029  1029PRN / # OF OBS
+        1029  1029  1029  1029  1029  1029  1029  1029  1029PRN / # OF OBS
+        1029  1029                                          PRN / # OF OBS
+   G26   731   730   730   731   731   731   730   730   731PRN / # OF OBS
+         731   731   730   730   731   731   731   730   730PRN / # OF OBS
+         731   731                                          PRN / # OF OBS
+   G27   969   969   969   969   969   969   969   969   969PRN / # OF OBS
+         969   969   969   969   969   969   969   969   969PRN / # OF OBS
+         969   969                                          PRN / # OF OBS
+   G28   817   817   817   817   817   817   817   817   817PRN / # OF OBS
+         817   817   817   817   817   817   817   817   817PRN / # OF OBS
+         817   817                                          PRN / # OF OBS
+   G29  1020  1020  1020  1020        1020  1020  1020  1020PRN / # OF OBS
+              1020  1020  1020  1020        1020  1020  1020PRN / # OF OBS
+        1020                                                PRN / # OF OBS
+   G30   984   984   984   981   961   984   984   984   981PRN / # OF OBS
+         961   984   984   984   981   961   984   984   984PRN / # OF OBS
+         981   961                                          PRN / # OF OBS
+   G31   823   823   823   823         823   823   823   823PRN / # OF OBS
+               823   823   823   823         823   823   823PRN / # OF OBS
+         823                                                PRN / # OF OBS
+   G32   845   845   845   845   845   845   845   845   845PRN / # OF OBS
+         845   845   845   845   845   845   845   845   845PRN / # OF OBS
+         845   845                                          PRN / # OF OBS
+   R01  1160  1160     7        1160  1160     7        1160PRN / # OF OBS
+        1160     7        1160  1160     7                  PRN / # OF OBS
+   R02  1160  1160  1160  1160  1160  1160  1160  1160  1160PRN / # OF OBS
+        1160  1160  1160  1160  1160  1160  1160            PRN / # OF OBS
+   R03  1074  1074  1074  1074  1074  1074  1074  1074  1074PRN / # OF OBS
+        1074  1074  1074  1074  1074  1074  1074            PRN / # OF OBS
+   R04   905   905   905   905   905   905   905   905   905PRN / # OF OBS
+         905   905   905   905   905   905   905            PRN / # OF OBS
+   R05   851   851   851   851   851   851   851   851   851PRN / # OF OBS
+         851   851   851   851   851   851   851            PRN / # OF OBS
+   R06   858   858   858   858   858   858   858   858   858PRN / # OF OBS
+         858   858   858   858   858   858   858            PRN / # OF OBS
+   R07   906   906   906   906   906   906   906   906   906PRN / # OF OBS
+         906   906   906   906   906   906   906            PRN / # OF OBS
+   R08   990   990   990   990   990   990   990   990   990PRN / # OF OBS
+         990   990   990   990   990   990   990            PRN / # OF OBS
+   R09   941   941   941   940   941   941   941   940   941PRN / # OF OBS
+         941   941   940   941   941   941   940            PRN / # OF OBS
+   R10   756   756     2         756   756     2         756PRN / # OF OBS
+         756     2         756   756     2                  PRN / # OF OBS
+   R11   915   915   915   915   915   915   915   915   915PRN / # OF OBS
+         915   915   915   915   915   915   915            PRN / # OF OBS
+   R12   974   974   974   974   974   974   974   974   974PRN / # OF OBS
+         974   974   974   974   974   974   974            PRN / # OF OBS
+   R13   981   981    18         981   981    18         981PRN / # OF OBS
+         981    18         981   981    18                  PRN / # OF OBS
+   R14  1026  1026  1026  1026  1026  1026  1026  1026  1026PRN / # OF OBS
+        1026  1026  1026  1026  1026  1026  1026            PRN / # OF OBS
+   R15  1028  1028  1028  1028  1028  1028  1028  1028  1028PRN / # OF OBS
+        1028  1028  1028  1028  1028  1028  1028            PRN / # OF OBS
+   R16  1042  1042  1042  1042  1042  1042  1042  1042  1042PRN / # OF OBS
+        1042  1042  1042  1042  1042  1042  1042            PRN / # OF OBS
+   R17  1131  1131  1131  1131  1131  1131  1131  1131  1131PRN / # OF OBS
+        1131  1131  1131  1131  1131  1131  1131            PRN / # OF OBS
+   R18  1154  1154  1154  1154  1154  1154  1154  1154  1154PRN / # OF OBS
+        1154  1154  1154  1154  1154  1154  1154            PRN / # OF OBS
+   R19   946   946   946   946   946   946   946   946   946PRN / # OF OBS
+         946   946   946   946   946   946   946            PRN / # OF OBS
+   R20   943   943   943   943   943   943   943   943   943PRN / # OF OBS
+         943   943   943   943   943   943   943            PRN / # OF OBS
+   R21   926   926   926   926   926   926   926   926   926PRN / # OF OBS
+         926   926   926   926   926   926   926            PRN / # OF OBS
+   R22   840   839   840   839   840   839   840   839   840PRN / # OF OBS
+         839   840   839   840   839   840   839            PRN / # OF OBS
+   R23   825   825    19         825   825    19         825PRN / # OF OBS
+         825    19         825   825    19                  PRN / # OF OBS
+   R24  1050  1050  1050  1050  1050  1050  1050  1050  1050PRN / # OF OBS
+        1050  1050  1050  1050  1050  1050  1050            PRN / # OF OBS
+    30.000                                                  INTERVAL
+  2026     3     1     0     0    0.0000000     GPS         TIME OF FIRST OBS
+  2026     3     1    23    59   30.0000000     GPS         TIME OF LAST OBS
+                                                            END OF HEADER
