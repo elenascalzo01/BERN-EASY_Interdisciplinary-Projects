@@ -1,6 +1,6 @@
 {
   ".gitattributes": "349e1ddf97fc108f43f264a3dd84a5cc338f0b2a5fe9e4ee8a63b558b3c2a973",
-  "README.md": "ebd9b35bd3d7f39bed9d33a58846b9c59e5b874399408bc988552b5274690f88",
+  "README.md": "d66fde197d5919015c31fc92eace931d274538824984b3335343f5c89cb7ccb9",
   "data/README_metadata.json": "fce4e2f34023581502fed864a781104b1ba7aa8d0a5e117b4ecc3f62728e0560",
   "data/decisions.csv": "be58310aaf2fde5c11f78b9e6299d0e8902bc0a6b0c645451ab7d0edabbf05d9",
   "data/decisions.json": "03cb20655eadef36a8e594419d6066a749805e25f261f7b84d7bfbb431f3383c",
@@ -12,7 +12,7 @@
   "data/sources.json": "f8435cf437814d2c4eef7468d4fd113040757c76067b742f3521ac79e5d5c0eb",
   "data/workflow_map.json": "54294379ba16e79038a6058cfb1b3cbcc77f2910fe592ad234b1928eb4a7f2c7",
   "data/workflow_steps.csv": "a637f1f47b36805d568873788f2b7ee58aa767b3fb5e2f97a5f4714f5ba6f0eb",
-  "docs/START_HERE.md": "ade6abb1f4df0ef987b3fbc0ec85b1d463d0ebb5591d7b630c4cf8e08bf26f9e",
+  "docs/START_HERE.md": "8df79de8f53a1f89c8225fb427132a2b5788c58271e68bb7370f5084dbce9daf",
   "docs/file_catalogue.md": "fb253f97ccae5642e81125ecb0628632d6db0e194ef015f997e73c70bc52ef0e",
   "docs/handoff.md": "01a75c55410773eb28af0b957aec69765a9dc5d9795394f5019fe754a2966870",
   "docs/validation_report.md": "80e64292af469fdcc7c2671d0b6a6b9cecb68c45fd97a56a7de2b88566889006",
