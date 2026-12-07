@@ -42,7 +42,7 @@ The reader checks the research map. It does not parse real RINEX observations, g
 
 ## 6. Use the repository copy
 
-This package is located at `docs/wp4/t41/`. Start with its README, workflow and tables. T4.1 is a research baseline for review; variable templates in T4.2 and actual configuration generation and execution in T4.3 remain separate tasks.
+This package is located at `WP4/t4.1/`. Start with its README, workflow and tables. T4.1 is a research baseline for review; variable templates in T4.2 and actual configuration generation and execution in T4.3 remain separate tasks.
 
 ## Field names in version 0.1.1
 
