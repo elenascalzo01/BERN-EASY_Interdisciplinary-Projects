@@ -1,6 +1,6 @@
 # BERN-EASY — T4.2 Catalogue and Template Draft
 
-Version 0.1.0-draft | 2026-12-07 | Owner: Owner
+Version 0.1.0-draft | 2026-12-07 
 
 **Status: documentation draft. No executable Bernese templates are included.**
 
