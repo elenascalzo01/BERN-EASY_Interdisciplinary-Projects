@@ -1,9 +1,0 @@
-﻿reference_id,family,material_required,availability,actual_path,sha256,version,redistribution_status,next_action
-REF01,PCF,Selected installed PCF and README,not_supplied,,,,unconfirmed,Obtain authorized reference or record blocker.
-REF02,options,All option directories used by that PCF,not_supplied,,,,unconfirmed,Obtain authorized reference or record blocker.
-REF03,scripts,Referenced scripts or authorized read-only access,not_supplied,,,,unconfirmed,Obtain authorized reference or record blocker.
-REF04,STA,Compatible trusted station information file,not_supplied,,,,unconfirmed,Obtain authorized reference or record blocker.
-REF05,ABB,Compatible station abbreviation file,not_supplied,,,,unconfirmed,Obtain authorized reference or record blocker.
-REF06,baseline,Actual task parameters and prepared input inventory,not_supplied,,,,unconfirmed,Obtain authorized reference or record blocker.
-REF07,environment,"Bernese release, symbols, launcher and path mapping",not_supplied,,,,unconfirmed,Obtain authorized reference or record blocker.
-REF08,evidence,"Known-good run evidence, if available",not_supplied,,,,unconfirmed,Obtain authorized reference or record blocker.

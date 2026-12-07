@@ -1,0 +1,9 @@
+﻿app_parameter,type,source,candidate_destination,mapping_status,validation_or_open_question
+stations,array of station identifiers,Confirmed request,STA / ABB / observation selection,pending,Trusted alias mapping and matching applicable records; not a single invented PCF variable.
+observation_period,start/end dates with agreed time convention,Confirmed request,BPE session arguments and relevant selection panels,pending,Derive year/day-of-year/session according to the actual launcher and reference.
+satellite_systems,array of system identifiers,Confirmed request,V_SATSYS is a tutorial candidate,tutorial_candidate,"Verify observation availability, program support and ambiguity settings; do not infer support from request."
+sampling_interval_seconds,positive number in seconds,Confirmed request or reviewed default,Relevant input/processing panel,pending,No native variable or panel field has been established.
+processing_strategy,approved strategy identifier,Team-approved workflow,Reference PCF plus option directories/scripts,pending,Choose from reviewed strategies; do not let an LLM invent processing logic.
+station_metadata_reference,trusted record-set ID,Reviewed station information,V_STAINF / STA record selection,tutorial_candidate,A filename stem does not establish station equipment history.
+prepared_input_inventory,file records with identity and resolved paths,B4/B5 via B2,Native file selections and path mapping,pending,"Require actual files, relevant validation results and Bernese-visible paths."
+campaign_location,application path and Bernese path mapping,Environment configuration,Campaign directory / launcher,pending,No installed path or mount mapping is assumed.

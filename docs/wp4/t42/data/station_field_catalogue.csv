@@ -1,0 +1,8 @@
+﻿field_id,file_family,conceptual_field,trusted_source,purpose_or_check,native_record_type,column_or_locator,width_precision_padding,source_id,printed_page,pdf_page,status
+STA01,STA,station_identity,Trusted station record,Must agree with observation identity and accepted aliases.,,,,S1,11,15,concept_only_pending_native_layout
+STA02,STA,equipment_information,Trusted equipment history,Determine actual receiver/antenna fields and applicable record types.,,,,S1,11,15,concept_only_pending_native_layout
+STA03,STA,antenna_height,Trusted station record,Confirm units and reference-point convention; do not guess.,,,,S1,11,15,concept_only_pending_native_layout
+STA04,STA,validity_interval,Trusted station history,Establish actual section/date syntax and interval boundaries.,,,,S1,11,15,concept_only_pending_native_layout
+ABB01,ABB,station_name,Reviewed station identity,Keep linkage to STA and input identity.,,,,S1,11,15,concept_only_pending_native_layout
+ABB02,ABB,four_character_abbreviation,Reviewed reference mapping,Tutorial documents unique four-character abbreviations.,,,,S1,11,15,concept_only_pending_native_layout
+ABB03,ABB,two_character_abbreviation,Reviewed reference mapping,Tutorial documents unique two-character abbreviations.,,,,S1,11,15,concept_only_pending_native_layout

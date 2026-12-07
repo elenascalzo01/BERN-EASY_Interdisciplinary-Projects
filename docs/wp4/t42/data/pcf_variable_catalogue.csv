@@ -1,0 +1,23 @@
+﻿field_id,native_name,tutorial_example_value,meaning,proposed_edit_policy,source_id,printed_page,pdf_page,evidence_status,installed_file_locator,consumer_script_or_panel,verified_allowed_values,verified_units,rendering_rule,review_status
+PCF01,V_SUBMOD,DESAI2016,Subdaily pole model,locked_pending_review,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF02,V_NUTMOD,IAU2000R06,Nutation model,locked_pending_review,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF03,V_PCV,I20,Antenna phase-center model selector,locked_pending_review,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF04,V_PCVINF,ANTENNA,PCV information filename stem,reference_mapping_required,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF05,V_SATINF,SATELLIT,Satellite information filename stem,reference_mapping_required,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF06,V_SATCRX,SAT_$Y+0,Satellite problem file expression,preserve_native_expression,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF07,V_ORB,COD,"Orbit/ERP, clock and bias information selector",locked_pending_review,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF08,V_CRDINF,EXAMPLE,Merged CRD/VEL filename stem,reference_mapping_required,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF09,V_STAINF,EXAMPLE,Station information filename stem,reference_mapping_required,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF10,V_BLQINF,EXAMPLE,Ocean loading information filename stem,reference_mapping_required,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF11,V_ATLINF,EXAMPLE,Atmospheric loading information filename stem,reference_mapping_required,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF12,V_HOIFIL,HOI_$YYYSS+0,Higher-order ionosphere model expression,preserve_native_expression,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF13,V_OSBFIL,COD_$YYYSS+0,GNSS satellite bias file expression,preserve_native_expression,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF14,V_OBSSEL,OBSERV,Observation selection filename stem,reference_mapping_required,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF15,V_SATSYS,GRE,GNSS observation-system selection,candidate_task_parameter,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF16,V_GNSSAR,GRE,GNSS ambiguity-resolution system selection,locked_pending_review,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF17,V_BL_AMB,6000,Maximum baseline length for MW/L3 ambiguity resolution,locked_pending_review,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF18,V_BL_QIF,2000,Maximum baseline length for QIF ambiguity resolution,locked_pending_review,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF19,V_BL_L53,200,Maximum baseline length for L5/L3 ambiguity resolution,locked_pending_review,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF20,V_BL_L12,20,Maximum baseline length for L1/L2 ambiguity resolution,locked_pending_review,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF21,V_APR,APR,A priori solution identifier,locked_pending_review,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
+PCF22,V_FLT,FLT,Preliminary ambiguity-float solution identifier,locked_pending_review,S1,85,89,tutorial_documented,,,,,,pending_actual_reference
