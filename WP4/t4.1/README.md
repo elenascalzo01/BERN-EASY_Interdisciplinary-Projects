@@ -29,9 +29,10 @@ Version 0.1.1 · 2026-12-06 ·
 
 ## Python usage
 
-No third-party packages are required for the reader (Python 3.9+). Extract this directory and run:
+No third-party packages are required for the reader (Python 3.9+). From the repository root, enter `WP4/t4.1/` and run:
 
 ```bash
+cd WP4/t4.1
 python scripts/read_map.py summary
 python scripts/read_map.py validate
 python scripts/read_map.py list-files
@@ -49,7 +50,7 @@ import csv
 import json
 from pathlib import Path
 
-root = Path('bern_easy_t41')  # adjust to the extracted location
+root = Path('WP4/t4.1')  # run this example from the repository root
 with (root / 'data/file_catalogue.json').open(encoding='utf-8') as f:
     catalogue = json.load(f)
 observations = next(x for x in catalogue['files']
@@ -76,7 +77,7 @@ print(json.loads(rows[0]['checks']))
 
 ## GitHub hand-off
 
-Copy the `bern_easy_t41` folder into your team's agreed documentation/research location, review the content with the module leads, and commit it there. Repository placement: `docs/wp4/t41/`. Preserve these relative data paths, or adjust the reader's `--root` option.
+Repository location: `WP4/t4.1/`. T4.2 is in `WP4/t4.2/`, and T4.3 is in `WP4/t4.3/`. File paths in the table above are relative to this T4.1 folder; its internal `docs/` folder contains the package documentation and remains part of the structure. Review the content with the module leads before implementing it. The reader locates its data relative to the script.
 
 For updates, edit the canonical JSON and regenerate the CSV/Markdown mirrors consistently; `validate` checks the JSON/CSV pair. Record reviewer and decision evidence when promoting a pending proposal. This package intentionally includes no account secrets, licensed Bernese software/scripts, actual GNSS inputs or fake scientific outputs.
 
