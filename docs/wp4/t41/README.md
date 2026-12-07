@@ -1,6 +1,6 @@
 # BERN-EASY — T4.1 File and Workflow Map
 
-Version 0.1.1 · 2026-12-06 · Owner: Owner
+Version 0.1.1 · 2026-12-06 · 
 
 **Scope:** study Bernese formats and map the workflow. This package provides research records for developers to read with Python. It does not generate PCF/STA/ABB, run BPE, parse scientific observations or download products.
 
