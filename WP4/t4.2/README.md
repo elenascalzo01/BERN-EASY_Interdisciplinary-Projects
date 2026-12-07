@@ -28,7 +28,10 @@ Start with `docs/T42_working_draft.md`. This package turns the T4.2 work plan in
 
 Python 3.9+; no third-party dependency is needed.
 
+From the repository root:
+
 ```bash
+cd WP4/t4.2
 python scripts/inspect_draft.py
 ```
 
@@ -36,7 +39,7 @@ This checks draft structure and JSON/CSV consistency. It does not parse RINEX, r
 
 ## Repository placement
 
-Proposed dedicated folder: `docs/wp4/t42/`. This package has not been uploaded to GitHub by this creation step. The shared project README and T4.1 folder have not been edited.
+Repository location: `WP4/t4.2/`. T4.1 is in `WP4/t4.1/`, and T4.3 is in `WP4/t4.3/`. Paths in the file guide are relative to this T4.2 folder. Its internal `docs/` folder contains the package documentation; it is not the former top-level `docs/` directory. The draft is available in this repository; native-template and runtime verification remain open.
 
 ## Evidence rules
 
