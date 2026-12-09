@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "GnssSystem": {
+      "enum": [
+        "G",
+        "R",
+        "E",
+        "C",
+        "J"
+      ],
+      "title": "GnssSystem",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Partial extraction returned by the LLM tool call (task state DRAFT).\n\nEvery field is optional so the model can return what it understood.\n``missing_fields`` is computed by B2, not trusted from the LLM.",
+  "properties": {
+    "stations": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stations"
+    },
+    "start_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start Date"
+    },
+    "end_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End Date"
+    },
+    "gnss_systems": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/GnssSystem"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gnss Systems"
+    },
+    "sampling_interval_s": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 86400,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sampling Interval S"
+    },
+    "strategy": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Identifier of a reviewed strategy (e.g. 'baseline_daily'); never free-form processing logic.",
+      "title": "Strategy"
+    },
+    "follow_up_questions": {
+      "description": "Questions B3 proposes to the user for missing/ambiguous fields.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Follow Up Questions",
+      "type": "array"
+    }
+  },
+  "title": "ProcessingRequestDraft",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bern-easy/0.1.0/ProcessingRequestDraft.schema.json"
+}

@@ -1,0 +1,15 @@
+{
+  "task_id": "task_0001",
+  "about": "V001",
+  "text": "Orbits, clocks and ERP must cover the same day as the observations; mixing days makes the satellite positions inconsistent.",
+  "citations": [
+    {
+      "document": "Bernese GNSS Software 5.4 manual",
+      "version": "5.4",
+      "section": "(to be filled by RAG)",
+      "program_or_panel": "ORBGEN"
+    }
+  ],
+  "documentation_covers_question": true,
+  "origin": "ai_suggestion"
+}

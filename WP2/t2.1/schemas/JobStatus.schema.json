@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "JobState": {
+      "enum": [
+        "not_started",
+        "queued",
+        "running",
+        "finished",
+        "error"
+      ],
+      "title": "JobState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "state": {
+      "$ref": "#/$defs/JobState",
+      "default": "not_started"
+    },
+    "current_bpe_step": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Current Bpe Step"
+    },
+    "log_excerpt": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Log Excerpt",
+      "type": "string"
+    },
+    "attempts": {
+      "default": 0,
+      "description": "Retries used (FREQ_10).",
+      "minimum": 0,
+      "title": "Attempts",
+      "type": "integer"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "fallback_zip": {
+      "anyOf": [
+        {
+          "description": "Path relative to the task workspace. No drive letter, no leading slash, no '..' segments.",
+          "examples": [
+            "rinex/MEDI00ITA_R_20260570000_01D_30S_MO.rnx"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "export/ ZIP when Bernese cannot be run (UREQ_05).",
+      "title": "Fallback Zip"
+    }
+  },
+  "required": [
+    "task_id"
+  ],
+  "title": "JobStatus",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bern-easy/0.1.0/JobStatus.schema.json"
+}

@@ -1,0 +1,75 @@
+{
+  "$defs": {
+    "UploadedFile": {
+      "additionalProperties": false,
+      "properties": {
+        "filename": {
+          "description": "Original file name, kept unchanged.",
+          "title": "Filename",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "stored_at": {
+          "description": "Location under uploads/.",
+          "examples": [
+            "rinex/MEDI00ITA_R_20260570000_01D_30S_MO.rnx"
+          ],
+          "title": "Stored At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "filename",
+        "size_bytes",
+        "stored_at"
+      ],
+      "title": "UploadedFile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "User sends a message and/or files (REST POST, JSON + file upload).",
+  "properties": {
+    "task_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Absent when the user starts a new task.",
+      "title": "Task Id"
+    },
+    "message": {
+      "anyOf": [
+        {
+          "maxLength": 8000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Message"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/UploadedFile"
+      },
+      "title": "Files",
+      "type": "array"
+    }
+  },
+  "title": "TaskRequest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bern-easy/0.1.0/TaskRequest.schema.json"
+}

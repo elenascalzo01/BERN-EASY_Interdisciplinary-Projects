@@ -1,0 +1,178 @@
+"""Knowledge base for B3 (TREQ_02, FREQ_06).
+
+PDR proposal "A + C": simple chunking plus hybrid search. Here chunks are
+split by heading (section-aware, so citations name a section), every chunk keeps
+its source document and version, and retrieval is BM25 (finds exact names such as
+GPSEST, ORBGEN) optionally fused with vector search via reciprocal-rank fusion.
+
+BM25 is pure Python so the core runs and is tested without extra packages. The
+vector side takes any ``Embedder``; ``ChromaVectorIndex`` is the ChromaDB adapter.
+"""
+from __future__ import annotations
+
+import math
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Iterable, Optional, Protocol, Sequence
+
+_TOKEN = re.compile(r"[a-z0-9_]+")
+_PROGRAM = re.compile(r"\b[A-Z][A-Z0-9]{3,8}[0-9]?\b")  # GPSEST, ORBGEN, BIA2OSB, SATCLK2
+_STOP = frozenset("a an and are as at be by do does for from how i in is it of on or that the this to what when which why with you my".split())
+
+
+def tokenize(text: str) -> list[str]:
+    return [t for t in _TOKEN.findall(text.lower()) if t not in _STOP]
+
+
+@dataclass(frozen=True)
+class Chunk:
+    chunk_id: str
+    text: str
+    document: str  # TREQ_02: source document ...
+    version: str  # ... and version stored with every chunk
+    section: str
+    programs: tuple[str, ...] = ()
+
+
+def chunk_markdown(text: str, document: str, version: str) -> list[Chunk]:
+    """Split on markdown headings; long sections are split on blank lines (~1200 chars)."""
+    chunks: list[Chunk] = []
+    section, buf = document, []
+
+    def flush() -> None:
+        body = "\n".join(buf).strip()
+        if not body:
+            return
+        parts, cur = [], ""
+        for para in re.split(r"\n\s*\n", body):
+            if cur and len(cur) + len(para) > 1200:
+                parts.append(cur)
+                cur = ""
+            cur += ("\n\n" if cur else "") + para
+        parts.append(cur)
+        for part in parts:
+            progs = tuple(sorted(set(_PROGRAM.findall(part))))
+            chunks.append(Chunk(f"{document}#{len(chunks)}", f"{section}\n{part}", document,
+                                version, section, progs))
+
+    for line in text.splitlines():
+        m = re.match(r"^(#{1,4})\s+(.*)", line)
+        if m:
+            flush()
+            buf, section = [], m.group(2).strip()
+        else:
+            buf.append(line)
+    flush()
+    return chunks
+
+
+def load_corpus(directory: Path, version: str) -> list[Chunk]:
+    out: list[Chunk] = []
+    for p in sorted(Path(directory).glob("*.md")):
+        out += chunk_markdown(p.read_text(encoding="utf-8"), p.stem, version)
+    return out
+
+
+class Embedder(Protocol):
+    def embed(self, texts: Sequence[str]) -> list[list[float]]: ...
+
+
+@dataclass
+class Hit:
+    chunk: Chunk
+    score: float  # fused ranking score (relative, for ordering)
+    coverage: float  # share of query terms found in the chunk (0-1), for "docs cover it?"
+
+
+@dataclass
+class HybridRetriever:
+    chunks: list[Chunk]
+    embedder: Optional[Embedder] = None
+    k1: float = 1.5
+    b: float = 0.75
+    _tf: list[dict[str, int]] = field(init=False, repr=False)
+    _df: dict[str, int] = field(init=False, repr=False)
+    _avg: float = field(init=False, repr=False)
+    _vec: list[list[float]] = field(init=False, repr=False, default_factory=list)
+
+    def __post_init__(self) -> None:
+        self._tf, self._df, lens = [], {}, []
+        for c in self.chunks:
+            toks = tokenize(c.text)
+            tf: dict[str, int] = {}
+            for t in toks:
+                tf[t] = tf.get(t, 0) + 1
+            self._tf.append(tf)
+            lens.append(len(toks))
+            for t in tf:
+                self._df[t] = self._df.get(t, 0) + 1
+        self._len = lens
+        self._avg = (sum(lens) / len(lens)) if lens else 0.0
+        if self.embedder and self.chunks:
+            self._vec = self.embedder.embed([c.text for c in self.chunks])
+
+    def _bm25(self, q_terms: list[str]) -> list[float]:
+        n = len(self.chunks)
+        scores = []
+        for tf, ln in zip(self._tf, self._len):
+            s = 0.0
+            for t in q_terms:
+                f = tf.get(t, 0)
+                if not f:
+                    continue
+                idf = math.log(1 + (n - self._df[t] + 0.5) / (self._df[t] + 0.5))
+                s += idf * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * ln / (self._avg or 1)))
+            scores.append(s)
+        return scores
+
+    @staticmethod
+    def _cos(a: list[float], b: list[float]) -> float:
+        na = math.sqrt(sum(x * x for x in a)) or 1.0
+        nb = math.sqrt(sum(x * x for x in b)) or 1.0
+        return sum(x * y for x, y in zip(a, b)) / (na * nb)
+
+    def search(self, query: str, k: int = 4, program: Optional[str] = None) -> list[Hit]:
+        """Top-k chunks. ``program`` filters on a program/panel name found in the chunk."""
+        q_terms = sorted(set(tokenize(query)))
+        if not q_terms or not self.chunks:
+            return []
+        allowed = [i for i, c in enumerate(self.chunks)
+                   if not program or program.upper() in c.programs]
+        bm = self._bm25(q_terms)
+        rank_bm = sorted((i for i in allowed if bm[i] > 0), key=lambda i: -bm[i])
+        fused: dict[int, float] = {i: 1 / (60 + r) for r, i in enumerate(rank_bm)}
+        if self._vec and self.embedder:
+            qv = self.embedder.embed([query])[0]
+            sims = {i: self._cos(qv, self._vec[i]) for i in allowed}
+            for r, i in enumerate(sorted(sims, key=lambda i: -sims[i])[: max(k * 3, 10)]):
+                fused[i] = fused.get(i, 0.0) + 1 / (60 + r)
+        hits = []
+        for i in sorted(fused, key=lambda i: -fused[i])[:k]:
+            cov = sum(1 for t in q_terms if t in self._tf[i]) / len(q_terms)
+            hits.append(Hit(self.chunks[i], fused[i], cov))
+        return hits
+
+
+class ChromaVectorIndex:  # pragma: no cover - needs `pip install chromadb`; untested
+    """Persists chunks with source/version metadata in ChromaDB (TREQ_02).
+
+    Not yet connected to ``HybridRetriever``: the embedding model and the Chroma
+    container are decided in T5.2. Until then the vector side is an ``Embedder``.
+    """
+
+    def __init__(self, path: str, name: str = "bernese_docs") -> None:
+        import chromadb
+
+        self.col = chromadb.PersistentClient(path=path).get_or_create_collection(name)
+
+    def add(self, chunks: Iterable[Chunk]) -> None:
+        cs = list(chunks)
+        self.col.upsert(
+            ids=[c.chunk_id for c in cs], documents=[c.text for c in cs],
+            metadatas=[{"document": c.document, "version": c.version, "section": c.section,
+                        "programs": ",".join(c.programs)} for c in cs],
+        )
+
+    def query(self, text: str, k: int = 4) -> list[str]:
+        return self.col.query(query_texts=[text], n_results=k)["ids"][0]

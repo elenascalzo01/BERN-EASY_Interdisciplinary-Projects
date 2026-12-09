@@ -1,0 +1,8 @@
+{
+  "code": "blocking_rule_violation",
+  "module": "B5",
+  "message": "1 blocking finding (R010)",
+  "step": "PREPARED",
+  "retryable": true,
+  "log_excerpt": null
+}

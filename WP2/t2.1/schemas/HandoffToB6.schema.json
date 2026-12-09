@@ -1,0 +1,516 @@
+{
+  "$defs": {
+    "AcquisitionStatus": {
+      "description": "FREQ_02: which files were received, missing or inaccessible.",
+      "enum": [
+        "received",
+        "missing",
+        "inaccessible",
+        "not_checked"
+      ],
+      "title": "AcquisitionStatus",
+      "type": "string"
+    },
+    "CheckResult": {
+      "description": "T4.1 contract: computing a check is not the same as passing it.",
+      "enum": [
+        "passed",
+        "failed",
+        "not_checked"
+      ],
+      "title": "CheckResult",
+      "type": "string"
+    },
+    "Checksum": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "default": "sha256",
+          "enum": [
+            "sha256",
+            "md5"
+          ],
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "value": {
+          "pattern": "^[0-9a-f]{32,64}$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "Checksum",
+      "type": "object"
+    },
+    "Compression": {
+      "enum": [
+        "none",
+        "gzip",
+        "hatanaka_gzip",
+        "unix_compress"
+      ],
+      "title": "Compression",
+      "type": "string"
+    },
+    "FileInventory": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/FileRecord"
+          },
+          "title": "Files",
+          "type": "array"
+        },
+        "complete": {
+          "default": false,
+          "description": "True when every file required by the confirmed request is either received or explicitly flagged missing.",
+          "title": "Complete",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "title": "FileInventory",
+      "type": "object"
+    },
+    "FileRecord": {
+      "additionalProperties": false,
+      "description": "One file in the session workspace (extends the T4.1 file_record_fields).",
+      "properties": {
+        "file_id": {
+          "description": "Unique within the task, e.g. 'F0007'.",
+          "title": "File Id",
+          "type": "string"
+        },
+        "file_type": {
+          "$ref": "#/$defs/FileType"
+        },
+        "original_name": {
+          "description": "Name as published/uploaded; never edited.",
+          "title": "Original Name",
+          "type": "string"
+        },
+        "relative_path": {
+          "description": "Path relative to the task workspace. No drive letter, no leading slash, no '..' segments.",
+          "examples": [
+            "rinex/MEDI00ITA_R_20260570000_01D_30S_MO.rnx"
+          ],
+          "title": "Relative Path",
+          "type": "string"
+        },
+        "runtime_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Path as seen by Bernese; null until confirmed in the real execution environment (T4.1 hand-off contract).",
+          "title": "Runtime Path"
+        },
+        "station": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Station ID if applicable.",
+          "title": "Station"
+        },
+        "day": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Observation/product day.",
+          "title": "Day"
+        },
+        "compression": {
+          "$ref": "#/$defs/Compression",
+          "default": "none"
+        },
+        "source_kind": {
+          "$ref": "#/$defs/SourceKind"
+        },
+        "source_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL or note for downloaded/reference files.",
+          "title": "Source Reference"
+        },
+        "acquisition_status": {
+          "$ref": "#/$defs/AcquisitionStatus"
+        },
+        "check_status": {
+          "$ref": "#/$defs/CheckResult",
+          "default": "not_checked"
+        },
+        "checksum": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Checksum"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file_id",
+        "file_type",
+        "original_name",
+        "relative_path",
+        "source_kind",
+        "acquisition_status"
+      ],
+      "title": "FileRecord",
+      "type": "object"
+    },
+    "FileType": {
+      "description": "Input/output file families (names follow WP3 test data and T4.1 catalogue).",
+      "enum": [
+        "rinex_observation",
+        "rinex_navigation",
+        "precise_orbit",
+        "satellite_clock",
+        "erp",
+        "bias",
+        "station_info",
+        "abbreviation",
+        "pcf",
+        "panel",
+        "report",
+        "other"
+      ],
+      "title": "FileType",
+      "type": "string"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "description": "One finding. Fields = the UREQ_04 triple (item, severity, action) + origin.",
+      "properties": {
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/FindingOrigin"
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rule catalogue ID (R001..). Required for rule_verified, forbidden for ai_suggestion.",
+          "title": "Rule Id"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "result": {
+          "$ref": "#/$defs/CheckResult",
+          "default": "failed"
+        },
+        "affected": {
+          "description": "File (file_id or path) or setting the finding refers to.",
+          "title": "Affected",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "action": {
+          "description": "Recommended action for the user (UREQ_04).",
+          "title": "Action",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the rule/advice comes from (RINEX spec, Bernese manual section, ...).",
+          "title": "Source"
+        }
+      },
+      "required": [
+        "finding_id",
+        "origin",
+        "severity",
+        "affected",
+        "message",
+        "action"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FindingOrigin": {
+      "description": "UREQ_04: rule-verified results are distinguishable from AI suggestions.",
+      "enum": [
+        "rule_verified",
+        "ai_suggestion"
+      ],
+      "title": "FindingOrigin",
+      "type": "string"
+    },
+    "GnssSystem": {
+      "enum": [
+        "G",
+        "R",
+        "E",
+        "C",
+        "J"
+      ],
+      "title": "GnssSystem",
+      "type": "string"
+    },
+    "ProcessingRequest": {
+      "additionalProperties": false,
+      "description": "Complete, user-confirmed request. Required to leave DRAFT (FREQ_01).",
+      "properties": {
+        "stations": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Stations",
+          "type": "array"
+        },
+        "start_date": {
+          "format": "date",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "format": "date",
+          "title": "End Date",
+          "type": "string"
+        },
+        "gnss_systems": {
+          "items": {
+            "$ref": "#/$defs/GnssSystem"
+          },
+          "minItems": 1,
+          "title": "Gnss Systems",
+          "type": "array"
+        },
+        "sampling_interval_s": {
+          "exclusiveMinimum": 0,
+          "maximum": 86400,
+          "title": "Sampling Interval S",
+          "type": "number"
+        },
+        "strategy": {
+          "minLength": 1,
+          "title": "Strategy",
+          "type": "string"
+        },
+        "confirmed_by_user": {
+          "const": true,
+          "description": "Must be literally true: no AI-only confirmation (risk R3).",
+          "title": "Confirmed By User",
+          "type": "boolean"
+        },
+        "confirmed_at": {
+          "format": "date-time",
+          "title": "Confirmed At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stations",
+        "start_date",
+        "end_date",
+        "gnss_systems",
+        "sampling_interval_s",
+        "strategy",
+        "confirmed_by_user"
+      ],
+      "title": "ProcessingRequest",
+      "type": "object"
+    },
+    "Severity": {
+      "description": "FREQ_05: blocking errors, warnings and informational findings.",
+      "enum": [
+        "blocking",
+        "warning",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourceKind": {
+      "enum": [
+        "user_upload",
+        "configured_repository",
+        "reviewed_reference",
+        "generated",
+        "illustrative"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    },
+    "ValidationReport": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "catalogue_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Version of the rule catalogue used by B5.",
+          "title": "Catalogue Version"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "checks_not_completed": {
+          "description": "Rule IDs or checks that could not run (FREQ_03, FREQ_05).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Checks Not Completed",
+          "type": "array"
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "title": "ValidationReport",
+      "type": "object"
+    },
+    "WorkspaceInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "app_root": {
+          "description": "Workspace root as seen by the app container.",
+          "title": "App Root",
+          "type": "string"
+        },
+        "bernese_root": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Same root as seen by Bernese; null until confirmed (T4.1).",
+          "title": "Bernese Root"
+        }
+      },
+      "required": [
+        "app_root"
+      ],
+      "title": "WorkspaceInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "B2 -> B6 input. Aligned with WP4/t4.1 handoff_contract.json (v1.0).",
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/ProcessingRequest"
+    },
+    "workspace": {
+      "$ref": "#/$defs/WorkspaceInfo"
+    },
+    "inventory": {
+      "$ref": "#/$defs/FileInventory"
+    },
+    "validation": {
+      "$ref": "#/$defs/ValidationReport"
+    },
+    "contract_status": {
+      "default": "proposal_pending_team_review",
+      "enum": [
+        "proposal_pending_team_review",
+        "approved"
+      ],
+      "title": "Contract Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "request",
+    "workspace",
+    "inventory",
+    "validation"
+  ],
+  "title": "HandoffToB6",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bern-easy/0.1.0/HandoffToB6.schema.json"
+}

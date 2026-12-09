@@ -1,0 +1,9 @@
+{
+  "task_id": "task_0001",
+  "state": "running",
+  "current_bpe_step": "GPSEST",
+  "log_excerpt": "...",
+  "attempts": 0,
+  "updated_at": "2026-12-09T10:00:00Z",
+  "fallback_zip": null
+}

@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "description": "Source document (e.g. Bernese 5.4 manual).",
+          "title": "Document",
+          "type": "string"
+        },
+        "version": {
+          "description": "Document version stored with the chunk (TREQ_02).",
+          "title": "Version",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "program_or_panel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "GPSEST"
+          ],
+          "title": "Program Or Panel"
+        }
+      },
+      "required": [
+        "document",
+        "version"
+      ],
+      "title": "Citation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "B3 answer to 'explain this finding / BPE error'.",
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "about": {
+      "description": "finding_id or BPE step the text explains.",
+      "title": "About",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "documentation_covers_question": {
+      "description": "False when retrieval found nothing relevant; the text must then say so (FREQ_06).",
+      "title": "Documentation Covers Question",
+      "type": "boolean"
+    },
+    "origin": {
+      "const": "ai_suggestion",
+      "default": "ai_suggestion",
+      "title": "Origin",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "about",
+    "text",
+    "documentation_covers_question"
+  ],
+  "title": "Explanation",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bern-easy/0.1.0/Explanation.schema.json"
+}

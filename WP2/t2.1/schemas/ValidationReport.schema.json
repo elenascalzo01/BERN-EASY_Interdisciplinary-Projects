@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "CheckResult": {
+      "description": "T4.1 contract: computing a check is not the same as passing it.",
+      "enum": [
+        "passed",
+        "failed",
+        "not_checked"
+      ],
+      "title": "CheckResult",
+      "type": "string"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "description": "One finding. Fields = the UREQ_04 triple (item, severity, action) + origin.",
+      "properties": {
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/FindingOrigin"
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rule catalogue ID (R001..). Required for rule_verified, forbidden for ai_suggestion.",
+          "title": "Rule Id"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "result": {
+          "$ref": "#/$defs/CheckResult",
+          "default": "failed"
+        },
+        "affected": {
+          "description": "File (file_id or path) or setting the finding refers to.",
+          "title": "Affected",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "action": {
+          "description": "Recommended action for the user (UREQ_04).",
+          "title": "Action",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the rule/advice comes from (RINEX spec, Bernese manual section, ...).",
+          "title": "Source"
+        }
+      },
+      "required": [
+        "finding_id",
+        "origin",
+        "severity",
+        "affected",
+        "message",
+        "action"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FindingOrigin": {
+      "description": "UREQ_04: rule-verified results are distinguishable from AI suggestions.",
+      "enum": [
+        "rule_verified",
+        "ai_suggestion"
+      ],
+      "title": "FindingOrigin",
+      "type": "string"
+    },
+    "Severity": {
+      "description": "FREQ_05: blocking errors, warnings and informational findings.",
+      "enum": [
+        "blocking",
+        "warning",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "catalogue_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Version of the rule catalogue used by B5.",
+      "title": "Catalogue Version"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "checks_not_completed": {
+      "description": "Rule IDs or checks that could not run (FREQ_03, FREQ_05).",
+      "items": {
+        "type": "string"
+      },
+      "title": "Checks Not Completed",
+      "type": "array"
+    }
+  },
+  "required": [
+    "task_id"
+  ],
+  "title": "ValidationReport",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bern-easy/0.1.0/ValidationReport.schema.json"
+}
