@@ -10,6 +10,7 @@ vector side takes any ``Embedder``; ``ChromaVectorIndex`` is the ChromaDB adapte
 """
 from __future__ import annotations
 
+import hashlib
 import math
 import re
 from dataclasses import dataclass, field
@@ -18,7 +19,28 @@ from typing import Iterable, Optional, Protocol, Sequence
 
 _TOKEN = re.compile(r"[a-z0-9_]+")
 _PROGRAM = re.compile(r"\b[A-Z][A-Z0-9]{3,8}[0-9]?\b")  # GPSEST, ORBGEN, BIA2OSB, SATCLK2
+# capitalised words in the tutorial that look like program names but are not
+_NOT_PROGRAMS = frozenset("AIUB CODE CONFIG EQUATION GLONASS GALILEO BEIDOU RINEX SINEX IGS20 ITRF2020 EXAMPLE INTRO DATAPOOL SAVEDISK MENU NOTE".split())
 _STOP = frozenset("a an and are as at be by do does for from how i in is it of on or that the this to what when which why with you my need needs use used using can should would did get make".split())
+
+
+_INTRODUCED = (re.compile(r"(?:[Pp]rograms?|namely)\s+([A-Z][A-Z0-9]{3,8}[0-9]?)\b"),
+               re.compile(r"\b([A-Z][A-Z0-9]{3,8}[0-9]?)\s*\(\"Menu>"))
+
+
+def known_programs(text: str) -> frozenset[str]:
+    """Names a document itself introduces as programs: "program GPSEST", 'ORBGEN ("Menu>...")'."""
+    return frozenset(n for rx in _INTRODUCED for n in rx.findall(text))
+
+
+def find_programs(text: str, known: Optional[frozenset[str]] = None) -> tuple[str, ...]:
+    """Program names in ``text``, most frequent first (so the first is the one discussed).
+    With ``known`` only those names count; otherwise a capital-letters heuristic is used."""
+    counts: dict[str, int] = {}
+    for name in _PROGRAM.findall(text):
+        if (name in known) if known is not None else (name not in _NOT_PROGRAMS):
+            counts[name] = counts.get(name, 0) + 1
+    return tuple(sorted(counts, key=lambda n: (-counts[n], n)))
 
 
 def tokenize(text: str) -> list[str]:
@@ -53,7 +75,7 @@ def chunk_markdown(text: str, document: str, version: str) -> list[Chunk]:
             cur += ("\n\n" if cur else "") + para
         parts.append(cur)
         for part in parts:
-            progs = tuple(sorted(set(_PROGRAM.findall(part))))
+            progs = find_programs(part)
             chunks.append(Chunk(f"{document}#{len(chunks)}", f"{section}\n{part}", document,
                                 version, section, progs))
 
@@ -80,6 +102,7 @@ def chunk_pdf_text(text: str, document: str, version: str, max_chars: int = 1200
     line boundaries and remember their starting page, so citations can name section + page.
     """
     chunks: list[Chunk] = []
+    known = known_programs(text)
     section = document
     buf: list[str] = []
     size = 0
@@ -92,7 +115,7 @@ def chunk_pdf_text(text: str, document: str, version: str, max_chars: int = 1200
         size = 0
         if len(body) < 80:  # running header alone / page numbers
             return
-        progs = tuple(sorted(set(_PROGRAM.findall(body))))
+        progs = find_programs(body, known)
         chunks.append(Chunk(f"{document}#{len(chunks)}", f"{section}\n{body}", document, version,
                             section, progs, start_page))
 
@@ -130,23 +153,106 @@ class Embedder(Protocol):
     def embed(self, texts: Sequence[str]) -> list[list[float]]: ...
 
 
+class VectorIndex(Protocol):
+    """Semantic side of the hybrid search: ranks chunks for a query."""
+
+    def rank(self, query: str, k: int) -> list[tuple[str, float]]:
+        """Best ``k`` (chunk_id, cosine similarity), most similar first."""
+
+
+class EmbedderVectorIndex:
+    """In-memory vector index over any ``Embedder``. Used in tests and small setups."""
+
+    def __init__(self, chunks: Sequence[Chunk], embedder: Embedder) -> None:
+        self.embedder = embedder
+        self.ids = [c.chunk_id for c in chunks]
+        self.vecs = embedder.embed([c.text for c in chunks]) if chunks else []
+
+    @staticmethod
+    def _cos(a: list[float], b: list[float]) -> float:
+        na = math.sqrt(sum(x * x for x in a)) or 1.0
+        nb = math.sqrt(sum(x * x for x in b)) or 1.0
+        return sum(x * y for x, y in zip(a, b)) / (na * nb)
+
+    def rank(self, query: str, k: int) -> list[tuple[str, float]]:
+        if not self.vecs:
+            return []
+        qv = self.embedder.embed([query])[0]
+        scored = sorted(((i, self._cos(qv, v)) for i, v in zip(self.ids, self.vecs)),
+                        key=lambda x: -x[1])
+        return scored[:k]
+
+
+class ChromaVectorIndex:
+    """ChromaDB vector index (TREQ_02): persistent, every chunk stored with its
+    source document, version, section, programs and page.
+
+    Embeddings come from Chroma's default local model (all-MiniLM-L6-v2 via ONNX,
+    ~80 MB downloaded once to ``~/.chroma``; no API key). Pass ``embedding_function``
+    to use another model. ``sync`` is idempotent: unchanged chunks are not re-embedded,
+    changed or removed ones are updated or deleted (the stored ID includes a text hash).
+    """
+
+    def __init__(self, path: str | Path, name: str = "bernese_docs", embedding_function=None) -> None:
+        import chromadb
+
+        kw = {"embedding_function": embedding_function} if embedding_function else {}
+        self.col = chromadb.PersistentClient(path=str(path)).get_or_create_collection(
+            name, metadata={"hnsw:space": "cosine"}, **kw)
+
+    @staticmethod
+    def _key(c: Chunk) -> str:
+        return f"{c.chunk_id}:{hashlib.sha1(c.text.encode('utf-8')).hexdigest()[:10]}"
+
+    def sync(self, chunks: Sequence[Chunk]) -> tuple[int, int]:
+        """Make the collection match ``chunks``. Returns (added, removed)."""
+        want = {self._key(c): c for c in chunks}
+        have = set(self.col.get(include=[])["ids"])
+        stale = sorted(have - want.keys())
+        if stale:
+            self.col.delete(ids=stale)
+        new = [want[k] for k in want if k not in have]
+        for i in range(0, len(new), 100):  # batches keep memory and request size small
+            part = new[i:i + 100]
+            self.col.add(
+                ids=[self._key(c) for c in part], documents=[c.text for c in part],
+                metadatas=[{"chunk_id": c.chunk_id, "document": c.document, "version": c.version,
+                            "section": c.section, "programs": ",".join(c.programs),
+                            "page": c.page or 0} for c in part])
+        return len(new), len(stale)
+
+    def rank(self, query: str, k: int) -> list[tuple[str, float]]:
+        n = min(k, self.col.count())
+        if n == 0:
+            return []
+        r = self.col.query(query_texts=[query], n_results=n, include=["metadatas", "distances"])
+        return [(m["chunk_id"], 1.0 - d) for m, d in zip(r["metadatas"][0], r["distances"][0])]
+
+
 @dataclass
 class Hit:
     chunk: Chunk
     score: float  # fused ranking score (relative, for ordering)
     coverage: float  # rarity-weighted share of query terms found in the chunk (0-1)
+    similarity: Optional[float] = None  # cosine similarity from the vector index, if used
 
 
 @dataclass
 class HybridRetriever:
+    """BM25 + (optional) vector search fused by reciprocal rank (PDR: hybrid search).
+
+    ``vectors`` is any ``VectorIndex`` (``ChromaVectorIndex`` in production). For
+    convenience, ``embedder`` builds an in-memory index instead.
+    """
+
     chunks: list[Chunk]
+    vectors: Optional[VectorIndex] = None
     embedder: Optional[Embedder] = None
     k1: float = 1.5
     b: float = 0.75
     _tf: list[dict[str, int]] = field(init=False, repr=False)
     _df: dict[str, int] = field(init=False, repr=False)
     _avg: float = field(init=False, repr=False)
-    _vec: list[list[float]] = field(init=False, repr=False, default_factory=list)
 
     def __post_init__(self) -> None:
         self._tf, self._df, lens = [], {}, []
@@ -161,8 +267,9 @@ class HybridRetriever:
                 self._df[t] = self._df.get(t, 0) + 1
         self._len = lens
         self._avg = (sum(lens) / len(lens)) if lens else 0.0
-        if self.embedder and self.chunks:
-            self._vec = self.embedder.embed([c.text for c in self.chunks])
+        self._pos = {c.chunk_id: i for i, c in enumerate(self.chunks)}
+        if self.vectors is None and self.embedder and self.chunks:
+            self.vectors = EmbedderVectorIndex(self.chunks, self.embedder)
 
     def _bm25(self, q_terms: list[str]) -> list[float]:
         n = len(self.chunks)
@@ -187,12 +294,6 @@ class HybridRetriever:
         total = sum(self._idf(t) for t in q_terms)
         return sum(self._idf(t) for t in q_terms if t in self._tf[i]) / total if total else 0.0
 
-    @staticmethod
-    def _cos(a: list[float], b: list[float]) -> float:
-        na = math.sqrt(sum(x * x for x in a)) or 1.0
-        nb = math.sqrt(sum(x * x for x in b)) or 1.0
-        return sum(x * y for x, y in zip(a, b)) / (na * nb)
-
     def search(self, query: str, k: int = 4, program: Optional[str] = None) -> list[Hit]:
         """Top-k chunks. ``program`` filters on a program/panel name found in the chunk."""
         q_terms = sorted(set(tokenize(query)))
@@ -202,42 +303,34 @@ class HybridRetriever:
             known = {p for c in self.chunks for p in c.programs}
             named = [t for t in _PROGRAM.findall(query) if t in known]
             program = named[0] if named else None
-        allowed = [i for i, c in enumerate(self.chunks)
-                   if not program or program.upper() in c.programs]
+        allowed = {i for i, c in enumerate(self.chunks)
+                   if not program or program.upper() in c.programs}
         bm = self._bm25(q_terms)
         rank_bm = sorted((i for i in allowed if bm[i] > 0), key=lambda i: -bm[i])
         fused: dict[int, float] = {i: 1 / (60 + r) for r, i in enumerate(rank_bm)}
-        if self._vec and self.embedder:
-            qv = self.embedder.embed([query])[0]
-            sims = {i: self._cos(qv, self._vec[i]) for i in allowed}
-            for r, i in enumerate(sorted(sims, key=lambda i: -sims[i])[: max(k * 3, 10)]):
-                fused[i] = fused.get(i, 0.0) + 1 / (60 + r)
+        sims: dict[int, float] = {}
+        if self.vectors:
+            ranked = [(self._pos[cid], s) for cid, s in
+                      self.vectors.rank(query, min(len(self.chunks), 60)) if cid in self._pos]
+            r = 0
+            for i, s in ranked:
+                if i in allowed:
+                    sims[i] = s
+                    fused[i] = fused.get(i, 0.0) + 1 / (60 + r)
+                    r += 1
         hits = []
         for i in sorted(fused, key=lambda i: -fused[i])[:k]:
-            cov = self._coverage(q_terms, i)
-            hits.append(Hit(self.chunks[i], fused[i], cov))
+            hits.append(Hit(self.chunks[i], fused[i], self._coverage(q_terms, i), sims.get(i)))
         return hits
 
 
-class ChromaVectorIndex:  # pragma: no cover - needs `pip install chromadb`; untested
-    """Persists chunks with source/version metadata in ChromaDB (TREQ_02).
-
-    Not yet connected to ``HybridRetriever``: the embedding model and the Chroma
-    container are decided in T5.2. Until then the vector side is an ``Embedder``.
-    """
-
-    def __init__(self, path: str, name: str = "bernese_docs") -> None:
-        import chromadb
-
-        self.col = chromadb.PersistentClient(path=path).get_or_create_collection(name)
-
-    def add(self, chunks: Iterable[Chunk]) -> None:
-        cs = list(chunks)
-        self.col.upsert(
-            ids=[c.chunk_id for c in cs], documents=[c.text for c in cs],
-            metadatas=[{"document": c.document, "version": c.version, "section": c.section,
-                        "programs": ",".join(c.programs)} for c in cs],
-        )
-
-    def query(self, text: str, k: int = 4) -> list[str]:
-        return self.col.query(query_texts=[text], n_results=k)["ids"][0]
+def build_retriever(corpus_dir: str | Path, version: str, chroma_path: str | Path | None = None,
+                    embedding_function=None) -> HybridRetriever:
+    """Load the corpus and return a retriever. With ``chroma_path`` the vector side is a
+    persistent ChromaDB collection (synced to the corpus); without it, keyword search only."""
+    chunks = load_corpus(Path(corpus_dir), version)
+    if chroma_path is None:
+        return HybridRetriever(chunks)
+    index = ChromaVectorIndex(chroma_path, embedding_function=embedding_function)
+    index.sync(chunks)
+    return HybridRetriever(chunks, vectors=index)

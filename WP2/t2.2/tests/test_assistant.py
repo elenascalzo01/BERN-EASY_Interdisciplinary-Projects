@@ -110,7 +110,7 @@ needs_manual = pytest.mark.skipif(not MANUAL.exists(),
 
 def test_pdf_chunker_uses_numbered_headings_pages_and_skips_toc():
     toc = "\n".join(f"1.{k} Item . . . . {k}" for k in range(1, 8))
-    body = "ORBGEN prepares the standard orbits from precise orbit files. " * 3
+    body = "We use the program ORBGEN to prepare standard orbits from precise orbit files. " * 3
     text = (toc + "\n\f3 Chapter title\n\n3.2 Generate Orbit Files\n" + body
             + "\n\fMore text about ORBGEN and the ERP file used together with it, on the next page.")
     cs = chunk_pdf_text(text, "tut", "5.4")
@@ -165,3 +165,11 @@ def test_out_of_range_citation_is_ignored():
     llm = FakeLLM(text="Something [9].")
     e = explain(llm, retriever(), task_id="t", about="V1", question="why does ORBGEN need EOP")
     assert not e.documentation_covers_question
+
+
+
+def test_only_names_the_document_introduces_as_programs_count():
+    text = ("3.2 Generate Orbit Files\n" + "We use only one program, namely ORBGEN (\"Menu>Orbits\"), "
+            "with the AIUB EQUATION and PRECISE FILES from GNSS products. " * 3)
+    (c,) = chunk_pdf_text(text, "tut", "5.4")
+    assert c.programs == ("ORBGEN",)
