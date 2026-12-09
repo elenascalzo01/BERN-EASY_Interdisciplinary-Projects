@@ -1,12 +1,14 @@
 import sys
 from datetime import date
+
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bern_easy_assistant import (  # noqa: E402
-    HybridRetriever, LLMUnavailable, chunk_markdown, explain, extract_request, load_corpus,
+    HybridRetriever, LLMUnavailable, chunk_markdown, chunk_pdf_text, explain, extract_request, load_corpus,
 )
 from bern_easy_schema import ErrorCode, GnssSystem, ProcessingRequestDraft  # noqa: E402
 
@@ -101,11 +103,36 @@ def test_vector_side_is_fused_when_embedder_given():
     assert r.search("clock")[0].chunk.section == "Clocks"
 
 
-def test_real_corpus_loads_and_answers_a_known_question():
-    chunks = load_corpus(ROOT / "corpus", "T4.1 tutorial-derived")
-    assert len(chunks) > 5
-    hits = HybridRetriever(chunks).search("ORBGEN standard orbits")
-    assert hits and "ORBGEN" in hits[0].chunk.text
+MANUAL = ROOT / "corpus" / "bernese54_terminal_session.txt"
+needs_manual = pytest.mark.skipif(not MANUAL.exists(),
+                                  reason="run scripts/ingest_pdf.py ../../TERMINAL.pdf bernese54_terminal_session")
+
+
+def test_pdf_chunker_uses_numbered_headings_pages_and_skips_toc():
+    toc = "\n".join(f"1.{k} Item . . . . {k}" for k in range(1, 8))
+    body = "ORBGEN prepares the standard orbits from precise orbit files. " * 3
+    text = (toc + "\n\f3 Chapter title\n\n3.2 Generate Orbit Files\n" + body
+            + "\n\fMore text about ORBGEN and the ERP file used together with it, on the next page.")
+    cs = chunk_pdf_text(text, "tut", "5.4")
+    assert cs and all(c.section == "3.2 Generate Orbit Files" for c in cs)
+    assert cs[0].page == 2 and "ORBGEN" in cs[0].programs
+    assert not any("1.1 A" in c.text for c in cs)
+
+
+@needs_manual
+def test_manual_retrieval_finds_right_section_and_page():
+    r = HybridRetriever(load_corpus(ROOT / "corpus", "5.4 tutorial"))
+    top = r.search("What does ORBGEN need as input?")[0]
+    assert top.chunk.section == "3.2 Generate Orbit Files" and top.coverage >= 0.6
+    assert r.search("How do I convert bias SINEX with BIA2OSB")[0].chunk.section.startswith("3.4")
+
+
+@needs_manual
+def test_manual_does_not_cover_unrelated_questions():
+    r = HybridRetriever(load_corpus(ROOT / "corpus", "5.4 tutorial"))
+    for q in ("what is the capital of France", "how do I fix a truncated RINEX file"):
+        hits = r.search(q)
+        assert not hits or hits[0].coverage < 0.6, q
 
 
 # ---- explanation (FREQ_06) -------------------------------------------------

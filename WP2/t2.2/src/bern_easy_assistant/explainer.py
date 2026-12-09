@@ -20,7 +20,7 @@ from bern_easy_schema import Citation, Explanation, Finding  # noqa: E402
 from .kb import HybridRetriever  # noqa: E402
 from .llm import LLMClient  # noqa: E402
 
-MIN_COVERAGE = 0.34  # best chunk must contain at least ~1/3 of the query terms
+MIN_COVERAGE = 0.6  # best chunk must contain at least 60% of the query terms
 
 NOT_COVERED = ("The Bernese documentation available to this assistant does not answer this "
                "question. Please check the Bernese manual or ask your tutor.")
@@ -57,7 +57,8 @@ def explain(
     cites = []
     for n in used:
         c = hits[n - 1].chunk
-        cites.append(Citation(document=c.document, version=c.version, section=c.section,
+        where = f"{c.section} (PDF p. {c.page})" if c.page else c.section
+        cites.append(Citation(document=c.document, version=c.version, section=where,
                               program_or_panel=c.programs[0] if c.programs else None))
     return Explanation(task_id=task_id, about=about, text=answer,
                        citations=cites, documentation_covers_question=True)

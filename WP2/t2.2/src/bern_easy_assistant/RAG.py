@@ -18,7 +18,7 @@ from typing import Iterable, Optional, Protocol, Sequence
 
 _TOKEN = re.compile(r"[a-z0-9_]+")
 _PROGRAM = re.compile(r"\b[A-Z][A-Z0-9]{3,8}[0-9]?\b")  # GPSEST, ORBGEN, BIA2OSB, SATCLK2
-_STOP = frozenset("a an and are as at be by do does for from how i in is it of on or that the this to what when which why with you my".split())
+_STOP = frozenset("a an and are as at be by do does for from how i in is it of on or that the this to what when which why with you my need needs use used using can should would did get make".split())
 
 
 def tokenize(text: str) -> list[str]:
@@ -33,6 +33,7 @@ class Chunk:
     version: str  # ... and version stored with every chunk
     section: str
     programs: tuple[str, ...] = ()
+    page: Optional[int] = None  # PDF page where the chunk starts
 
 
 def chunk_markdown(text: str, document: str, version: str) -> list[Chunk]:
@@ -67,10 +68,61 @@ def chunk_markdown(text: str, document: str, version: str) -> list[Chunk]:
     return chunks
 
 
+# numbered section heading such as "3.2 Generate Orbit Files" (chapter lines "3 Terminal ..." are ignored)
+_HEADING = re.compile(r"^\d+(\.\d+)+\s+[A-Z][a-z]")
+
+
+def chunk_pdf_text(text: str, document: str, version: str, max_chars: int = 1200) -> list[Chunk]:
+    """Chunk ``pdftotext`` output (pages separated by form feeds).
+
+    Numbered headings ("3.2 Generate Orbit Files"), which also appear as running page
+    headers in the Bernese tutorials, become the chunk's section. Table-of-contents pages are skipped. Chunks break on
+    line boundaries and remember their starting page, so citations can name section + page.
+    """
+    chunks: list[Chunk] = []
+    section = document
+    buf: list[str] = []
+    size = 0
+    start_page = 1
+
+    def flush() -> None:
+        nonlocal size
+        body = "\n".join(buf).strip()
+        buf.clear()
+        size = 0
+        if len(body) < 80:  # running header alone / page numbers
+            return
+        progs = tuple(sorted(set(_PROGRAM.findall(body))))
+        chunks.append(Chunk(f"{document}#{len(chunks)}", f"{section}\n{body}", document, version,
+                            section, progs, start_page))
+
+    for pno, page in enumerate(text.split("\f"), 1):
+        lines = [ln.strip() for ln in page.splitlines()]
+        if sum(". . ." in ln for ln in lines) > 5:  # table of contents / list of figures
+            continue
+        for ln in lines:
+            if _HEADING.match(ln) and len(ln) < 90 and len(ln.split()) <= 12 and ". ." not in ln:
+                if ln != section:
+                    flush()
+                    section = ln
+                continue
+            if size + len(ln) > max_chars:
+                flush()
+            if not buf:
+                start_page = pno
+            buf.append(ln)
+            size += len(ln) + 1
+    flush()
+    return chunks
+
+
+
 def load_corpus(directory: Path, version: str) -> list[Chunk]:
     out: list[Chunk] = []
     for p in sorted(Path(directory).glob("*.md")):
         out += chunk_markdown(p.read_text(encoding="utf-8"), p.stem, version)
+    for p in sorted(Path(directory).glob("*.txt")):  # pdftotext output, see scripts/ingest_pdf.py
+        out += chunk_pdf_text(p.read_text(encoding="utf-8"), p.stem, version)
     return out
 
 
@@ -82,7 +134,7 @@ class Embedder(Protocol):
 class Hit:
     chunk: Chunk
     score: float  # fused ranking score (relative, for ordering)
-    coverage: float  # share of query terms found in the chunk (0-1), for "docs cover it?"
+    coverage: float  # rarity-weighted share of query terms found in the chunk (0-1)
 
 
 @dataclass
@@ -126,6 +178,15 @@ class HybridRetriever:
             scores.append(s)
         return scores
 
+    def _idf(self, term: str) -> float:
+        n, df = len(self.chunks), self._df.get(term, 0)
+        return math.log(1 + (n - df + 0.5) / (df + 0.5))
+
+    def _coverage(self, q_terms: list[str], i: int) -> float:
+        """Share of the query's rarity-weighted terms found in chunk i (rare names count more)."""
+        total = sum(self._idf(t) for t in q_terms)
+        return sum(self._idf(t) for t in q_terms if t in self._tf[i]) / total if total else 0.0
+
     @staticmethod
     def _cos(a: list[float], b: list[float]) -> float:
         na = math.sqrt(sum(x * x for x in a)) or 1.0
@@ -137,6 +198,10 @@ class HybridRetriever:
         q_terms = sorted(set(tokenize(query)))
         if not q_terms or not self.chunks:
             return []
+        if program is None:  # a program name written in capitals narrows the search (PDR: filter)
+            known = {p for c in self.chunks for p in c.programs}
+            named = [t for t in _PROGRAM.findall(query) if t in known]
+            program = named[0] if named else None
         allowed = [i for i, c in enumerate(self.chunks)
                    if not program or program.upper() in c.programs]
         bm = self._bm25(q_terms)
@@ -149,7 +214,7 @@ class HybridRetriever:
                 fused[i] = fused.get(i, 0.0) + 1 / (60 + r)
         hits = []
         for i in sorted(fused, key=lambda i: -fused[i])[:k]:
-            cov = sum(1 for t in q_terms if t in self._tf[i]) / len(q_terms)
+            cov = self._coverage(q_terms, i)
             hits.append(Hit(self.chunks[i], fused[i], cov))
         return hits
 

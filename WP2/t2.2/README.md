@@ -27,15 +27,33 @@ kb = HybridRetriever(load_corpus("corpus", "5.4"))
 e = explain(llm, kb, task_id="t1", about="V001", question="Why must the clock file match the day?")
 ```
 
+## Knowledge base: the Bernese tutorial
+
+`TERMINAL.pdf` (Bernese GNSS Software 5.4, *Tutorial: Processing Example, Introductory Course,
+Terminal Session*, AIUB, Sept 2026, 150 pages) is ingested with:
+
+```powershell
+python scripts/ingest_pdf.py ../../TERMINAL.pdf bernese54_terminal_session   # needs pdftotext
+```
+
+This writes `corpus/bernese54_terminal_session.txt` (git-ignored, regenerated from the PDF). It gives
+235 chunks in 54 numbered sections; citations read e.g. `3.2 Generate Orbit Files (PDF p. 34)`.
+A query that names a program in capitals (ORBGEN, BIA2OSB) is automatically restricted to chunks
+that mention it. Tests that need the text skip themselves when it has not been generated.
+
 ## Limits — read before relying on it
 
 - **Never run against the real Claude API yet** (no key in this environment). Model IDs
   (`claude-haiku-5-5` / `claude-sonnet-5-5`) and the tool-call code are untested live.
-- **The Bernese manual is not in the repo.** `corpus/` holds two T4.1 documents
-  (workflow, file catalogue) as a stand-in. Ingest the manual (licence permitting) with
-  `load_corpus`; the section-aware chunker assumes markdown headings, so a PDF needs converting first.
+- **It is the tutorial, not the full reference manual.** It covers the INTRO example workflow
+  (orbits, clocks, bias, import, preprocessing, network solution, ambiguity resolution); program
+  options, panels and error messages outside that example are not covered, and the assistant will
+  say so. Add the reference manual / online help to `corpus/` for wider coverage.
+- **Page numbers are PDF pages** (printed page numbers differ by about 11 because of front matter).
 - **ChromaDB is not connected.** Retrieval is BM25 (+ any `Embedder` you pass). `ChromaVectorIndex`
   stores chunks with metadata but is untested and not wired in; embedding model → T5.2.
-- The "docs cover the question" test is a keyword-coverage threshold (`MIN_COVERAGE = 0.34`),
-  not tuned on real questions.
+- **"Docs cover the question" is a rarity-weighted keyword threshold** (`MIN_COVERAGE = 0.6`), checked
+  by hand on ~9 questions only: in-scope scored 0.69-1.0, out-of-scope 0.27-0.45. It is
+  deliberately strict, so some answerable questions are refused (e.g. "why must the ERP file match the
+  orbit" scores 0.43). Needs tuning on a real question set, ideally with a vector side.
 - No retrieval-quality or extraction-accuracy evaluation yet (needed for the KPIs and T1.3).
