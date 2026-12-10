@@ -1,0 +1,17 @@
+# --- Secrets: NEVER upload ---
+.env
+
+# --- Python ---
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# --- Local runtime data (only at repo root) ---
+/data/
+chroma_db/
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
