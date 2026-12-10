@@ -1,0 +1,14 @@
+services:
+  backend:
+    build: ./WP5/t5.2/backend      # where the backend Dockerfile is
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./WP2/t2.3              # where the frontend Dockerfile is
+    ports:
+      - "8501:8501"
+    environment:
+      - BACKEND_URL=http://backend:8000   # "backend" = the service name above
+    depends_on:
+      - backend                    # start the backend first
