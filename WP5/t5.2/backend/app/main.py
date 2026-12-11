@@ -3,18 +3,24 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 
-app = FastAPI(title="BERN-EASY backend", version="0.2.0")
+app = FastAPI(title="BERN-EASY backend", version="0.3.0")
 
 # Mock data (Elena's T2.1 example) until the real modules are connected
 MOCK_DIR = Path(__file__).parent / "mock_data"
 
+# In-memory task store: task_id -> TaskRecord (dict).
+# Starts with the mock example(s); POST /tasks will add new ones.
+# Everything is lost when the backend restarts - fine for a prototype.
+TASKS: dict[str, dict] = {}
+for path in MOCK_DIR.glob("*.json"):
+    TASKS[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+
 
 def load_task(task_id: str) -> dict:
-    """Read a mock task from mock_data/<task_id>.json, or 404."""
-    path = MOCK_DIR / f"{task_id}.json"
-    if not path.is_file():
+    """Return a task from the in-memory store, or 404."""
+    if task_id not in TASKS:
         raise HTTPException(status_code=404, detail=f"Task {task_id} not found")
-    return json.loads(path.read_text(encoding="utf-8"))
+    return TASKS[task_id]
 
 
 @app.get("/health")
