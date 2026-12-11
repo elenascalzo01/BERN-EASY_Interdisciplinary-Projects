@@ -1,0 +1,236 @@
+{
+  "$defs": {
+    "AcquisitionStatus": {
+      "description": "FREQ_02: which files were received, missing or inaccessible.",
+      "enum": [
+        "received",
+        "missing",
+        "inaccessible",
+        "not_checked"
+      ],
+      "title": "AcquisitionStatus",
+      "type": "string"
+    },
+    "CheckResult": {
+      "description": "T4.1 contract: computing a check is not the same as passing it.",
+      "enum": [
+        "passed",
+        "failed",
+        "not_checked"
+      ],
+      "title": "CheckResult",
+      "type": "string"
+    },
+    "Checksum": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "default": "sha256",
+          "enum": [
+            "sha256",
+            "md5"
+          ],
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "value": {
+          "pattern": "^[0-9a-f]{32,64}$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "Checksum",
+      "type": "object"
+    },
+    "Compression": {
+      "enum": [
+        "none",
+        "gzip",
+        "hatanaka_gzip",
+        "unix_compress"
+      ],
+      "title": "Compression",
+      "type": "string"
+    },
+    "FileRecord": {
+      "additionalProperties": false,
+      "description": "One file in the session workspace (extends the T4.1 file_record_fields).",
+      "properties": {
+        "file_id": {
+          "description": "Unique within the task, e.g. 'F0007'.",
+          "title": "File Id",
+          "type": "string"
+        },
+        "file_type": {
+          "$ref": "#/$defs/FileType"
+        },
+        "original_name": {
+          "description": "Name as published/uploaded; never edited.",
+          "title": "Original Name",
+          "type": "string"
+        },
+        "relative_path": {
+          "description": "Path relative to the task workspace. No drive letter, no leading slash, no '..' segments.",
+          "examples": [
+            "rinex/MEDI00ITA_R_20260570000_01D_30S_MO.rnx"
+          ],
+          "title": "Relative Path",
+          "type": "string"
+        },
+        "runtime_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Path as seen by Bernese; null until confirmed in the real execution environment (T4.1 hand-off contract).",
+          "title": "Runtime Path"
+        },
+        "station": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Station ID if applicable.",
+          "title": "Station"
+        },
+        "day": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Observation/product day.",
+          "title": "Day"
+        },
+        "compression": {
+          "$ref": "#/$defs/Compression",
+          "default": "none"
+        },
+        "source_kind": {
+          "$ref": "#/$defs/SourceKind"
+        },
+        "source_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL or note for downloaded/reference files.",
+          "title": "Source Reference"
+        },
+        "acquisition_status": {
+          "$ref": "#/$defs/AcquisitionStatus"
+        },
+        "check_status": {
+          "$ref": "#/$defs/CheckResult",
+          "default": "not_checked"
+        },
+        "checksum": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Checksum"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file_id",
+        "file_type",
+        "original_name",
+        "relative_path",
+        "source_kind",
+        "acquisition_status"
+      ],
+      "title": "FileRecord",
+      "type": "object"
+    },
+    "FileType": {
+      "description": "Input/output file families (names follow WP3 test data and T4.1 catalogue).",
+      "enum": [
+        "rinex_observation",
+        "rinex_navigation",
+        "precise_orbit",
+        "satellite_clock",
+        "erp",
+        "bias",
+        "station_info",
+        "abbreviation",
+        "pcf",
+        "panel",
+        "report",
+        "other"
+      ],
+      "title": "FileType",
+      "type": "string"
+    },
+    "SourceKind": {
+      "enum": [
+        "user_upload",
+        "configured_repository",
+        "reviewed_reference",
+        "generated",
+        "illustrative"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/FileRecord"
+      },
+      "title": "Files",
+      "type": "array"
+    },
+    "complete": {
+      "default": false,
+      "description": "True when every file required by the confirmed request is either received or explicitly flagged missing.",
+      "title": "Complete",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "task_id"
+  ],
+  "title": "FileInventory",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bern-easy/0.1.0/FileInventory.schema.json"
+}

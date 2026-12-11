@@ -1,0 +1,16 @@
+{
+  "stations": [
+    "MEDI00ITA"
+  ],
+  "start_date": "2026-02-26",
+  "end_date": "2026-02-26",
+  "gnss_systems": [
+    "G",
+    "E"
+  ],
+  "sampling_interval_s": 30.0,
+  "strategy": null,
+  "follow_up_questions": [
+    "Which processing strategy do you want (e.g. daily baseline)?"
+  ]
+}

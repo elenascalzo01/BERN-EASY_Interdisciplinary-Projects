@@ -1,0 +1,182 @@
+{
+  "task_id": "task_0001",
+  "user_id": "user_01",
+  "state": "FAILED",
+  "failed_step": "PREPARED",
+  "request_draft": {
+    "stations": [
+      "MEDI00ITA"
+    ],
+    "start_date": "2026-02-26",
+    "end_date": "2026-02-26",
+    "gnss_systems": [
+      "G",
+      "E"
+    ],
+    "sampling_interval_s": 30.0,
+    "strategy": null,
+    "follow_up_questions": [
+      "Which processing strategy do you want (e.g. daily baseline)?"
+    ]
+  },
+  "request": {
+    "stations": [
+      "MEDI00ITA"
+    ],
+    "start_date": "2026-02-26",
+    "end_date": "2026-02-26",
+    "gnss_systems": [
+      "G",
+      "E"
+    ],
+    "sampling_interval_s": 30.0,
+    "strategy": "baseline_daily",
+    "confirmed_by_user": true,
+    "confirmed_at": "2026-12-09T10:00:00Z"
+  },
+  "inventory": {
+    "task_id": "task_0001",
+    "files": [
+      {
+        "file_id": "F0001",
+        "file_type": "rinex_observation",
+        "original_name": "MEDI00ITA_R_20260570000_01D_30S_MO.crx.gz",
+        "relative_path": "rinex/MEDI00ITA_R_20260570000_01D_30S_MO.rnx",
+        "runtime_path": null,
+        "station": "MEDI00ITA",
+        "day": "2026-02-26",
+        "compression": "hatanaka_gzip",
+        "source_kind": "user_upload",
+        "source_reference": null,
+        "acquisition_status": "received",
+        "check_status": "passed",
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "notes": ""
+      },
+      {
+        "file_id": "F0002",
+        "file_type": "precise_orbit",
+        "original_name": "COD0OPSFIN_20260570000_01D_05M_ORB.SP3.gz",
+        "relative_path": "products/COD0OPSFIN_20260570000_01D_05M_ORB.SP3",
+        "runtime_path": null,
+        "station": null,
+        "day": "2026-02-26",
+        "compression": "gzip",
+        "source_kind": "configured_repository",
+        "source_reference": "https://www.aiub.unibe.ch/download/CODE/2026/",
+        "acquisition_status": "received",
+        "check_status": "passed",
+        "checksum": null,
+        "notes": ""
+      },
+      {
+        "file_id": "F0003",
+        "file_type": "satellite_clock",
+        "original_name": "COD0OPSFIN_20260600000_01D_30S_CLK.CLK.gz",
+        "relative_path": "products/COD0OPSFIN_20260600000_01D_30S_CLK.CLK",
+        "runtime_path": null,
+        "station": null,
+        "day": "2026-03-01",
+        "compression": "gzip",
+        "source_kind": "configured_repository",
+        "source_reference": null,
+        "acquisition_status": "received",
+        "check_status": "failed",
+        "checksum": null,
+        "notes": "Seeded error E10: day 060 clock."
+      },
+      {
+        "file_id": "F0004",
+        "file_type": "erp",
+        "original_name": "COD0OPSFIN_20260570000_01D_01D_ERP.ERP.gz",
+        "relative_path": "products/COD0OPSFIN_20260570000_01D_01D_ERP.ERP",
+        "runtime_path": null,
+        "station": null,
+        "day": "2026-02-26",
+        "compression": "gzip",
+        "source_kind": "configured_repository",
+        "source_reference": null,
+        "acquisition_status": "received",
+        "check_status": "passed",
+        "checksum": null,
+        "notes": ""
+      },
+      {
+        "file_id": "F0005",
+        "file_type": "bias",
+        "original_name": "COD0OPSFIN_20260570000_01D_01D_OSB.BIA.gz",
+        "relative_path": "products/COD0OPSFIN_20260570000_01D_01D_OSB.BIA",
+        "runtime_path": null,
+        "station": null,
+        "day": "2026-02-26",
+        "compression": "none",
+        "source_kind": "configured_repository",
+        "source_reference": null,
+        "acquisition_status": "missing",
+        "check_status": "not_checked",
+        "checksum": null,
+        "notes": ""
+      }
+    ],
+    "complete": true
+  },
+  "validation": {
+    "task_id": "task_0001",
+    "generated_at": "2026-12-09T10:00:00Z",
+    "catalogue_version": "rule_catalogue draft v0.2",
+    "findings": [
+      {
+        "finding_id": "V001",
+        "origin": "rule_verified",
+        "rule_id": "R010",
+        "severity": "blocking",
+        "result": "failed",
+        "affected": "F0003",
+        "message": "Clock file is for day 060 but the campaign day is 057.",
+        "action": "Download products for the right day",
+        "source": "rule_catalogue R010 (tested by E10)"
+      },
+      {
+        "finding_id": "V002",
+        "origin": "ai_suggestion",
+        "rule_id": null,
+        "severity": "info",
+        "result": "failed",
+        "affected": "F0003",
+        "message": "The CODE final clock file name encodes the day of year (0570 vs 0600).",
+        "action": "Fetch COD0OPSFIN_20260570000_01D_30S_CLK.CLK.gz from CODE/AIUB.",
+        "source": null
+      }
+    ],
+    "checks_not_completed": [
+      "R016"
+    ]
+  },
+  "package": null,
+  "job": null,
+  "error": null,
+  "history": [
+    {
+      "at": "2026-12-09T10:00:00Z",
+      "from_state": "DRAFT",
+      "to_state": "CONFIRMED",
+      "reason": "user confirmed request"
+    },
+    {
+      "at": "2026-12-09T10:00:00Z",
+      "from_state": "CONFIRMED",
+      "to_state": "PREPARED",
+      "reason": "B4 done"
+    },
+    {
+      "at": "2026-12-09T10:00:00Z",
+      "from_state": "PREPARED",
+      "to_state": "FAILED",
+      "reason": "blocking finding R010"
+    }
+  ],
+  "created_at": "2026-12-09T10:00:00Z"
+}

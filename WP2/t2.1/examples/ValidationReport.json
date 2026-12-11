@@ -1,0 +1,32 @@
+{
+  "task_id": "task_0001",
+  "generated_at": "2026-12-09T10:00:00Z",
+  "catalogue_version": "rule_catalogue draft v0.2",
+  "findings": [
+    {
+      "finding_id": "V001",
+      "origin": "rule_verified",
+      "rule_id": "R010",
+      "severity": "blocking",
+      "result": "failed",
+      "affected": "F0003",
+      "message": "Clock file is for day 060 but the campaign day is 057.",
+      "action": "Download products for the right day",
+      "source": "rule_catalogue R010 (tested by E10)"
+    },
+    {
+      "finding_id": "V002",
+      "origin": "ai_suggestion",
+      "rule_id": null,
+      "severity": "info",
+      "result": "failed",
+      "affected": "F0003",
+      "message": "The CODE final clock file name encodes the day of year (0570 vs 0600).",
+      "action": "Fetch COD0OPSFIN_20260570000_01D_30S_CLK.CLK.gz from CODE/AIUB.",
+      "source": null
+    }
+  ],
+  "checks_not_completed": [
+    "R016"
+  ]
+}

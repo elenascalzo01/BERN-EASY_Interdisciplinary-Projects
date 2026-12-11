@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "ErrorCode": {
+      "description": "Typed module errors (PDR \"Error handling\" table).",
+      "enum": [
+        "request_incomplete",
+        "file_missing_or_corrupt",
+        "blocking_rule_violation",
+        "template_render_error",
+        "bpe_step_error",
+        "llm_unavailable",
+        "invalid_transition"
+      ],
+      "title": "ErrorCode",
+      "type": "string"
+    },
+    "Module": {
+      "enum": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "title": "Module",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "$ref": "#/$defs/ErrorCode"
+    },
+    "module": {
+      "$ref": "#/$defs/Module"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "step": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Step to re-run from.",
+      "title": "Step"
+    },
+    "retryable": {
+      "default": true,
+      "title": "Retryable",
+      "type": "boolean"
+    },
+    "log_excerpt": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Log Excerpt"
+    }
+  },
+  "required": [
+    "code",
+    "module",
+    "message"
+  ],
+  "title": "ModuleError",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bern-easy/0.1.0/ModuleError.schema.json"
+}

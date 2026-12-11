@@ -1,0 +1,11 @@
+{
+  "task_id": null,
+  "message": "Process station MEDI on 26 Feb 2026, GPS + Galileo, 30 s sampling",
+  "files": [
+    {
+      "filename": "MEDI00ITA_R_20260570000_01D_30S_MO.crx.gz",
+      "size_bytes": 4200000,
+      "stored_at": "uploads/MEDI00ITA_R_20260570000_01D_30S_MO.crx.gz"
+    }
+  ]
+}
