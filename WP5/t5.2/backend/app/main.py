@@ -2,10 +2,11 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
 from app.mock_extract import follow_ups, mock_extract
+from app.mock_files import describe_file
 
 app = FastAPI(title="BERN-EASY backend", version="0.3.0")
 
@@ -122,3 +123,15 @@ def confirm_task(task_id: str, req: ProcessingRequest):
          "reason": "user confirmed request"}
     )
     return task
+
+
+@app.post("/tasks/{task_id}/files")
+async def upload_files(task_id: str, files: list[UploadFile] = File(...)):
+    """User attached files in the chat: add them to the inventory."""
+    task = load_task(task_id)
+    inventory = task["inventory"]
+    for upload in files:
+        content = await upload.read()
+        file_id = f"F{len(inventory['files']) + 1:04d}"
+        inventory["files"].append(describe_file(file_id, upload.filename, content))
+    return inventory
