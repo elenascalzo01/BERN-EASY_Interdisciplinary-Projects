@@ -29,3 +29,13 @@ def fetch(path: str) -> dict:
     except requests.RequestException as e:
         st.error(f"Backend error on {path}: {e}")
         st.stop()
+
+
+def post(path: str, **kwargs) -> dict | None:
+    """POST to a backend path. Returns the JSON answer, or None on any error."""
+    try:
+        r = requests.post(f"{BACKEND_URL}{path}", timeout=30, **kwargs)
+        r.raise_for_status()
+        return r.json()
+    except requests.RequestException:
+        return None
