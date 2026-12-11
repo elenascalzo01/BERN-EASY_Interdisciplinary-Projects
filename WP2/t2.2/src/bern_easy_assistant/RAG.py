@@ -91,7 +91,20 @@ def chunk_markdown(text: str, document: str, version: str) -> list[Chunk]:
 
 
 # numbered section heading such as "3.2 Generate Orbit Files" (chapter lines "3 Terminal ..." are ignored)
-_HEADING = re.compile(r"^\d+(\.\d+)+\s+[A-Z][a-z]")
+# (the 5.2 reference manual writes "5.4.2. Title" with a trailing dot)
+_HEADING = re.compile(r"^\d+(\.\d+)+\.?\s+[A-Z][a-z]")
+_NUMBER = re.compile(r"^(\d+(?:\.\d+)*)")
+_LIGATURES = str.maketrans({0xFB00: "ff", 0xFB01: "fi", 0xFB02: "fl", 0xFB03: "ffi", 0xFB04: "ffl"})
+
+
+def _is_running_header(line: str, section: str) -> bool:
+    """A page-top heading that is only an ancestor of the current section (the manual repeats
+    "5.4. Preparation..." on every page of 5.4.x), so it must not reset the section."""
+    a, b = _NUMBER.match(line), _NUMBER.match(section)
+    if not (a and b):
+        return False
+    pa, pb = a.group(1).split("."), b.group(1).split(".")
+    return len(pa) < len(pb) and pb[: len(pa)] == pa
 
 
 def chunk_pdf_text(text: str, document: str, version: str, max_chars: int = 1200) -> list[Chunk]:
@@ -101,6 +114,7 @@ def chunk_pdf_text(text: str, document: str, version: str, max_chars: int = 1200
     headers in the Bernese tutorials, become the chunk's section. Table-of-contents pages are skipped. Chunks break on
     line boundaries and remember their starting page, so citations can name section + page.
     """
+    text = text.translate(_LIGATURES)  # PDF ligatures (ﬁ, ﬂ) would break keyword search
     chunks: list[Chunk] = []
     known = known_programs(text)
     section = document
@@ -123,8 +137,11 @@ def chunk_pdf_text(text: str, document: str, version: str, max_chars: int = 1200
         lines = [ln.strip() for ln in page.splitlines()]
         if sum(". . ." in ln for ln in lines) > 5:  # table of contents / list of figures
             continue
+        first = next((ln for ln in lines if ln), "")
         for ln in lines:
             if _HEADING.match(ln) and len(ln) < 90 and len(ln.split()) <= 12 and ". ." not in ln:
+                if ln == first and _is_running_header(ln, section):
+                    continue
                 if ln != section:
                     flush()
                     section = ln
@@ -140,12 +157,18 @@ def chunk_pdf_text(text: str, document: str, version: str, max_chars: int = 1200
 
 
 
-def load_corpus(directory: Path, version: str) -> list[Chunk]:
+# Documents that belong to a different Bernese version than the default passed to load_corpus,
+# so every chunk (and citation) names the version of the document it came from.
+DOCUMENT_VERSIONS = {"bernese52_manual": "5.2 manual"}
+
+
+def load_corpus(directory: Path, version: str, versions: dict[str, str] | None = None) -> list[Chunk]:
+    versions = {**DOCUMENT_VERSIONS, **(versions or {})}
     out: list[Chunk] = []
     for p in sorted(Path(directory).glob("*.md")):
-        out += chunk_markdown(p.read_text(encoding="utf-8"), p.stem, version)
+        out += chunk_markdown(p.read_text(encoding="utf-8"), p.stem, versions.get(p.stem, version))
     for p in sorted(Path(directory).glob("*.txt")):  # pdftotext output, see scripts/ingest_pdf.py
-        out += chunk_pdf_text(p.read_text(encoding="utf-8"), p.stem, version)
+        out += chunk_pdf_text(p.read_text(encoding="utf-8"), p.stem, versions.get(p.stem, version))
     return out
 
 

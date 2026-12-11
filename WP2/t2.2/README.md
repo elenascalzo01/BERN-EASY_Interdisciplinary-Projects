@@ -16,7 +16,7 @@ The LLM never decides pass/fail: explanations are always `ai_suggestion` (enforc
 ```powershell
 pip install "pydantic>=2" pytest      # core + tests
 pip install anthropic chromadb        # real LLM calls / vector search
-python -m pytest -q                   # 21 tests, no network, no API key, no model download
+python -m pytest -q                   # 25 tests, no network, no API key, no model download
 ```
 
 ```python
@@ -43,14 +43,32 @@ Program names are the 21 the tutorial itself introduces ("program GPSEST", `ORBG
 a query that names one in capitals (e.g. ORBGEN) is automatically restricted to chunks that mention it.
 (SATCLK2 and BIA2OSB are not picked up this way, so they get no filter, only the normal search.) Tests that need the text skip themselves when it has not been generated.
 
+## Knowledge base: the Bernese 5.2 reference manual
+
+`DOCU52.pdf` (*Bernese GNSS Software, Version 5.2*, AIUB, Nov 2015, 858 pages) is the only reference
+manual available to the team; there is no 5.4 manual. It is ingested the same way:
+
+```powershell
+python scripts/ingest_pdf.py ../../DOCU52.pdf bernese52_manual
+```
+
+It gives about 2250 chunks in about 670 sections, labelled version `5.2 manual` (see `DOCUMENT_VERSIONS`
+in `RAG.py`), so a citation shows which version it comes from, e.g. `5.4.3. Generation of Standard
+Orbit Information (PDF p. 147)`. The chunker also handles this manual's style (`5.4.2.` headings with a
+trailing dot, repeated running headers, `fi`/`fl` ligatures).
+
+**Version mismatch:** the tutorial is 5.4 and the manual is 5.2. Menu paths, panels, options and
+file names may differ between them, and the assistant does not reconcile them. Treat a 5.2 citation as
+background, and check it against 5.4 before relying on it for a configuration.
+
 ## Limits — read before relying on it
 
 - **Never run against the real Claude API yet** (no key in this environment). Model IDs
   (`claude-haiku-5-5` / `claude-sonnet-5-5`) and the tool-call code are untested live.
-- **It is the tutorial, not the full reference manual.** It covers the INTRO example workflow
+- **The 5.2 manual is an older version** (see above). The 5.4 tutorial covers the INTRO example workflow
   (orbits, clocks, bias, import, preprocessing, network solution, ambiguity resolution); program
-  options, panels and error messages outside that example are not covered, and the assistant will
-  say so. Add the reference manual / online help to `corpus/` for wider coverage.
+  options and panels outside it come only from the 5.2 manual, and error messages are covered in
+  neither, so the assistant will say so for those.
 - **Page numbers are PDF pages** (printed page numbers differ by about 11 because of front matter).
 - **ChromaDB is connected but only run locally.** It uses Chroma's default embedding model
   (all-MiniLM-L6-v2, ONNX, ~80 MB downloaded once to `~/.cache/chroma`, runs locally, no API key).
@@ -64,4 +82,9 @@ a query that names one in capitals (e.g. ORBGEN) is automatically restricted to 
   similarity 0.41-0.63, off-topic 0.13-0.26. Similarity measures topic, not answerability: "how do I
   fix a truncated RINEX file" scores 0.51 though the tutorial does not explain it, so that case relies
   on the model replying `NOT_COVERED`, which is untested with the real API.
+- **Retrieval ranking is not tuned on the larger corpus.** With the manual added, keyword search alone
+  often ranks the right section 2nd-5th, not 1st (e.g. "standard orbit with ORBGEN" finds 5.4.3 only
+  within the top 5), and "how do I fix a truncated RINEX file" now scores coverage 0.69 (the manual
+  mentions the words widely), so that case is no longer stopped by the keyword gate and relies on the
+  model replying `NOT_COVERED`. The vector side (Chroma) has not been run on the manual.
 - No retrieval-quality or extraction-accuracy evaluation yet (needed for the KPIs and T1.3).
