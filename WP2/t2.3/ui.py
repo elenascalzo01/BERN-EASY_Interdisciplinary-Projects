@@ -44,7 +44,8 @@ CSS = """
 .done .be-circle    {background:#0B47B5; border-color:#0B47B5; color:#FFFFFF;}
 .current .be-circle {border-color:#0B47B5; color:#0B47B5;}
 .failed .be-circle  {background:#DC2626; border-color:#DC2626; color:#FFFFFF;}
-.be-step-name {margin-top:8px; font-size:11px; font-weight:600; letter-spacing:.05em; color:#94A3B8;}
+.be-step-name {margin-top:8px; font-size:clamp(8.5px, 0.8vw, 11px); font-weight:600; letter-spacing:.03em; color:#94A3B8;
+                white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; padding:0 2px;}
 .done .be-step-name, .current .be-step-name {color:#0F172A;}
 .failed .be-step-name {color:#B91C1C;}
 
@@ -96,6 +97,24 @@ div[data-testid="stColumn"]:has(.be-chat-head) {background:#F8FAFC; border:1px s
 .be-chat-sub {font-size:12.5px; color:#64748B;}
 .be-online {display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#15803D;}
 .be-online::before {content:""; width:8px; height:8px; border-radius:50%; background:#22C55E;}
+
+/* responsive layout: nothing spills out of its column */
+div[data-testid="stColumn"] {min-width:0;}
+.be-card {overflow-x:auto;}
+.be-table .be-mono {word-break:break-all;}
+[data-testid="stChatMessage"] code {word-break:break-all;}
+
+/* assistant panel: stays at the top right while the page scrolls; input box at its bottom */
+div[data-testid="stColumn"]:has(.be-chat-head) {align-self:flex-start; position:sticky; top:4.5rem;}
+.st-key-chat_history {height:calc(100vh - 290px) !important; min-height:260px;}
+
+/* narrow windows: assistant panel moves below the page content */
+@media (max-width: 900px) {
+  div[data-testid="stHorizontalBlock"]:has(.be-chat-head) {flex-direction:column;}
+  div[data-testid="stHorizontalBlock"]:has(.be-chat-head) > div[data-testid="stColumn"] {width:100% !important; flex:1 1 100% !important;}
+  div[data-testid="stColumn"]:has(.be-chat-head) {position:static; align-self:stretch;}
+  .st-key-chat_history {height:420px !important;}
+}
 </style>
 """
 
