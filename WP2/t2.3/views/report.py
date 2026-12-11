@@ -14,8 +14,8 @@ with main:
     report = fetch(f"/tasks/{task_id}/report")
     if report is None:  # new task: validation has not run yet
         ui.page_header("Validation report", task_id)
-        ui.alert("<strong>No validation report yet.</strong> "
-                 "The report appears here after the input files have been checked.")
+        ui.card("Status", '<div class="be-sub">No validation report yet. '
+                'It appears here after the input files have been checked.</div>')
         st.stop()
     task = fetch(f"/tasks/{task_id}")
     file_names = {f["file_id"]: f["original_name"] for f in (task.get("inventory") or {}).get("files", [])}
