@@ -2,7 +2,7 @@
 
 Status: draft v0.1, 9 Dec 2026, for team review before CDR (21/12).
 Baseline: SysReq v2 (frozen at SRR) and PDR v1 (30/11). Nothing here changes a requirement;
-it fixes the **contracts** the PDR left open. Items marked **[PROPOSAL]** need a team decision.
+it fixes the **contracts** the PDR left open. Open items were settled in section 9 (decisions D1-D5, 11 Dec 2026); the **[PROPOSAL]** marks below are now **[DECIDED]** unless section 9 says otherwise.
 
 ## 1. Blocks and responsibilities
 
@@ -95,18 +95,18 @@ PREPARED) let the user fix inputs and re-run. Implemented by `TRANSITIONS` and
 workspace/<task_id>/
   uploads/    raw user files, never edited
   rinex/      checked, renamed RINEX (B4)
-  products/   orbits, clocks, ERP, biases (B4)   [PROPOSAL: not in the PDR layout]
+  products/   orbits, clocks, ERP, biases (B4)   [DECIDED D1]
   campaign/   Bernese tree (B6)
   logs/       BPE + app logs (B7)
   export/     ZIP fallback
 ```
 
 Stored on a Docker volume. B2 creates the folder and passes only its path to modules.
-`[PROPOSAL]` `products/` is separate from `rinex/` because the PDR lists only `rinex/`, while
+`[DECIDED D1]` `products/` is separate from `rinex/` because the PDR lists only `rinex/`, while
 orbits/clocks/ERP/biases are not RINEX; if the team prefers one folder, only the `relative_path`
 values in examples change.
 
-## 6. REST surface (B1 → B2) — **[PROPOSAL]**
+## 6. REST surface (B1 → B2) — **[DECIDED D2]**
 
 | Method & path | Body → Response | Purpose |
 |---|---|---|
@@ -157,3 +157,32 @@ Long steps run as background tasks; B1 polls `GET /tasks/{id}` (PDR open choice,
 - **Strategy identifiers:** `strategy` is a free string until T4.2 fixes the list of reviewed
   strategies; it must become an enum then.
 - **Not covered:** authentication payloads, DB table design (SQL), Docker Compose layout (T5.2).
+
+## 9. Decisions (11 Dec 2026)
+
+Settled so WP2, WP3, WP4 and WP5 can build against one version. Each can be reopened at CDR; the
+"Revisit if" column says what would trigger that.
+
+| # | Question | Decision | Why | Revisit if |
+|---|---|---|---|---|
+| D1 | `products/` folder | **Keep** `products/` next to `rinex/` | WP3 test data already uses `products/` beside `rinex_unpacked/`; orbits/clocks/ERP/biases are not RINEX | B6 needs a single input folder (only `relative_path` values change) |
+| D2 | REST paths | **Keep** the table in section 6 | Already implemented by the backend and used by the T2.3 UI; polling for long steps | T5.1 chooses a different framework convention |
+| D3 | `erp` vs `eop_external` | **Keep `erp` in the T2.1 schema; B2 maps to the T4.1 catalogue ID when building `HandoffToB6`** | The schema enum is a coarse user-facing family; T4.1 IDs are finer (`eop_external` vs `eop_bernese`). The mapping below is the single translation point | T4.2/T4.3 want the schema to carry catalogue IDs directly |
+| D4 | Strategy ID list | **Free string checked against a server-side allow-list (config file), initial value `baseline_daily` only.** Becomes an enum when T4.2 delivers its reviewed list | The list is T4.2's to define; inventing more would put processing logic in WP2 | T4.2 publishes its list |
+| D5 | Final T4.1 hand-off contract | **Adopt T4.1 v1.0 field names as they are** (`HandoffToB6` already matches) and treat differences as mapping, not as schema changes | T4.1 is still `proposal_pending_team_review`; WP2 must not block on it | T4.1 changes field names |
+
+Mapping `FileType` to T4.1 `file_catalogue.json` IDs (used by B2 at hand-off):
+
+| `FileType` | T4.1 catalogue ID |
+|---|---|
+| `rinex_observation` | `rinex_observation` |
+| `rinex_navigation` | `rinex_navigation` |
+| `precise_orbit` | `precise_orbit` |
+| `satellite_clock` | `clock_external` |
+| `erp` | `eop_external` |
+| `bias` | `bias_external` |
+| `station_info` | `station_info` |
+| `abbreviation` | `abbreviations` |
+| `pcf` | `pcf` |
+
+Other `FileType` values (e.g. `panel`) have no catalogue entry yet and are not handed to B6 until T4.2 adds one.

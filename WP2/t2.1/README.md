@@ -27,7 +27,8 @@ python -m pytest -q
 Import in other modules: `from bern_easy_schema import ProcessingRequest, Finding, ...`
 (add `WP2/t2.1/src` to `PYTHONPATH` until the package layout is agreed in T5.1).
 
-## Needs team decision before CDR
+## Decisions
 
-See the **[PROPOSAL]** marks in `docs/architecture.md`: `products/` workspace folder, REST paths,
-`erp` vs `eop_external` file type naming, strategy ID list, final T4.1 hand-off contract.
+Settled on 11 Dec 2026, see section 9 of `docs/architecture.md` (D1-D5): keep `products/`, keep the
+REST paths, keep `erp` with a mapping to T4.1's `eop_external`, strategy allow-list until T4.2
+publishes its list, adopt T4.1 v1.0 field names. The team can reopen any of them at CDR.
