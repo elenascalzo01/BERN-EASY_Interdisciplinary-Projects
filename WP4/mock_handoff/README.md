@@ -2,7 +2,7 @@
 
 Before T4.3 starts, can we spot a mismatch in the prepared file list and stop the hand-off? Can a separate test program read a valid mock package and return its status? This small offline test covers both questions. T4.3 implementation has not started.
 
-This is the test plan. See [the recorded run](WP4_Mock_Report.md) for observations. The ZIP contains the runnable code and input examples.
+This is the test plan. See [the recorded run](WP4_Mock_Report.md) for observations. The [simulation folder](simulation/) contains the runnable source and input examples. The ZIP is an optional standalone download.
 
 ## Where the cases come from
 
@@ -60,7 +60,23 @@ The baseline uses six synthetic JSON records dated 10 January 2023. BRST and MAT
 
 Cases 09 and 10 exercise the response to an injected failure. They do not measure real Bernese failure rates. This suite is independent of the WP3 E01–E20 quality-control benchmark.
 
-## How to run on Windows
+## Run from a checkout or CI
+
+From the repository root, use Python 3.9 or later in a writable checkout.
+
+```bash
+python WP4/mock_handoff/simulation/run_demo.py
+```
+
+- [run_demo.py](simulation/run_demo.py) runs all ten cases. [mock_bpe.py](simulation/mock_bpe.py) runs as a child process. Keep [fixtures](simulation/fixtures/) beside both scripts.
+- Each run creates a fresh `simulation/run_.../` folder. Read `report.md` for the summary or `results.json` for automated checks.
+- For WP5, run the command above as a separate CI step. Exit code 0 means all expected outcomes matched. Any nonzero exit indicates a mismatch or a runner error. No ZIP extraction, Docker, credentials or Bernese installation is required.
+- Case 03 shares the R010 clock-date example with the task overview. It reads a saved example offline. The suite does not call the web backend or process live tasks.
+
+## Run on Windows
+
+If you cloned the repository, open `WP4/mock_handoff/simulation/` and start at step 4. For the standalone download, start at step 1.
+
 
 Use Python 3.9 or later. No extra packages or Bernese installation are needed.
 
