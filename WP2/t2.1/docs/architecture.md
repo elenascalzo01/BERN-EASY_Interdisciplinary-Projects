@@ -2,7 +2,7 @@
 
 Status: draft v0.1, 9 Dec 2026, for team review before CDR (21/12).
 Baseline: SysReq v2 (frozen at SRR) and PDR v1 (30/11). Nothing here changes a requirement;
-it fixes the **contracts** the PDR left open. Open items were settled in section 9 (decisions D1-D5, 11 Dec 2026); the **[PROPOSAL]** marks below are now **[DECIDED]** unless section 9 says otherwise.
+it fixes the **contracts** the PDR left open. Open items were settled in section 9 (decisions D1-D5, 11 Dec 2026); 
 
 ## 1. Blocks and responsibilities
 
