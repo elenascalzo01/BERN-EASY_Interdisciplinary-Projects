@@ -110,6 +110,24 @@ class FileType(str, Enum):
     OTHER = "other"
 
 
+# Translation to the WP4/T4.1 file catalogue (data/file_catalogue.json). None = no catalogue entry yet,
+# such files are not handed to B6.
+FILE_TYPE_TO_CATALOGUE_ID: dict[FileType, Optional[str]] = {
+    FileType.RINEX_OBSERVATION: "rinex_observation",
+    FileType.RINEX_NAVIGATION: "rinex_navigation",
+    FileType.PRECISE_ORBIT: "precise_orbit",
+    FileType.SATELLITE_CLOCK: "clock_external",
+    FileType.ERP: "eop_external",
+    FileType.BIAS: "bias_external",
+    FileType.STATION_INFO: "station_info",
+    FileType.ABBREVIATION: "abbreviations",
+    FileType.PCF: "pcf",
+    FileType.PANEL: None,
+    FileType.REPORT: None,
+    FileType.OTHER: None,
+}
+
+
 class Compression(str, Enum):
     NONE = "none"
     GZIP = "gzip"
@@ -335,6 +353,28 @@ class FileRecord(_Model):
         _check_relative(self.relative_path)
         return self
 
+    @property
+    def file_type_id(self) -> Optional[str]:
+        """T4.1 catalogue ID for this file type (None if the catalogue has no entry)."""
+        return FILE_TYPE_TO_CATALOGUE_ID[self.file_type]
+
+    def to_t41(self) -> dict:
+        """The record in T4.1 ``file_record_fields`` shape (names and values as in handoff_contract.json)."""
+        if self.file_type_id is None:
+            raise ValueError(f"file type {self.file_type.value!r} has no T4.1 catalogue ID")
+        return {
+            "file_id": self.file_id,
+            "file_type_id": self.file_type_id,
+            "relative_path": self.relative_path,
+            "runtime_path": self.runtime_path,
+            "source_kind": self.source_kind.value,
+            "acquisition_status": self.acquisition_status.value,
+            "check_status": self.check_status.value,
+            "checksum": self.checksum.model_dump() if self.checksum else None,
+            "source_reference": self.source_reference,
+            "notes": self.notes,
+        }
+
 
 class FileInventory(_Model):
     task_id: str
@@ -455,6 +495,46 @@ class HandoffToB6(_Model):
         if not self.validation.can_continue:
             raise ValueError("B6 must not run while blocking findings are open")
         return self
+
+    def to_t41(self) -> dict:
+        """The hand-off in the exact field names of WP4/t4.1 ``handoff_contract.json`` (v1.0).
+
+        WP2 keeps its own names internally (``gnss_systems``, ``strategy``, ...); this is the single
+        place that renames them, so B6/T4.3 can be written against T4.1 alone. Files without a
+        catalogue ID (panel, report, other) are left out.
+        """
+        r = self.request
+        return {
+            "task_id": self.task_id,
+            "contract_status": self.contract_status,
+            "request": {
+                "confirmation_status": "confirmed",
+                "workflow_id": r.strategy,
+                "stations": list(r.stations),
+                "start_date": r.start_date.isoformat(),
+                "end_date": r.end_date.isoformat(),
+                "systems": [g.value for g in r.gnss_systems],
+                "sampling_seconds": r.sampling_interval_s,
+            },
+            "workspace": {
+                "application_root": self.workspace.app_root,
+                "execution_root": self.workspace.bernese_root,
+                "path_mapping_status": "confirmed" if self.workspace.bernese_root else "not_confirmed",
+            },
+            "inventory": [f.to_t41() for f in self.inventory.files if f.file_type_id],
+            "validation": {
+                "summary": "passed" if not self.validation.findings and not self.validation.checks_not_completed
+                else "has_findings",
+                "blocking_findings": [f.message for f in self.validation.blocking],
+                "checks": [
+                    {"rule_id": f.rule_id, "result": f.result.value, "severity": f.severity.value,
+                     "affected": f.affected}
+                    for f in self.validation.findings if f.rule_id
+                ],
+                "checks_not_completed": list(self.validation.checks_not_completed),
+                "can_generate_configuration": self.validation.can_continue,
+            },
+        }
 
 
 class CampaignPackage(_Model):

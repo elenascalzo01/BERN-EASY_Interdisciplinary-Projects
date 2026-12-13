@@ -182,3 +182,63 @@ def test_examples_validate_against_models():
     for p in (ROOT / "examples").glob("*.json"):
         name = p.stem.split("_")[0]
         getattr(m, name).model_validate_json(p.read_text(encoding="utf-8"))
+
+
+# --- alignment with WP4/T4.1 --------------------------------------------------
+import json
+from pathlib import Path
+
+T41 = Path(__file__).resolve().parents[3] / "WP4" / "t4.1" / "data"
+
+
+def _record(ftype, fid="F1"):
+    return m.FileRecord(file_id=fid, file_type=ftype, original_name="a", relative_path="rinex/a",
+                        source_kind=m.SourceKind.USER_UPLOAD,
+                        acquisition_status=m.AcquisitionStatus.RECEIVED)
+
+
+def test_every_file_type_has_a_mapping_entry():
+    assert set(m.FILE_TYPE_TO_CATALOGUE_ID) == set(m.FileType)
+
+
+@pytest.mark.skipif(not (T41 / "file_catalogue.json").exists(), reason="WP4/t4.1 not in this checkout")
+def test_mapped_ids_exist_in_t41_catalogue():
+    ids = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            ids.update(v for k, v in o.items() if k in ("file_type_id", "id") and isinstance(v, str))
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(json.loads((T41 / "file_catalogue.json").read_text(encoding="utf-8")))
+    missing = {v for v in m.FILE_TYPE_TO_CATALOGUE_ID.values() if v} - ids
+    assert not missing, missing
+
+
+def test_file_record_to_t41_has_exactly_the_contract_fields_and_rejects_unmapped_types():
+    rec = _record(m.FileType.ERP).to_t41()
+    assert rec["file_type_id"] == "eop_external"
+    if (T41 / "handoff_contract.json").exists():
+        contract = json.loads((T41 / "handoff_contract.json").read_text(encoding="utf-8"))
+        assert set(rec) == set(contract["file_record_fields"])
+    with pytest.raises(ValueError):
+        _record(m.FileType.PANEL).to_t41()
+
+
+def test_handoff_to_t41_uses_contract_field_names():
+    h = m.HandoffToB6(
+        task_id="t", request=confirmed(), workspace=m.WorkspaceInfo(app_root="/data/workspace/t"),
+        inventory=m.FileInventory(task_id="t", files=[_record(m.FileType.ERP), _record(m.FileType.PANEL, "F2")]),
+        validation=m.ValidationReport(task_id="t"))
+    out = h.to_t41()
+    if (T41 / "handoff_contract.json").exists():
+        contract = json.loads((T41 / "handoff_contract.json").read_text(encoding="utf-8"))
+        assert {f["field"] for f in contract["fields"]} <= set(out)
+    assert out["request"]["systems"] == ["G"] and out["request"]["sampling_seconds"] == 30
+    assert out["workspace"]["path_mapping_status"] == "not_confirmed"
+    assert [f["file_type_id"] for f in out["inventory"]] == ["eop_external"]  # panel left out
+    assert out["validation"]["can_generate_configuration"] is True

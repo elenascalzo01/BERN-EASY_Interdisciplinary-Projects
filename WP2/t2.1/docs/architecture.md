@@ -185,4 +185,9 @@ Mapping `FileType` to T4.1 `file_catalogue.json` IDs (used by B2 at hand-off):
 | `abbreviation` | `abbreviations` |
 | `pcf` | `pcf` |
 
+The mapping lives in code as `FILE_TYPE_TO_CATALOGUE_ID`. `FileRecord.file_type_id` / `FileRecord.to_t41()` and
+`HandoffToB6.to_t41()` produce the exact T4.1 field names (`systems`, `sampling_seconds`, `workflow_id`,
+`application_root`, `execution_root`, ...), so B2 renames in one place and T4.3 can be written against T4.1 alone.
+Tests check the IDs against `WP4/t4.1/data/file_catalogue.json` and the field names against `handoff_contract.json`.
+
 Other `FileType` values (e.g. `panel`) have no catalogue entry yet and are not handed to B6 until T4.2 adds one.
