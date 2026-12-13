@@ -1,0 +1,375 @@
+{
+ "note": "Gold = sections whose heading names the topic (checked against corpus headings). A hit counts if the chunk lies in an accepted section or one of its subsections.",
+ "answerable": [
+  {
+   "question": "How do I create the standard orbit files from the precise orbit files?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "3.2"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "5.4.3"
+    }
+   ]
+  },
+  {
+   "question": "How do I convert the bias SINEX file into the Bernese bias format?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "3.4"
+    }
+   ]
+  },
+  {
+   "question": "What does the DATAPOOL directory contain?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "1.2.1"
+    }
+   ]
+  },
+  {
+   "question": "How do I generate a priori coordinates?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "2.5"
+    }
+   ]
+  },
+  {
+   "question": "How do I prepare the pole information (earth rotation parameters)?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "3.1"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "24.6.8"
+    }
+   ]
+  },
+  {
+   "question": "How do I extract the satellite clock corrections?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "3.3"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "5.6"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "15.3.1"
+    }
+   ]
+  },
+  {
+   "question": "How are the baselines formed for the network?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "4.2.2"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "6.4"
+    }
+   ]
+  },
+  {
+   "question": "How do I import the RINEX observations into Bernese format?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "4.1.2"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "4.2"
+    }
+   ]
+  },
+  {
+   "question": "How do I synchronize the receiver clocks?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "4.2.1"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "6.3.1"
+    }
+   ]
+  },
+  {
+   "question": "How do I resolve ambiguities with the quasi-ionosphere-free strategy?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "5.3.1"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "8.3.4"
+    }
+   ]
+  },
+  {
+   "question": "How do I check the daily repeatability of the coordinates?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "6.3"
+    }
+   ]
+  },
+  {
+   "question": "How do I estimate velocities from NEQ files?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "6.5.2"
+    }
+   ]
+  },
+  {
+   "question": "How do I estimate kinematic positions?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "7.1.1"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "10.5"
+    }
+   ]
+  },
+  {
+   "question": "How do I start the menu system?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "2.1"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "21.2"
+    }
+   ]
+  },
+  {
+   "question": "How do I create a new campaign?",
+   "accept": [
+    {
+     "document": "bernese54_terminal_session",
+     "section": "2.3"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "3.3"
+    }
+   ]
+  },
+  {
+   "question": "What does a RINEX observation file contain and how are the files named?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "4.2.2"
+    }
+   ]
+  },
+  {
+   "question": "Which strategies exist for defining baselines?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "6.4.2"
+    }
+   ]
+  },
+  {
+   "question": "How does the automatic cycle slip detection work?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "6.5.3"
+    }
+   ]
+  },
+  {
+   "question": "How do I start a BPE run?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "22.8"
+    }
+   ]
+  },
+  {
+   "question": "What is a process control file (PCF)?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "22.5"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "24.12.1"
+    }
+   ]
+  },
+  {
+   "question": "What problems can occur when running a BPE?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "22.11.4"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "22.11.1"
+    }
+   ]
+  },
+  {
+   "question": "What is the format of the station information file?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "24.7.6"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "3.6.2"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "9.4.6"
+    }
+   ]
+  },
+  {
+   "question": "How do I define the geodetic datum for a tracking network?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "10.2"
+    }
+   ]
+  },
+  {
+   "question": "How do I estimate differential code biases?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "14.3"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "13.4.3"
+    }
+   ]
+  },
+  {
+   "question": "How do I estimate site-specific troposphere parameters?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "12.4.2"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "12.4"
+    }
+   ]
+  },
+  {
+   "question": "How do I write troposphere SINEX files?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "4.6.2"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "12.5.3"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "24.8.2"
+    }
+   ]
+  },
+  {
+   "question": "Which antenna phase center models are available?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "18.2.6"
+    }
+   ]
+  },
+  {
+   "question": "How do I import RINEX version 3 observation files?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "4.2.3.7"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "23.5.7"
+    }
+   ]
+  },
+  {
+   "question": "How do I search for outliers in coordinate time series?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "11.2.2.2"
+    },
+    {
+     "document": "bernese52_manual",
+     "section": "11.2.3.2"
+    }
+   ]
+  },
+  {
+   "question": "How do I combine clock RINEX files?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "15.3.3"
+    }
+   ]
+  },
+  {
+   "question": "How do I constrain or fix the reference coordinates?",
+   "accept": [
+    {
+     "document": "bernese52_manual",
+     "section": "10.2.2"
+    }
+   ]
+  }
+ ],
+ "unanswerable": [
+  "what is the capital of France",
+  "how do I cook rice",
+  "what is the weather in Bern tomorrow",
+  "how do I merge two pandas dataframes",
+  "how to configure a Docker network bridge"
+ ]
+}

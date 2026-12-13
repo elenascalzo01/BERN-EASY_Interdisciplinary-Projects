@@ -1,0 +1,57 @@
+{
+ "n_answerable": 31,
+ "hit_at": {
+  "1": 0.613,
+  "3": 0.806,
+  "5": 0.839
+ },
+ "mrr": 0.7,
+ "n_unanswerable": 5,
+ "unanswerable_wrongly_passing_gate": [],
+ "answerable_blocked_by_gate": [
+  "Which strategies exist for defining baselines?"
+ ],
+ "misses": [
+  {
+   "question": "How do I create the standard orbit files from the precise orbit files?",
+   "top": [
+    "bernese5 1.4. About this Document",
+    "bernese5 24.6.4. Standard Orbits",
+    "bernese5 5.4.2. Conversion of Precise Orbit Information to "
+   ]
+  },
+  {
+   "question": "How do I synchronize the receiver clocks?",
+   "top": [
+    "bernese5 23.4.1.6. Description of the PCF",
+    "bernese5 23.4.4.6. Description of the PCF",
+    "bernese5 15.2.5. Precise Receiver Clock Synchronization"
+   ]
+  },
+  {
+   "question": "What does a RINEX observation file contain and how are the files named?",
+   "top": [
+    "bernese5 23.4.2.3. Observation Selection",
+    "bernese5 23.4.1.3. Observation Selection",
+    "bernese5 23.4.4.4. Result Files"
+   ]
+  },
+  {
+   "question": "How do I search for outliers in coordinate time series?",
+   "top": [
+    "bernese5 10.7.10. Extraction of Atmospheric Tidal Loading C",
+    "bernese5 11.1.2. The Functional Model",
+    "bernese5 11.2.2.1. Searching for Discontinuities"
+   ]
+  },
+  {
+   "question": "How do I combine clock RINEX files?",
+   "top": [
+    "bernese5 4.1. Overview",
+    "bernese5 24.11.8. Clock Corrections, RINEX Format",
+    "bernese5 24.7.13. Station Sigma File"
+   ]
+  }
+ ],
+ "mode": "keyword only (BM25)"
+}

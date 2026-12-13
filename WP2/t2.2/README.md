@@ -16,7 +16,7 @@ The LLM never decides pass/fail: explanations are always `ai_suggestion` (enforc
 ```powershell
 pip install "pydantic>=2" pytest      # core + tests
 pip install anthropic chromadb        # real LLM calls / vector search
-python -m pytest -q                   # 25 tests, no network, no API key, no model download
+python -m pytest -q                   # 31 tests, no network, no API key, no model download
 ```
 
 ```python
@@ -61,6 +61,28 @@ trailing dot, repeated running headers, `fi`/`fl` ligatures).
 file names may differ between them, and the assistant does not reconcile them. Treat a 5.2 citation as
 background, and check it against 5.4 before relying on it for a configuration.
 
+## Evaluation
+
+| What | Gold set | Run | Needs |
+|---|---|---|---|
+| Retrieval | `eval/retrieval_gold.json`: 31 questions with accepted sections (tutorial and manual), 5 unanswerable | `python eval/run_retrieval.py` (add `--chroma` for hybrid) | corpus, no network |
+| Extraction | `eval/extraction_gold.json`: 24 messages incl. refusals to guess, an injected instruction, German, multi-turn, one invalid range | `python eval/run_extraction.py` | **API key** |
+
+Code: `src/bern_easy_assistant/evaluation.py`; results go to `eval/results/`. A hit means the chunk lies in an
+accepted section or one of its subsections. The gold sections were chosen from the corpus headings, by one
+person, so the set is small and may be biased; add questions rather than trust the numbers blindly.
+
+**Retrieval baseline, keyword search only (11 Dec 2026):** the right section is first for 61 % of the
+questions, in the top 3 for 81 % and in the top 5 for 84 % (MRR 0.70). None of the 5 unanswerable questions
+passes the gate. 5 questions are not found at all (e.g. "standard orbit files from precise orbit files"
+returns 1.4 About this Document first), and one right answer is blocked by the gate. Not yet measured:
+hybrid search with Chroma (`--chroma`, downloads an ~80 MB model).
+
+**Extraction: not measured.** The harness is tested with a stand-in that returns the gold answers (it must
+score 100 %) and one that invents values (it must be caught), but no real model has been run, because there is
+no API key. The report gives field accuracy, exact drafts, invented values (`false_fill_rate`), correct
+`missing_fields` and correct typed errors.
+
 ## Limits — read before relying on it
 
 - **Never run against the real Claude API yet** (no key in this environment). Model IDs
@@ -87,4 +109,4 @@ background, and check it against 5.4 before relying on it for a configuration.
   within the top 5), and "how do I fix a truncated RINEX file" now scores coverage 0.69 (the manual
   mentions the words widely), so that case is no longer stopped by the keyword gate and relies on the
   model replying `NOT_COVERED`. The vector side (Chroma) has not been run on the manual.
-- No retrieval-quality or extraction-accuracy evaluation yet (needed for the KPIs and T1.3).
+- Retrieval is measured (keyword only, see above); extraction accuracy is not, until a key is available.
