@@ -1,4 +1,4 @@
-# WP4 | Offline hand-off test
+# Preliminary Hand-off Test — Results
 
 **10/10 expected outcomes observed.**
 

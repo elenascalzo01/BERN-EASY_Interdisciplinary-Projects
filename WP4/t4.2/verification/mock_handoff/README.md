@@ -1,55 +1,54 @@
-# WP4 | Early hand-off feasibility test
+# Preliminary Hand-off Test
 
-**T4.2 verification for T4.3.** This offline test asks whether a Python launcher can pass a prepared folder to a second process, read its progress and handle failures. T4.3 owns the actual Bernese connection. The test does not require Bernese or a licence.
+Before T4.3 starts, can we spot a mismatch in the prepared file list and stop the hand-off? Can a separate test program read a valid mock package and return its status? This small offline test covers both questions. T4.3 implementation has not started.
 
-## Run on Windows
+## What we used
 
-1. Download [WP4_Mock_Handoff.zip](WP4_Mock_Handoff.zip) and extract the entire ZIP into a writable folder.
-2. Open the extracted `mock_handoff` folder. Keep the two Python files and fixtures together.
-3. With Python 3.9 or later installed, double-click **RUN_WINDOWS.bat**. Alternatively, open a terminal in this folder and run `python run_demo.py`. No pip packages are needed.
-4. Wait for the timeout test to finish. The final line prints the number of matches and the new output folder. Press any key to close the Windows console.
-5. Open that folder's **report.md** for the test table. Each run creates a new folder. [View the recorded example](WP4_Mock_Report.md).
+| Source | Material | What we check |
+|---|---|---|
+| WP2 · T2.1 | ProcessingRequest.json, FileInventory.json and ValidationReport.json | Compare the requested date with five filenames and check that the conflicting file matches the blocking finding R010. |
+| WP3 · Data Setup & QC | A snapshot of RINEX and CODE product paths for days 057 and 060 of 2026, plus the E10 wrong-day example | Check whether the five WP2 names appear in the WP3 list. E10 illustrates the same error with the dates reversed. |
+| WP4 · T4.1 and T4.2 | Hand-off fields and 22 tutorial variables | Check required fields in the inconsistent example and try changing one mock session value. |
+| Bernese 5.4 Tutorial, PDF p. 89 | Eleven steps and their order | Simulate the sequence using separate 2023 sample inputs. |
 
-## How the hand-off returns a result
+**Example.** WP2 requests 26 February 2026 (day 057). All five filenames appear in WP3, but the clock file F0003 is for day 060. The expected result is to stop before launch. A file can exist and still be wrong for the task.
+
+## Test workflow
 
 ```mermaid
 flowchart TD
-    A["Select test case"] --> B{"Input scenario"}
-    B -->|WP2 negative example| C["Read blocking finding or conflicting inventory"]
-    C --> D["Stop before launch and record reason"]
-    B -->|Tutorial simulation| E{"Required stubs available?"}
+    A["Select a test case"] --> B{"Which inputs?"}
+    B -->|WP2 and WP3| C["Compare request, filenames and validation findings"]
+    C --> D["Record the mismatch and stop before launch"]
+    B -->|Tutorial example| E{"Required sample files available?"}
     E -->|No| D
-    E -->|Yes| F["Stage mock Campaign and write PCF, STA and ABB JSON"]
-    F --> G["Write package with paths and checksums"]
-    G --> H["Launch mock_bpe.py in a child process"]
-    H --> I{"Outcome"}
-    I -->|Accepted| J["Record 11 ordered step events and MOCK_DONE"]
-    I -->|Rejected or interrupted| K["Record error or failed step"]
-    I -->|Timeout| L["Parent stops child"]
-    J --> M["Parent reads event log and exit code"]
-    K --> M
-    L --> N["Compare observed and expected outcomes"]
-    M --> N
-    D --> N
-    N --> O["Save result JSON and Markdown report"]
+    E -->|Yes| F["Prepare a mock Campaign and configuration files"]
+    F --> G["Start a separate Python simulator"]
+    G --> H{"What happened?"}
+    H -->|Completed| I["Read the 11 step events and completion status"]
+    H -->|Failed| J["Read the error and exit code"]
+    H -->|Timed out| K["Stop the process and record the timeout"]
+    I --> L["Compare actual and expected results"]
+    J --> L
+    K --> L
+    D --> L
+    L --> M["Save the test report"]
 ```
 
-## Read the evidence
+## How to run on Windows
 
-| File inside the run folder | What to look for |
-|---|---|
-| `tutorial/INTRO_MOCK/package.json` | Input paths and hashes. The mock uses its own format and keeps real hand-off disabled. |
-| `tutorial/events.jsonl` | START, CONFIG_READ for 0100, STEP_OK for each PID and MOCK_DONE. |
-| `template_swap/events.jsonl` | The child reads 0101 after one mock session change. Compare both PCF.mock.json files. |
-| `step_error/events.jsonl` | Three steps complete before the injected failure at 421. |
-| `wp2_block/blocked.json` | R010 from the supplied report stops preparation. No child is launched. |
-| `results.json` | Expected and observed outcomes for every case, including exit codes. |
+Use Python 3.9 or later. No extra packages or Bernese installation are needed.
 
-Child exit 0 means mock completion, 12 means a rejected package and 21 means the injected step failure. Timeout has no normal exit code. The launcher returns 0 when all expectations match and 1 if any case differs. A correctly rejected case passes the test.
+1. **Download** [WP4_Mock_Handoff.zip](WP4_Mock_Handoff.zip) from the GitHub folder. Click the download icon on the file page.
+2. **Extract** the ZIP. Right-click it, select **Extract All** and choose a writable location.
+3. **Open the folder** named `mock_handoff`. Keep both Python files and the fixtures folder together.
+4. **Double-click** `RUN_WINDOWS.bat`. It runs `run_demo.py` for you. Alternatively, run `python run_demo.py` in this folder.
+5. **Check the results**. Wait for the final line, which shows the score and a new `run_...` folder. Open that folder and read `report.md`. [View the sample report](WP4_Mock_Report.md).
 
-## Scope and sources
+## How to read the result
 
-- Bernese 5.4 Tutorial, TERMINAL.pdf, PDF pp. 88–91. The control table on p. 89 supplies 11 step names and wait order. The worker simulates them serially. It does not execute scientific programs or model parallel workers.
-- WP4 T4.2 supplies 22 tutorial values. The test uses two station stubs and four product stubs. The template uses Python string.Template and mock JSON. Native files, Jinja2, WP3 measurements and real Bernese logs remain untested.
-- WP2 T2.1 examples supply the separate 2026 negative case. The inconsistent fixture pairs an empty validation report with failed or unchecked inventory entries. The test consumes existing findings and does not perform GNSS quality control.
-- Team snapshot 210356db395b183ed3203dd4a4bc1beba188ad91. This standalone test does not connect to the live backend or launch licensed BPE.
+- **10/10** means all ten cases behaved as expected. A correct rejection counts as a pass. If a case fails, compare Expected and Observed in the report.
+- Open `wp2_block/date_check.json` to see the five matches and the wrong-day ID. Open `wp2_block/blocked.json` for the reason.
+- The simulator writes events to `tutorial/events.jsonl`. The parent script reads those events and the process exit code, then saves the comparison in `results.json` and `report.md`. Compare the session value with `template_swap/events.jsonl` to see the change from 0100 to 0101.
+
+The filename snapshot comes from team commit 210356db395b183ed3203dd4a4bc1beba188ad91. The test does not inspect GNSS measurements, run Bernese or verify native configurations.
