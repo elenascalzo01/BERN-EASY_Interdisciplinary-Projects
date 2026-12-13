@@ -1,0 +1,89 @@
+{
+  "task_id": "task_0001",
+  "files": [
+    {
+      "file_id": "F0001",
+      "file_type": "rinex_observation",
+      "original_name": "MEDI00ITA_R_20260570000_01D_30S_MO.crx.gz",
+      "relative_path": "rinex/MEDI00ITA_R_20260570000_01D_30S_MO.rnx",
+      "runtime_path": null,
+      "station": "MEDI00ITA",
+      "day": "2026-02-26",
+      "compression": "hatanaka_gzip",
+      "source_kind": "user_upload",
+      "source_reference": null,
+      "acquisition_status": "received",
+      "check_status": "passed",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "notes": ""
+    },
+    {
+      "file_id": "F0002",
+      "file_type": "precise_orbit",
+      "original_name": "COD0OPSFIN_20260570000_01D_05M_ORB.SP3.gz",
+      "relative_path": "products/COD0OPSFIN_20260570000_01D_05M_ORB.SP3",
+      "runtime_path": null,
+      "station": null,
+      "day": "2026-02-26",
+      "compression": "gzip",
+      "source_kind": "configured_repository",
+      "source_reference": "https://www.aiub.unibe.ch/download/CODE/2026/",
+      "acquisition_status": "received",
+      "check_status": "passed",
+      "checksum": null,
+      "notes": ""
+    },
+    {
+      "file_id": "F0003",
+      "file_type": "satellite_clock",
+      "original_name": "COD0OPSFIN_20260600000_01D_30S_CLK.CLK.gz",
+      "relative_path": "products/COD0OPSFIN_20260600000_01D_30S_CLK.CLK",
+      "runtime_path": null,
+      "station": null,
+      "day": "2026-03-01",
+      "compression": "gzip",
+      "source_kind": "configured_repository",
+      "source_reference": null,
+      "acquisition_status": "received",
+      "check_status": "failed",
+      "checksum": null,
+      "notes": "Seeded error E10: day 060 clock."
+    },
+    {
+      "file_id": "F0004",
+      "file_type": "erp",
+      "original_name": "COD0OPSFIN_20260570000_01D_01D_ERP.ERP.gz",
+      "relative_path": "products/COD0OPSFIN_20260570000_01D_01D_ERP.ERP",
+      "runtime_path": null,
+      "station": null,
+      "day": "2026-02-26",
+      "compression": "gzip",
+      "source_kind": "configured_repository",
+      "source_reference": null,
+      "acquisition_status": "received",
+      "check_status": "passed",
+      "checksum": null,
+      "notes": ""
+    },
+    {
+      "file_id": "F0005",
+      "file_type": "bias",
+      "original_name": "COD0OPSFIN_20260570000_01D_01D_OSB.BIA.gz",
+      "relative_path": "products/COD0OPSFIN_20260570000_01D_01D_OSB.BIA",
+      "runtime_path": null,
+      "station": null,
+      "day": "2026-02-26",
+      "compression": "none",
+      "source_kind": "configured_repository",
+      "source_reference": null,
+      "acquisition_status": "missing",
+      "check_status": "not_checked",
+      "checksum": null,
+      "notes": ""
+    }
+  ],
+  "complete": true
+}

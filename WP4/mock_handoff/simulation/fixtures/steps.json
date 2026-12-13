@@ -1,0 +1,71 @@
+[
+  {
+    "pid": 401,
+    "script": "SATMRK",
+    "options": "R2S_GEN"
+  },
+  {
+    "pid": 411,
+    "script": "GNSAMBAP",
+    "options": "R2S_AMB",
+    "wait": 401
+  },
+  {
+    "pid": 412,
+    "script": "GNSAMB_P",
+    "options": "R2S_AMB",
+    "wait": 411,
+    "parallel": 411
+  },
+  {
+    "pid": 421,
+    "script": "GNSL53AP",
+    "options": "R2S_L53",
+    "wait": 412
+  },
+  {
+    "pid": 422,
+    "script": "GNSL53_P",
+    "options": "R2S_L53",
+    "wait": 421,
+    "parallel": 421
+  },
+  {
+    "pid": 431,
+    "script": "GNSQIFAP",
+    "options": "R2S_QIF",
+    "wait": 422
+  },
+  {
+    "pid": 432,
+    "script": "GNSQIF_P",
+    "options": "R2S_QIF",
+    "wait": 431,
+    "parallel": 431
+  },
+  {
+    "pid": 441,
+    "script": "GNSL12AP",
+    "options": "R2S_L12",
+    "wait": 432
+  },
+  {
+    "pid": 442,
+    "script": "GNSL12_P",
+    "options": "R2S_L12",
+    "wait": 441,
+    "parallel": 441
+  },
+  {
+    "pid": 443,
+    "script": "AMBXTR",
+    "options": "R2S_AMB",
+    "wait": 442
+  },
+  {
+    "pid": 899,
+    "script": "DUMMY",
+    "options": "NO_OPT",
+    "wait": 443
+  }
+]
