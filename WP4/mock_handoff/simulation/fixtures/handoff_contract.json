@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "status": "proposal_pending_team_review",
+  "direction": "B2-managed hand-off: B4/B5 results to B6",
+  "fields": [
+    {
+      "field": "task_id",
+      "type": "string",
+      "required": true,
+      "meaning": "Unique task record identifier"
+    },
+    {
+      "field": "request",
+      "type": "object",
+      "required": true,
+      "meaning": "Confirmed stations, complete dates, systems and workflow choice"
+    },
+    {
+      "field": "workspace",
+      "type": "object",
+      "required": true,
+      "meaning": "App-visible root and separate execution-visible mapping; runtime values must be confirmed"
+    },
+    {
+      "field": "inventory",
+      "type": "array",
+      "required": true,
+      "meaning": "Actual files with unique ID, catalogue type, location, provenance and acquisition/check state"
+    },
+    {
+      "field": "validation",
+      "type": "object",
+      "required": true,
+      "meaning": "Check IDs and pass/fail/not_checked results plus whether dependent preparation is blocked"
+    },
+    {
+      "field": "contract_status",
+      "type": "string",
+      "required": true,
+      "meaning": "proposal_pending_team_review until approved"
+    }
+  ],
+  "file_record_fields": {
+    "file_id": "string",
+    "file_type_id": "catalogue ID",
+    "relative_path": "path relative to declared workspace; not an arbitrary absolute path",
+    "runtime_path": "string or null; must be checked in real execution environment",
+    "source_kind": "user_upload|configured_repository|reviewed_reference|generated|illustrative",
+    "acquisition_status": "received|missing|inaccessible|not_checked",
+    "check_status": "passed|failed|not_checked",
+    "checksum": "object or null; computation alone is not validation",
+    "source_reference": "string or null",
+    "notes": "string"
+  },
+  "b6_return_research_definition": {
+    "campaign_relative_path": "string or null",
+    "configuration_inventory": "array of generated/reused file records",
+    "configuration_checks": "array",
+    "ready_for_handoff": "boolean based on approved required checks",
+    "blocking_findings": "array"
+  },
+  "not_provided": "No working generator, BPE launcher, actual checks or live API implementation is supplied."
+}

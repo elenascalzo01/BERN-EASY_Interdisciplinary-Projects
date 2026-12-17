@@ -1,0 +1,15 @@
+{
+  "stations": [
+    "MEDI00ITA"
+  ],
+  "start_date": "2026-02-26",
+  "end_date": "2026-02-26",
+  "gnss_systems": [
+    "G",
+    "E"
+  ],
+  "sampling_interval_s": 30.0,
+  "strategy": "baseline_daily",
+  "confirmed_by_user": true,
+  "confirmed_at": "2026-12-09T10:00:00Z"
+}

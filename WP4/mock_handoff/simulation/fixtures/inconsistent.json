@@ -1,0 +1,95 @@
+{
+  "task_id": "task_0001",
+  "contract_status": "proposal_pending_team_review",
+  "request": {
+    "confirmation_status": "confirmed",
+    "workflow_id": "baseline_daily",
+    "stations": [
+      "MEDI00ITA"
+    ],
+    "start_date": "2026-02-26",
+    "end_date": "2026-02-26",
+    "systems": [
+      "G",
+      "E"
+    ],
+    "sampling_seconds": 30.0
+  },
+  "workspace": {
+    "application_root": "/tmp/example",
+    "execution_root": null,
+    "path_mapping_status": "not_confirmed"
+  },
+  "inventory": [
+    {
+      "file_id": "F0001",
+      "file_type_id": "rinex_observation",
+      "relative_path": "rinex/MEDI00ITA_R_20260570000_01D_30S_MO.rnx",
+      "runtime_path": null,
+      "source_kind": "user_upload",
+      "acquisition_status": "received",
+      "check_status": "passed",
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "source_reference": null,
+      "notes": ""
+    },
+    {
+      "file_id": "F0002",
+      "file_type_id": "precise_orbit",
+      "relative_path": "products/COD0OPSFIN_20260570000_01D_05M_ORB.SP3",
+      "runtime_path": null,
+      "source_kind": "configured_repository",
+      "acquisition_status": "received",
+      "check_status": "passed",
+      "checksum": null,
+      "source_reference": "https://www.aiub.unibe.ch/download/CODE/2026/",
+      "notes": ""
+    },
+    {
+      "file_id": "F0003",
+      "file_type_id": "clock_external",
+      "relative_path": "products/COD0OPSFIN_20260600000_01D_30S_CLK.CLK",
+      "runtime_path": null,
+      "source_kind": "configured_repository",
+      "acquisition_status": "received",
+      "check_status": "failed",
+      "checksum": null,
+      "source_reference": null,
+      "notes": "Seeded error E10: day 060 clock."
+    },
+    {
+      "file_id": "F0004",
+      "file_type_id": "eop_external",
+      "relative_path": "products/COD0OPSFIN_20260570000_01D_01D_ERP.ERP",
+      "runtime_path": null,
+      "source_kind": "configured_repository",
+      "acquisition_status": "received",
+      "check_status": "passed",
+      "checksum": null,
+      "source_reference": null,
+      "notes": ""
+    },
+    {
+      "file_id": "F0005",
+      "file_type_id": "bias_external",
+      "relative_path": "products/COD0OPSFIN_20260570000_01D_01D_OSB.BIA",
+      "runtime_path": null,
+      "source_kind": "configured_repository",
+      "acquisition_status": "missing",
+      "check_status": "not_checked",
+      "checksum": null,
+      "source_reference": null,
+      "notes": ""
+    }
+  ],
+  "validation": {
+    "summary": "passed",
+    "blocking_findings": [],
+    "checks": [],
+    "checks_not_completed": [],
+    "can_generate_configuration": true
+  }
+}
